@@ -40,6 +40,7 @@ class TacoSeeder {
                 source: 'taco',
                 sourceRef: Value(ref),
                 groupName: Value(item['group'] as String?),
+                unit: const Value('g'),
               ),
             );
         inserted++;

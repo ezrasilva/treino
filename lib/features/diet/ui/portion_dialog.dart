@@ -33,7 +33,7 @@ Future<bool> addFoodAsMeal(
   await ref
       .read(dietActionsProvider)
       .addMeal(
-        name: mealNameFor(food.name, grams),
+        name: mealNameFor(food.name, grams, unit: unitOf(food)),
         kcal: p.kcal,
         proteinG: p.proteinG,
       );
@@ -83,7 +83,7 @@ class _PortionDialogState extends State<_PortionDialog> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '${sourceLabel(f)} · por 100 g: ${formatNumber(f.kcal100g)} kcal, '
+            '${sourceLabel(f)} · por 100 ${unitOf(f)}: ${formatNumber(f.kcal100g)} kcal, '
             '${formatNumber(f.protein100g)} g de proteína',
             style: theme.textTheme.bodySmall,
           ),
@@ -95,9 +95,9 @@ class _PortionDialogState extends State<_PortionDialog> {
             inputFormatters: [
               FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
             ],
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
               labelText: 'Porção',
-              suffixText: 'g',
+              suffixText: unitOf(f),
             ),
             onChanged: (_) => setState(() {}),
             onSubmitted: (_) {

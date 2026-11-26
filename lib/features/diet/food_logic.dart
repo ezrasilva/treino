@@ -25,13 +25,16 @@ PortionValues portionFor({
   );
 }
 
-/// Nome da refeição criada a partir de um alimento e uma porção.
-String mealNameFor(String foodName, double grams) {
-  final g = grams == grams.roundToDouble()
-      ? grams.toStringAsFixed(0)
-      : grams.toStringAsFixed(1).replaceAll('.', ',');
-  return '$foodName ($g g)';
+/// Nome da refeição criada a partir de um alimento e uma porção ("YoPro (250 ml)").
+String mealNameFor(String foodName, double amount, {String unit = 'g'}) {
+  final q = amount == amount.roundToDouble()
+      ? amount.toStringAsFixed(0)
+      : amount.toStringAsFixed(1).replaceAll('.', ',');
+  return '$foodName ($q $unit)';
 }
+
+/// Unidade de exibição do alimento ('g' quando ainda não informada).
+String unitOf(Food f) => f.unit ?? 'g';
 
 const _accents = {
   'á': 'a',

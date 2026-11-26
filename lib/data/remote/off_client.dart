@@ -11,6 +11,7 @@ class OffProduct {
     required this.kcal100g,
     required this.protein100g,
     this.brand,
+    this.unit = 'g',
   });
 
   final String barcode;
@@ -18,6 +19,9 @@ class OffProduct {
   final String? brand;
   final double kcal100g;
   final double protein100g;
+
+  /// 'ml' para líquidos, 'g' nos demais (os valores por 100 vêm nessa unidade).
+  final String unit;
 }
 
 /// Resultado de uma consulta por código de barras.
@@ -71,7 +75,7 @@ class OffClient {
     if (!isValidBarcode(barcode)) return const OffNotFound();
 
     final uri = Uri.https(host, '/api/v2/product/$barcode.json', {
-      'fields': 'product_name,brands,nutriments',
+      'fields': 'product_name,brands,nutriments,quantity,product_quantity_unit',
     });
 
     final http.Response res;
@@ -121,11 +125,26 @@ class OffClient {
           brand: brand,
           kcal100g: kcal,
           protein100g: protein,
+          unit: unitOf(product),
         ),
       );
     } catch (_) {
       return const OffUnavailable('resposta inválida');
     }
+  }
+
+  /// Líquido (ml) ou sólido (g). Usa o campo explícito `product_quantity_unit`;
+  /// sem ele, olha a quantidade impressa ("250 ml", "1,5 l", "33 cl").
+  /// Não usa a categoria "bebidas": produtos como refrigerante nem sempre a têm.
+  static String unitOf(Map<String, dynamic> product) {
+    final explicit = (product['product_quantity_unit'] as String?)
+        ?.trim()
+        .toLowerCase();
+    if (explicit == 'ml') return 'ml';
+    if (explicit == 'g') return 'g';
+    final quantity = (product['quantity'] as String?)?.toLowerCase() ?? '';
+    final isLiquid = RegExp(r'\d\s*(ml|cl|dl|l|litros?)\b').hasMatch(quantity);
+    return isLiquid ? 'ml' : 'g';
   }
 
   void close() => _client.close();

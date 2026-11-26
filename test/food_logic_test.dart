@@ -43,6 +43,8 @@ void main() {
         'Arroz, integral, cozido (150 g)',
       );
       expect(mealNameFor('Pão', 37.5), 'Pão (37,5 g)');
+      expect(mealNameFor('YoPro', 250, unit: 'ml'), 'YoPro (250 ml)');
+      expect(unitOf(_food(1, 'x')), 'g'); // sem unidade informada vale g
     });
   });
 

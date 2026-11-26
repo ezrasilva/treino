@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -20,12 +21,14 @@ Map<String, Object?> _product({
   String name = 'Leite Condensado Integral moça',
   String brands = 'Nestlé, Moça',
   Map<String, Object?>? nutriments,
+  Map<String, Object?> extra = const {},
 }) => {
   'status': 1,
   'product': {
     'product_name': name,
     'brands': brands,
     'nutriments': nutriments ?? {'energy-kcal_100g': 325, 'proteins_100g': 7},
+    ...extra,
   },
 };
 
@@ -60,7 +63,7 @@ void main() {
         expect(seen.url.path, '/api/v2/product/7891000100103.json');
         expect(
           seen.url.queryParameters['fields'],
-          'product_name,brands,nutriments',
+          'product_name,brands,nutriments,quantity,product_quantity_unit',
         );
       },
     );
@@ -114,6 +117,57 @@ void main() {
         );
       },
     );
+
+    test(
+      'unidade: ml para líquidos (campo explícito ou quantidade), g nos demais',
+      () async {
+        Future<String> unitFor(Map<String, Object?> extra) async {
+          final c = OffClient(
+            client: MockClient((_) async {
+              final body = _product();
+              (body['product'] as Map<String, Object?>).addAll(extra);
+              return _json(body);
+            }),
+          );
+          return ((await c.fetch('7891000100103')) as OffFound).product.unit;
+        }
+
+        expect(
+          await unitFor({'product_quantity_unit': 'ml', 'quantity': '2l'}),
+          'ml',
+        );
+        expect(
+          await unitFor({'product_quantity_unit': 'g', 'quantity': '395 g'}),
+          'g',
+        );
+        expect(await unitFor({'quantity': '250 ml'}), 'ml');
+        expect(await unitFor({'quantity': '1,5 L'}), 'ml');
+        expect(await unitFor({'quantity': '33 cl'}), 'ml');
+        expect(await unitFor({'quantity': '170 g'}), 'g');
+        expect(await unitFor({}), 'g'); // sem informação: sólido
+        // O explícito vence a quantidade impressa.
+        expect(
+          await unitFor({'product_quantity_unit': 'g', 'quantity': '1 l'}),
+          'g',
+        );
+      },
+    );
+
+    test('pede à API os campos de unidade', () async {
+      late http.Request seen;
+      final c = OffClient(
+        client: MockClient((req) async {
+          seen = req;
+          return _json(_product());
+        }),
+      );
+      await c.fetch('7891000100103');
+      expect(
+        seen.url.queryParameters['fields'],
+        contains('product_quantity_unit'),
+      );
+      expect(seen.url.queryParameters['fields'], contains('quantity'));
+    });
 
     test('código inválido nem chega à rede', () async {
       var calls = 0;
@@ -188,6 +242,79 @@ void main() {
       final r = await c.lookup('7891000100103') as LookupManual;
       expect(r.suggestedName, 'Leite Condensado Integral moça - Nestlé');
     });
+
+    test(
+      'bebida escaneada fica em ml e a 2ª consulta (offline) mantém ml',
+      () async {
+        final online = lookupWith(
+          MockClient(
+            (_) async => _json(
+              _product(
+                name: 'YoPro',
+                extra: {'product_quantity_unit': 'ml', 'quantity': '250 ml'},
+              ),
+            ),
+          ),
+        );
+        final first = await online.lookup('7891000100103') as LookupFound;
+        expect(first.food.unit, 'ml');
+
+        final offline = lookupWith(
+          MockClient((_) async => throw http.ClientException('sem rede')),
+        );
+        final second = await offline.lookup('7891000100103') as LookupFound;
+        expect((second.fromCache, second.food.unit), (true, 'ml'));
+      },
+    );
+
+    test(
+      'produto guardado antes da unidade existir é atualizado com internet',
+      () async {
+        await db
+            .into(db.foods)
+            .insert(
+              FoodsCompanion.insert(
+                name: 'YoPro',
+                kcal100g: 68.8,
+                protein100g: 6,
+                source: 'off',
+                barcode: const Value('7891000100103'),
+              ),
+            );
+        final online = lookupWith(
+          MockClient(
+            (_) async => _json(
+              _product(name: 'YoPro', extra: {'product_quantity_unit': 'ml'}),
+            ),
+          ),
+        );
+        final r = await online.lookup('7891000100103') as LookupFound;
+        expect((r.fromCache, r.food.unit), (false, 'ml'));
+        expect((await db.select(db.foods).get()).length, 1);
+      },
+    );
+
+    test(
+      'produto guardado sem unidade e SEM internet: segue em g, sem erro',
+      () async {
+        await db
+            .into(db.foods)
+            .insert(
+              FoodsCompanion.insert(
+                name: 'YoPro',
+                kcal100g: 68.8,
+                protein100g: 6,
+                source: 'off',
+                barcode: const Value('7891000100103'),
+              ),
+            );
+        final offline = lookupWith(
+          MockClient((_) async => throw http.ClientException('sem rede')),
+        );
+        final r = await offline.lookup('7891000100103') as LookupFound;
+        expect((r.fromCache, r.food.unit), (true, null));
+      },
+    );
 
     test('reconsultar atualiza o cache em vez de duplicar', () async {
       final repo = FoodRepo(db);

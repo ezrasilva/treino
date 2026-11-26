@@ -34,7 +34,7 @@ AppDatabase _openV3WithData() {
 
 void main() {
   test(
-    'migração 3→4 cria foods e favorite_meals sem tocar nos dados',
+    'migração 3→5 cria foods e favorite_meals sem tocar nos dados',
     () async {
       final db = _openV3WithData();
       addTearDown(db.close);
@@ -67,7 +67,7 @@ void main() {
 
       expect(await db.customSelect('PRAGMA foreign_key_check').get(), isEmpty);
       final v = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(v.read<int>('user_version'), 4);
+      expect(v.read<int>('user_version'), 5);
     },
   );
 }

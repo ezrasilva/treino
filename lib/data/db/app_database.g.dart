@@ -2390,6 +2390,15 @@ class $FoodsTable extends Foods with TableInfo<$FoodsTable, Food> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _unitMeta = const VerificationMeta('unit');
+  @override
+  late final GeneratedColumn<String> unit = GeneratedColumn<String>(
+    'unit',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -2401,6 +2410,7 @@ class $FoodsTable extends Foods with TableInfo<$FoodsTable, Food> {
     barcode,
     brand,
     groupName,
+    unit,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -2476,6 +2486,12 @@ class $FoodsTable extends Foods with TableInfo<$FoodsTable, Food> {
         groupName.isAcceptableOrUnknown(data['group_name']!, _groupNameMeta),
       );
     }
+    if (data.containsKey('unit')) {
+      context.handle(
+        _unitMeta,
+        unit.isAcceptableOrUnknown(data['unit']!, _unitMeta),
+      );
+    }
     return context;
   }
 
@@ -2521,6 +2537,10 @@ class $FoodsTable extends Foods with TableInfo<$FoodsTable, Food> {
         DriftSqlType.string,
         data['${effectivePrefix}group_name'],
       ),
+      unit: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit'],
+      ),
     );
   }
 
@@ -2540,6 +2560,10 @@ class Food extends DataClass implements Insertable<Food> {
   final String? barcode;
   final String? brand;
   final String? groupName;
+
+  /// Unidade da porção: 'g' (sólidos) ou 'ml' (líquidos, quando a fonte informa).
+  /// Null = produto guardado antes de a unidade existir; vale 'g' até reconsultar.
+  final String? unit;
   const Food({
     required this.id,
     required this.name,
@@ -2550,6 +2574,7 @@ class Food extends DataClass implements Insertable<Food> {
     this.barcode,
     this.brand,
     this.groupName,
+    this.unit,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2570,6 +2595,9 @@ class Food extends DataClass implements Insertable<Food> {
     }
     if (!nullToAbsent || groupName != null) {
       map['group_name'] = Variable<String>(groupName);
+    }
+    if (!nullToAbsent || unit != null) {
+      map['unit'] = Variable<String>(unit);
     }
     return map;
   }
@@ -2593,6 +2621,7 @@ class Food extends DataClass implements Insertable<Food> {
       groupName: groupName == null && nullToAbsent
           ? const Value.absent()
           : Value(groupName),
+      unit: unit == null && nullToAbsent ? const Value.absent() : Value(unit),
     );
   }
 
@@ -2611,6 +2640,7 @@ class Food extends DataClass implements Insertable<Food> {
       barcode: serializer.fromJson<String?>(json['barcode']),
       brand: serializer.fromJson<String?>(json['brand']),
       groupName: serializer.fromJson<String?>(json['groupName']),
+      unit: serializer.fromJson<String?>(json['unit']),
     );
   }
   @override
@@ -2626,6 +2656,7 @@ class Food extends DataClass implements Insertable<Food> {
       'barcode': serializer.toJson<String?>(barcode),
       'brand': serializer.toJson<String?>(brand),
       'groupName': serializer.toJson<String?>(groupName),
+      'unit': serializer.toJson<String?>(unit),
     };
   }
 
@@ -2639,6 +2670,7 @@ class Food extends DataClass implements Insertable<Food> {
     Value<String?> barcode = const Value.absent(),
     Value<String?> brand = const Value.absent(),
     Value<String?> groupName = const Value.absent(),
+    Value<String?> unit = const Value.absent(),
   }) => Food(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -2649,6 +2681,7 @@ class Food extends DataClass implements Insertable<Food> {
     barcode: barcode.present ? barcode.value : this.barcode,
     brand: brand.present ? brand.value : this.brand,
     groupName: groupName.present ? groupName.value : this.groupName,
+    unit: unit.present ? unit.value : this.unit,
   );
   Food copyWithCompanion(FoodsCompanion data) {
     return Food(
@@ -2663,6 +2696,7 @@ class Food extends DataClass implements Insertable<Food> {
       barcode: data.barcode.present ? data.barcode.value : this.barcode,
       brand: data.brand.present ? data.brand.value : this.brand,
       groupName: data.groupName.present ? data.groupName.value : this.groupName,
+      unit: data.unit.present ? data.unit.value : this.unit,
     );
   }
 
@@ -2677,7 +2711,8 @@ class Food extends DataClass implements Insertable<Food> {
           ..write('sourceRef: $sourceRef, ')
           ..write('barcode: $barcode, ')
           ..write('brand: $brand, ')
-          ..write('groupName: $groupName')
+          ..write('groupName: $groupName, ')
+          ..write('unit: $unit')
           ..write(')'))
         .toString();
   }
@@ -2693,6 +2728,7 @@ class Food extends DataClass implements Insertable<Food> {
     barcode,
     brand,
     groupName,
+    unit,
   );
   @override
   bool operator ==(Object other) =>
@@ -2706,7 +2742,8 @@ class Food extends DataClass implements Insertable<Food> {
           other.sourceRef == this.sourceRef &&
           other.barcode == this.barcode &&
           other.brand == this.brand &&
-          other.groupName == this.groupName);
+          other.groupName == this.groupName &&
+          other.unit == this.unit);
 }
 
 class FoodsCompanion extends UpdateCompanion<Food> {
@@ -2719,6 +2756,7 @@ class FoodsCompanion extends UpdateCompanion<Food> {
   final Value<String?> barcode;
   final Value<String?> brand;
   final Value<String?> groupName;
+  final Value<String?> unit;
   const FoodsCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
@@ -2729,6 +2767,7 @@ class FoodsCompanion extends UpdateCompanion<Food> {
     this.barcode = const Value.absent(),
     this.brand = const Value.absent(),
     this.groupName = const Value.absent(),
+    this.unit = const Value.absent(),
   });
   FoodsCompanion.insert({
     this.id = const Value.absent(),
@@ -2740,6 +2779,7 @@ class FoodsCompanion extends UpdateCompanion<Food> {
     this.barcode = const Value.absent(),
     this.brand = const Value.absent(),
     this.groupName = const Value.absent(),
+    this.unit = const Value.absent(),
   }) : name = Value(name),
        kcal100g = Value(kcal100g),
        protein100g = Value(protein100g),
@@ -2754,6 +2794,7 @@ class FoodsCompanion extends UpdateCompanion<Food> {
     Expression<String>? barcode,
     Expression<String>? brand,
     Expression<String>? groupName,
+    Expression<String>? unit,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -2765,6 +2806,7 @@ class FoodsCompanion extends UpdateCompanion<Food> {
       if (barcode != null) 'barcode': barcode,
       if (brand != null) 'brand': brand,
       if (groupName != null) 'group_name': groupName,
+      if (unit != null) 'unit': unit,
     });
   }
 
@@ -2778,6 +2820,7 @@ class FoodsCompanion extends UpdateCompanion<Food> {
     Value<String?>? barcode,
     Value<String?>? brand,
     Value<String?>? groupName,
+    Value<String?>? unit,
   }) {
     return FoodsCompanion(
       id: id ?? this.id,
@@ -2789,6 +2832,7 @@ class FoodsCompanion extends UpdateCompanion<Food> {
       barcode: barcode ?? this.barcode,
       brand: brand ?? this.brand,
       groupName: groupName ?? this.groupName,
+      unit: unit ?? this.unit,
     );
   }
 
@@ -2822,6 +2866,9 @@ class FoodsCompanion extends UpdateCompanion<Food> {
     if (groupName.present) {
       map['group_name'] = Variable<String>(groupName.value);
     }
+    if (unit.present) {
+      map['unit'] = Variable<String>(unit.value);
+    }
     return map;
   }
 
@@ -2836,7 +2883,8 @@ class FoodsCompanion extends UpdateCompanion<Food> {
           ..write('sourceRef: $sourceRef, ')
           ..write('barcode: $barcode, ')
           ..write('brand: $brand, ')
-          ..write('groupName: $groupName')
+          ..write('groupName: $groupName, ')
+          ..write('unit: $unit')
           ..write(')'))
         .toString();
   }
@@ -5033,6 +5081,7 @@ typedef $$FoodsTableCreateCompanionBuilder = FoodsCompanion Function({
   Value<String?> barcode,
   Value<String?> brand,
   Value<String?> groupName,
+  Value<String?> unit,
 });
 typedef $$FoodsTableUpdateCompanionBuilder = FoodsCompanion Function({
   Value<int> id,
@@ -5044,6 +5093,7 @@ typedef $$FoodsTableUpdateCompanionBuilder = FoodsCompanion Function({
   Value<String?> barcode,
   Value<String?> brand,
   Value<String?> groupName,
+  Value<String?> unit,
 });
 
 class $$FoodsTableFilterComposer extends Composer<_$AppDatabase, $FoodsTable> {
@@ -5096,6 +5146,11 @@ class $$FoodsTableFilterComposer extends Composer<_$AppDatabase, $FoodsTable> {
 
   ColumnFilters<String> get groupName => $composableBuilder(
     column: $table.groupName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get unit => $composableBuilder(
+    column: $table.unit,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -5153,6 +5208,11 @@ class $$FoodsTableOrderingComposer
     column: $table.groupName,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get unit => $composableBuilder(
+    column: $table.unit,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$FoodsTableAnnotationComposer
@@ -5192,6 +5252,9 @@ class $$FoodsTableAnnotationComposer
 
   GeneratedColumn<String> get groupName =>
       $composableBuilder(column: $table.groupName, builder: (column) => column);
+
+  GeneratedColumn<String> get unit =>
+      $composableBuilder(column: $table.unit, builder: (column) => column);
 }
 
 class $$FoodsTableTableManager
@@ -5231,6 +5294,7 @@ class $$FoodsTableTableManager
                 Value<String?> barcode = const Value.absent(),
                 Value<String?> brand = const Value.absent(),
                 Value<String?> groupName = const Value.absent(),
+                Value<String?> unit = const Value.absent(),
               }) => FoodsCompanion(
                 id: id,
                 name: name,
@@ -5241,6 +5305,7 @@ class $$FoodsTableTableManager
                 barcode: barcode,
                 brand: brand,
                 groupName: groupName,
+                unit: unit,
               ),
           createCompanionCallback:
               ({
@@ -5253,6 +5318,7 @@ class $$FoodsTableTableManager
                 Value<String?> barcode = const Value.absent(),
                 Value<String?> brand = const Value.absent(),
                 Value<String?> groupName = const Value.absent(),
+                Value<String?> unit = const Value.absent(),
               }) => FoodsCompanion.insert(
                 id: id,
                 name: name,
@@ -5263,6 +5329,7 @@ class $$FoodsTableTableManager
                 barcode: barcode,
                 brand: brand,
                 groupName: groupName,
+                unit: unit,
               ),
           withReferenceMapper: (p0) => p0
               .map(

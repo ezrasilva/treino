@@ -24,7 +24,7 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'treino'));
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -39,6 +39,8 @@ class AppDatabase extends _$AppDatabase {
       if (from == 2) await _migrate2to3(m);
       // As tabelas da dieta são novas na v4: toda versão anterior precisa delas.
       if (from < 4) await _migrate3to4(m);
+      // Quem veio da v3 ou menos já recebe `foods` no formato atual (com `unit`).
+      if (from == 4) await _migrate4to5(m);
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
@@ -85,6 +87,13 @@ class AppDatabase extends _$AppDatabase {
   Future<void> _migrate3to4(Migrator m) async {
     await m.createTable(foods);
     await m.createTable(favoriteMeals);
+  }
+
+  /// v4 → v5: unidade da porção (g ou ml). Alimentos da TACO são sempre 'g';
+  /// os de produtos já consultados ficam sem unidade (null) até serem reconsultados.
+  Future<void> _migrate4to5(Migrator m) async {
+    await m.addColumn(foods, foods.unit);
+    await customStatement("UPDATE foods SET unit = 'g' WHERE source = 'taco'");
   }
 
   Future<void> _seedDefaultPlans() async {

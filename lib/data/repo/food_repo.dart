@@ -27,6 +27,7 @@ class FoodRepo {
           brand: Value(p.brand),
           kcal100g: Value(p.kcal100g),
           protein100g: Value(p.protein100g),
+          unit: Value(p.unit),
         ),
       );
       return (await byBarcode(p.barcode))!;
@@ -42,6 +43,7 @@ class FoodRepo {
             sourceRef: Value(p.barcode),
             barcode: Value(p.barcode),
             brand: Value(p.brand),
+            unit: Value(p.unit),
           ),
         );
     return (_db.select(_db.foods)..where((f) => f.id.equals(id))).getSingle();

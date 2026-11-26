@@ -33,7 +33,21 @@ class BarcodeLookup {
 
   Future<LookupResult> lookup(String barcode) async {
     final cached = await _foods.byBarcode(barcode);
-    if (cached != null) return LookupFound(cached, fromCache: true);
+    if (cached != null && cached.unit != null) {
+      return LookupFound(cached, fromCache: true);
+    }
+    if (cached != null) {
+      // Guardado antes de existir a unidade (g/ml): tenta atualizar; sem rede, segue
+      // com o que tem (em g) em vez de falhar.
+      final refreshed = await _off.fetch(barcode);
+      if (refreshed is OffFound) {
+        return LookupFound(
+          await _foods.cacheOffProduct(refreshed.product),
+          fromCache: false,
+        );
+      }
+      return LookupFound(cached, fromCache: true);
+    }
 
     final result = await _off.fetch(barcode);
     return switch (result) {

@@ -93,7 +93,7 @@ class _FoodSearchPageState extends ConsumerState<FoodSearchPage> {
                     ),
                     subtitle: Text(
                       '${formatNumber(f.kcal100g)} kcal · '
-                      '${formatNumber(f.protein100g)} g prot / 100 g · ${sourceLabel(f)}',
+                      '${formatNumber(f.protein100g)} g prot / 100 ${unitOf(f)} · ${sourceLabel(f)}',
                       style: theme.textTheme.bodySmall,
                     ),
                     onTap: () => _pick(f),

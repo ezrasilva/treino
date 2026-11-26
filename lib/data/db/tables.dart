@@ -80,6 +80,10 @@ class Foods extends Table {
   TextColumn get barcode => text().nullable()();
   TextColumn get brand => text().nullable()();
   TextColumn get groupName => text().nullable()();
+
+  /// Unidade da porção: 'g' (sólidos) ou 'ml' (líquidos, quando a fonte informa).
+  /// Null = produto guardado antes de a unidade existir; vale 'g' até reconsultar.
+  TextColumn get unit => text().nullable()();
 }
 
 /// Refeição favorita (ex.: "arroz + feijão + ovo"): totais prontos para relançar.
