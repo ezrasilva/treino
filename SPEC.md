@@ -1,0 +1,182 @@
+# SPEC — Treino (app de treino e dieta em Flutter + relógio Wear OS)
+
+Documento de escopo do projeto. Cada fase tem seu próprio arquivo em `docs/fases/`.
+Convenção: `(?)` marca o que depende de confirmação. O **estado do trabalho** (pendente, em andamento, feito)
+vive no **MemoryCard** (`.memorycard/`), não nestes arquivos. Ver seção 12.
+
+## 1. Visão
+
+App pessoal para controlar **treino** e **dieta** no dia a dia, feito em **Flutter**, com um app de
+**Wear OS** (Galaxy Watch4 Classic) integrado para registrar séries no pulso e usar dados de saúde
+do relógio. Uso exclusivo do autor, instalado diretamente no aparelho (sem Play Store).
+
+## 2. Princípios
+
+1. **Pessoal e local:** sem contas, sem servidor próprio. Tudo no aparelho.
+2. **Offline-first:** celular e relógio funcionam sem internet. Só a busca de alimentos e a IA (fases 3 e 6) usam rede.
+3. **Open source onde der:** toda dependência nova registra a licença (seção 5). Exceções (Play Services) são declaradas.
+4. **Simples primeiro:** cada fase entrega algo utilizável. Nada de arquitetura além do necessário.
+5. **Sem dados inventados:** valores nutricionais vêm de fontes citadas ou de entrada manual do usuário, nunca de "chute" do código.
+
+## 3. Decisões
+
+### Fechadas
+- Framework: **Flutter** (Dart). Alvo principal: Android. iOS fora do escopo.
+- Uso pessoal, instalação direta (APK).
+- Armazenamento local em SQLite.
+- Treino 4x/semana, divisão superior/inferior (seg, ter, qui, sex).
+- Interface em português do Brasil.
+
+### Em aberto (valor assumido até o autor confirmar)
+| Tema | Pergunta | Assumido por enquanto |
+|---|---|---|
+| Relógio: tecnologia | App Wear em Flutter ou em Kotlin (Wear Compose)? | **Decidir na fase 5**, após um protótipo curto (ver seção 6) |
+| Relógio: offline | Precisa funcionar sem o celular por perto? | **Sim**: guarda localmente e sincroniza depois |
+| Dieta | Como lançar refeições? | Busca em base de alimentos + favoritos; código de barras depois |
+| IA | Entra no escopo? Qual provedor? | Fase 6, opcional, atrás de uma interface trocável |
+| Idioma | Só português? | Só pt-BR (textos centralizados, permite traduzir depois) |
+| Metas | Valores definitivos? | 2.600 kcal e 90 g de proteína são **valores iniciais**; ficam editáveis na fase 2 |
+
+## 4. Escopo por fase
+
+| Fase | Versão | Tema | Arquivo |
+|---|---|---|---|
+| 1 | v0.1 | Fundação do app Flutter | `docs/fases/01-fundacao.md` |
+| 2 | v0.2 | Metas, histórico, exercícios, planos | `docs/fases/02-celular-v0.2.md` |
+| 3 | v0.3 | Dieta: base de alimentos, favoritos, código de barras | `docs/fases/03-dieta-v0.3.md` |
+| 4 | v0.4 | Saúde: Health Connect | `docs/fases/04-saude-v0.4.md` |
+| 5 | v0.5 | Relógio: app Wear OS e sincronização | `docs/fases/05-relogio-v0.5.md` |
+| 6 | v0.6 | IA: resumo semanal e sugestões | `docs/fases/06-ia-v0.6.md` |
+
+**Fora do escopo:** contas de usuário, backend/servidor, rede social, pagamentos, Play Store, iOS,
+prescrição médica ou nutricional (o app registra e mostra números; as metas são do usuário).
+
+## 5. Stack e licenças
+
+Confirmar a licença e a manutenção de cada pacote no pub.dev antes de adotar; `(?)` marca o que eu não verifiquei.
+
+| Uso | Escolha | Licença | Observação |
+|---|---|---|---|
+| Framework | Flutter / Dart | BSD-3 | |
+| Estado | Riverpod (`flutter_riverpod` 3.5.0) | MIT | alternativa: Provider |
+| Banco local | Drift 2.35.4 + `drift_flutter` 0.3.1 (sobre SQLite); dev: `drift_dev`, `build_runner` | MIT | migrações versionadas; usa `build_runner` |
+| Navegação | go_router 18.1.4 | BSD-3 | |
+| UUID | `uuid` 4.6.0 | MIT | `set_logs.uuid` (fase 1) |
+| Localização | `flutter_localizations` (SDK) + `intl` | BSD-3 | widgets do Material em pt-BR |
+| Preferências | `shared_preferences` 2.5.6 | BSD-3 | tema (fase 1); metas (fase 2) |
+| Gráficos | `fl_chart` 1.3.1 | MIT | histórico de peso (fase 2) |
+| HTTP | http | BSD-3 | Open Food Facts (fase 3) |
+| Exercícios | free-exercise-db (JSON + imagens) | (?) | **verificar licença** antes de embutir; alternativa: wger |
+| Alimentos (embalados) | Open Food Facts API | ODbL | exige atribuição |
+| Alimentos (caseiros) | Tabela TACO | (?) | **verificar condições de uso** |
+| Código de barras | (?) `flutter_zxing` ou `mobile_scanner` | (?) | `mobile_scanner` usa ML Kit no Android, pelo que sei (proprietário): conferir; preferir ZXing |
+| Saúde | pacote `health` (Health Connect) | (?) | Samsung Health grava no Health Connect (?) confirmar nas configurações |
+| Sync celular↔relógio | Wear Data Layer (Play Services) | **proprietário, gratuito** | única exceção declarada; exige código nativo (Kotlin) |
+| IA | provedor a definir | — | interface `InsightsProvider` trocável |
+
+Regra: antes de adicionar uma dependência, registrar nome, versão e licença aqui.
+
+## 6. Arquitetura
+
+- **Camadas:** `features/*/ui` (widgets) → `features/*/controller` (Riverpod) → `data/repo` → fontes (Drift, shared_preferences, rede, Health Connect).
+- **Fonte da verdade:** o banco do **celular**. O relógio guarda uma fila local de eventos e envia ao celular.
+- **Sync (fase 5):** eventos imutáveis com `uuid` (ex.: "série registrada"), enviados pelo Data Layer.
+  O celular grava de forma idempotente (mesmo `uuid` nunca duplica).
+- **Código nativo inevitável:** o Data Layer e o recebimento de mensagens do relógio exigem Kotlin no lado Android
+  (`WearableListenerService` + canal de plataforma para o Dart), mesmo com o app todo em Flutter.
+- **Wear OS e Flutter:** pelo que sei, o Flutter não tem suporte oficial a Wear OS; existem pacotes da comunidade.
+  Na fase 5, fazer um **protótipo curto** (tela redonda, entrada rotativa, vibração, fila local) e decidir:
+  1. relógio em Flutter (um só idioma, mais trabalho de adaptação), ou
+  2. relógio em Kotlin com Wear Compose (visual e sensores nativos, segundo idioma no projeto).
+- **Datas:** guardar dia como texto ISO (`yyyy-MM-dd`) e instantes em epoch millis (UTC).
+
+## 7. Estrutura do projeto
+
+```
+treino/
+├── SPEC.md                      # este documento
+├── CLAUDE.md                    # instruções para o Claude Code
+├── .memorycard/                 # gestão do projeto (tasks por fase), versionado no git
+├── skills/memorycard/SKILL.md   # skill do MemoryCard para agentes
+├── README.md
+├── pubspec.yaml
+├── analysis_options.yaml
+├── docs/
+│   ├── fases/                   # um arquivo por fase (01 … 06)
+│   └── decisoes/                # registros curtos de decisões, opcional
+├── assets/
+│   └── seed/                    # (fases 2/3) bases embutidas, se a licença permitir
+├── lib/
+│   ├── main.dart
+│   ├── app.dart                 # tema, rotas (go_router), ProviderScope
+│   ├── core/                    # utilitários de data, constantes, formatadores
+│   ├── data/
+│   │   ├── db/                  # tabelas Drift, AppDatabase, migrações
+│   │   ├── repo/                # repositórios (refeições, séries, peso, planos…)
+│   │   ├── remote/              # Open Food Facts (fase 3)
+│   │   ├── health/              # Health Connect (fase 4)
+│   │   ├── sync/                # eventos e ponte com o relógio (fase 5)
+│   │   └── seed/                # carga inicial de exercícios (fase 2)
+│   ├── insights/                # (fase 6) InsightsProvider
+│   └── features/
+│       ├── today/   workout/   diet/   history/   settings/
+│       │   └── (cada uma com ui/ e controller/)
+│       └── shared/              # widgets reutilizáveis (diálogos, cards)
+├── test/                        # unitários e de widget
+├── android/                     # gerado pelo Flutter; aqui entra o Kotlin do Data Layer (fase 5)
+└── wear/                        # (fase 5) app do relógio: Flutter ou Kotlin, conforme decisão
+```
+
+A pasta `android/` é gerada por `flutter create`. Não editar o que o Flutter gera, exceto onde a fase pedir
+(manifesto, permissões, código nativo do sync).
+
+## 8. Modelo de dados (alvo)
+
+| Tabela | Campos principais | Fase |
+|---|---|---|
+| `meals` | id, date, name, kcal, proteinG, createdAt | 1 |
+| `set_logs` | id, **uuid**, date, exerciseId (ou nome na fase 1), setIndex, reps, weightKg, source (phone/watch) | 1 (uuid desde o início) |
+| `weight_entries` | id, date, kg | 1 |
+| `exercises` | id, name, muscleGroup, equipment, imageRef | 2 |
+| `plans` / `plan_exercises` | id, name, weekday, ordem, esquema (séries × reps) | 2 |
+| `foods` | id, name, kcal100g, protein100g, source | 3 |
+| `favorite_meals` | id, name, kcal, proteinG | 3 |
+| `daily_health` | date, steps, sleepMinutes, avgHr | 4 |
+
+Mudanças de esquema exigem **migração Drift** testada. Nada de apagar o banco do usuário.
+Decisão para já na fase 1: `set_logs` nasce com `uuid`, evitando migração só para isso.
+
+## 9. Convenções
+
+- Código e identificadores em inglês; textos da interface em português.
+- Formatação e lint: `dart format` e `flutter analyze` sem avisos antes de cada commit.
+- Commits pequenos, mensagem no imperativo, um assunto por commit.
+- Nenhuma chave de API no repositório (usar arquivo fora do git ou `--dart-define`).
+- Testes: unitários para regras puras (somas, metas, deduplicação do sync); testes de repositório com Drift em memória.
+
+## 10. Critério de pronto (vale para toda fase)
+
+1. `flutter analyze` sem erros e `flutter test` passando.
+2. `flutter build apk --debug` compila.
+3. Roda no celular real; a fase 5 também no relógio.
+4. Migração de banco testada a partir da versão anterior.
+5. Task da fase no MemoryCard atualizada: checklist marcado e um comentário com o que ficou pendente.
+
+## 11. Histórico
+
+- Nov/2026: primeiro esqueleto em Kotlin/Compose (não compilado) foi **arquivado** ao migrar para Flutter.
+  Aproveitado dele: divisão de treino, telas (Hoje, Treino, Dieta), metas iniciais e o modelo de dados.
+
+## 12. Gestão do projeto (MemoryCard)
+
+O projeto é gerenciado com o [MemoryCard](https://github.com/Covil-Works/MemoryCard): tasks em Markdown dentro de
+`.memorycard/`, versionadas junto com o código.
+
+- **Uma task por fase** (#1 a #6) e a task **#7 "Pendências e decisões do autor"**. O checklist de cada task
+  espelha os entregáveis do arquivo da fase.
+- **Divisão de papéis:** `docs/fases/` diz *o quê* e *como aceitar*; o MemoryCard diz *em que ponto estamos*.
+- **Fluxo:** `memorycard move <id> in-progress` ao começar; `memorycard todo done <id> <n>` ao concluir cada item;
+  `memorycard comment <id> "<texto>"` para registrar decisões e o que ficou pendente; `memorycard move <id> done` ao fechar a fase.
+- **Retomar o contexto:** `memorycard current` ou `memorycard resume <id>`.
+- **Primeira vez em uma máquina:** com o comando `memorycard` instalado, rodar `memorycard init` na raiz do projeto.
+  Como `.memorycard/` já existe, o comando apenas registra o projeto no índice local, sem apagar as tasks.

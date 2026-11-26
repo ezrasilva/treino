@@ -1,0 +1,61 @@
+import 'package:drift/drift.dart';
+
+/// Refeições lançadas. `date` = `yyyy-MM-dd`; `createdAt` = epoch millis (UTC).
+class Meals extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get date => text()();
+  TextColumn get name => text()();
+  IntColumn get kcal => integer()();
+  RealColumn get proteinG => real()();
+  IntColumn get createdAt => integer()();
+}
+
+/// Biblioteca de exercícios (fase 2). `name` é único.
+/// `muscleGroup`, `equipment` e `imageRef` ficam vazios até haver uma base aberta (ver task #7).
+class Exercises extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text().unique()();
+  TextColumn get muscleGroup => text().nullable()();
+  TextColumn get equipment => text().nullable()();
+  TextColumn get imageRef => text().nullable()();
+}
+
+/// Plano de treino. `weekday` segue `DateTime.weekday` (1 = segunda ... 7 = domingo); null = sem dia fixo.
+class Plans extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text()();
+  IntColumn get weekday => integer().nullable()();
+  IntColumn get ordem => integer()();
+}
+
+/// Exercício dentro de um plano, com ordem e esquema (séries × repetições).
+class PlanExercises extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get planId =>
+      integer().references(Plans, #id, onDelete: KeyAction.cascade)();
+  IntColumn get exerciseId => integer().references(Exercises, #id)();
+  IntColumn get ordem => integer()();
+  IntColumn get sets => integer()();
+
+  /// Texto do esquema, ex.: "3x8-12".
+  TextColumn get scheme => text()();
+}
+
+/// Séries registradas. `uuid` existe desde a fase 1 para o sync idempotente da fase 5.
+/// Desde a v2 o exercício é referenciado por `exerciseId` (na v1 era o nome em texto).
+class SetLogs extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get uuid => text().unique()();
+  TextColumn get date => text()();
+  IntColumn get exerciseId => integer().references(Exercises, #id)();
+  IntColumn get setIndex => integer()();
+  IntColumn get reps => integer()();
+  RealColumn get weightKg => real()();
+  TextColumn get source => text().withDefault(const Constant('phone'))();
+}
+
+class WeightEntries extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get date => text()();
+  RealColumn get kg => real()();
+}

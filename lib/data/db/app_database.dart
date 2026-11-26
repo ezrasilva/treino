@@ -1,0 +1,93 @@
+import 'package:drift/drift.dart';
+import 'package:drift_flutter/drift_flutter.dart';
+
+import '../seed/default_plans.dart';
+import 'tables.dart';
+
+part 'app_database.g.dart';
+
+@DriftDatabase(
+  tables: [Meals, Exercises, Plans, PlanExercises, SetLogs, WeightEntries],
+)
+class AppDatabase extends _$AppDatabase {
+  /// Sem argumento abre o banco real do aparelho; testes passam um executor em memória.
+  AppDatabase([QueryExecutor? executor])
+    : super(executor ?? driftDatabase(name: 'treino'));
+
+  @override
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (m) async {
+      await m.createAll();
+      await _seedDefaultPlans();
+    },
+    onUpgrade: (m, from, to) async {
+      if (from < 2) await _migrate1to2(m);
+    },
+    beforeOpen: (details) async {
+      await customStatement('PRAGMA foreign_keys = ON');
+    },
+  );
+
+  /// v1 → v2: cria exercícios/planos, carrega os planos iniciais e troca
+  /// `set_logs.exercise_name` (texto livre) por `exercise_id`.
+  ///
+  /// Mapeamento dos nomes em texto livre: cada nome distinto vira um exercício
+  /// (por nome exato). Nomes que coincidem com os dos planos iniciais reaproveitam
+  /// o mesmo exercício. Nenhuma série, refeição ou peso é descartado.
+  Future<void> _migrate1to2(Migrator m) async {
+    await m.createTable(exercises);
+    await m.createTable(plans);
+    await m.createTable(planExercises);
+    await _seedDefaultPlans();
+    await customStatement(
+      'INSERT OR IGNORE INTO exercises (name) '
+      'SELECT DISTINCT exercise_name FROM set_logs',
+    );
+    await m.alterTable(
+      TableMigration(
+        setLogs,
+        newColumns: [setLogs.exerciseId],
+        columnTransformer: {
+          setLogs.exerciseId: const CustomExpression(
+            '(SELECT e.id FROM exercises e WHERE e.name = exercise_name)',
+          ),
+        },
+      ),
+    );
+  }
+
+  Future<void> _seedDefaultPlans() async {
+    var planOrder = 0;
+    for (final plan in defaultPlans) {
+      final planId = await into(plans).insert(
+        PlansCompanion.insert(
+          name: plan.name,
+          weekday: Value(plan.weekday),
+          ordem: planOrder++,
+        ),
+      );
+      var itemOrder = 0;
+      for (final item in plan.items) {
+        await into(exercises).insert(
+          ExercisesCompanion.insert(name: item.name),
+          mode: InsertMode.insertOrIgnore,
+        );
+        final exerciseId = await (select(
+          exercises,
+        )..where((e) => e.name.equals(item.name))).map((e) => e.id).getSingle();
+        await into(planExercises).insert(
+          PlanExercisesCompanion.insert(
+            planId: planId,
+            exerciseId: exerciseId,
+            ordem: itemOrder++,
+            sets: item.sets,
+            scheme: item.scheme,
+          ),
+        );
+      }
+    }
+  }
+}

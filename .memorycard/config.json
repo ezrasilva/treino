@@ -1,0 +1,28 @@
+{
+  "project": {
+    "id": "e465f05b-4d62-4151-a7b1-0590f9a7c48e",
+    "name": "Treino"
+  },
+  "next_task_id": 8,
+  "columns": [
+    {
+      "id": "todo",
+      "name": "Todo",
+      "order": 0
+    },
+    {
+      "id": "in-progress",
+      "name": "In Progress",
+      "order": 1
+    },
+    {
+      "id": "done",
+      "name": "Done",
+      "order": 2
+    }
+  ],
+  "board": {
+    "sort": "custom"
+  },
+  "task_model": "default"
+}

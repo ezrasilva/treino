@@ -1,0 +1,143 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../core/theme.dart';
+import '../../shared/ui/dialogs.dart';
+import '../../shared/ui/progress_card.dart';
+import '../controller/goals_controller.dart';
+import 'theme_sheet.dart';
+
+class SettingsPage extends ConsumerWidget {
+  const SettingsPage({super.key});
+
+  Future<void> _editGoal(
+    BuildContext context, {
+    required String title,
+    required String label,
+    required String suffix,
+    required int current,
+    required Future<void> Function(int) onSave,
+  }) async {
+    final v = await showFieldsDialog(
+      context,
+      title: title,
+      fields: [
+        FieldSpec(label, integer: true, suffix: suffix, initial: '$current'),
+      ],
+      validate: (v) => (int.tryParse(v[0]) ?? 0) > 0,
+    );
+    if (v != null) await onSave(int.parse(v[0]));
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final goals = ref.watch(goalsProvider);
+    final controller = ref.read(goalsProvider.notifier);
+    final theme = Theme.of(context);
+
+    return Scaffold(
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            const PageHeader(title: 'Ajustes'),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
+                      child: Text(
+                        'Metas diárias',
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                    ListTile(
+                      leading: const Icon(
+                        Icons.local_fire_department_rounded,
+                        color: AppColors.kcal,
+                      ),
+                      title: const Text('Calorias'),
+                      trailing: Text(
+                        '${goals.kcal} kcal',
+                        style: theme.textTheme.titleMedium,
+                      ),
+                      onTap: () => _editGoal(
+                        context,
+                        title: 'Meta de calorias',
+                        label: 'Calorias',
+                        suffix: 'kcal',
+                        current: goals.kcal,
+                        onSave: controller.setKcal,
+                      ),
+                    ),
+                    ListTile(
+                      leading: const Icon(
+                        Icons.egg_alt_rounded,
+                        color: AppColors.protein,
+                      ),
+                      title: const Text('Proteína'),
+                      trailing: Text(
+                        '${goals.proteinG} g',
+                        style: theme.textTheme.titleMedium,
+                      ),
+                      onTap: () => _editGoal(
+                        context,
+                        title: 'Meta de proteína',
+                        label: 'Proteína',
+                        suffix: 'g',
+                        current: goals.proteinG,
+                        onSave: controller.setProteinG,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Card(
+              child: Column(
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.edit_calendar_rounded),
+                    title: const Text('Planos de treino'),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => context.push('/planos'),
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.list_alt_rounded),
+                    title: const Text('Biblioteca de exercícios'),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => context.push('/exercicios'),
+                  ),
+                ],
+              ),
+            ),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Aparência',
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    const ThemeSelector(),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

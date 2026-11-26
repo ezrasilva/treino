@@ -1,0 +1,136 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import 'core/theme.dart';
+import 'features/diet/ui/diet_page.dart';
+import 'features/history/ui/history_page.dart';
+import 'features/plans/ui/exercises_page.dart';
+import 'features/plans/ui/plan_edit_page.dart';
+import 'features/plans/ui/plans_page.dart';
+import 'features/settings/controller/theme_controller.dart';
+import 'features/settings/ui/settings_page.dart';
+import 'features/today/ui/today_page.dart';
+import 'features/workout/ui/workout_page.dart';
+
+final _router = GoRouter(
+  initialLocation: '/hoje',
+  routes: [
+    GoRoute(path: '/planos', builder: (_, _) => const PlansPage()),
+    GoRoute(
+      path: '/planos/:id',
+      builder: (_, state) =>
+          PlanEditPage(planId: int.parse(state.pathParameters['id']!)),
+    ),
+    GoRoute(path: '/exercicios', builder: (_, _) => const ExercisesPage()),
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, shell) => _Shell(shell: shell),
+      branches: [
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/hoje', builder: (_, _) => const TodayPage()),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/treino', builder: (_, _) => const WorkoutPage()),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/dieta', builder: (_, _) => const DietPage()),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/historico', builder: (_, _) => const HistoryPage()),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/ajustes', builder: (_, _) => const SettingsPage()),
+          ],
+        ),
+      ],
+    ),
+  ],
+);
+
+class TreinoApp extends ConsumerWidget {
+  const TreinoApp({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return MaterialApp.router(
+      title: 'Treino',
+      debugShowCheckedModeBanner: false,
+      theme: buildTheme(Brightness.light),
+      darkTheme: buildTheme(Brightness.dark),
+      themeMode: ref.watch(themeModeProvider),
+      locale: const Locale('pt', 'BR'),
+      supportedLocales: const [Locale('pt', 'BR')],
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      builder: (context, child) {
+        // Ícones da barra de status legíveis nos dois temas.
+        final dark = Theme.of(context).brightness == Brightness.dark;
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: (dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark)
+              .copyWith(statusBarColor: Colors.transparent),
+          child: child!,
+        );
+      },
+      routerConfig: _router,
+    );
+  }
+}
+
+class _Shell extends StatelessWidget {
+  const _Shell({required this.shell});
+
+  final StatefulNavigationShell shell;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: shell,
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: shell.currentIndex,
+        onDestinationSelected: (i) =>
+            shell.goBranch(i, initialLocation: i == shell.currentIndex),
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.today_outlined),
+            selectedIcon: Icon(Icons.today),
+            label: 'Hoje',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.fitness_center_outlined),
+            selectedIcon: Icon(Icons.fitness_center),
+            label: 'Treino',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.restaurant_outlined),
+            selectedIcon: Icon(Icons.restaurant),
+            label: 'Dieta',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.show_chart_outlined),
+            selectedIcon: Icon(Icons.show_chart),
+            label: 'Histórico',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.settings_outlined),
+            selectedIcon: Icon(Icons.settings),
+            label: 'Ajustes',
+          ),
+        ],
+      ),
+    );
+  }
+}
