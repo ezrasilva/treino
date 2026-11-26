@@ -66,7 +66,7 @@ Confirmar a licença e a manutenção de cada pacote no pub.dev antes de adotar;
 | Preferências | `shared_preferences` 2.5.6 | BSD-3 | tema (fase 1); metas (fase 2) |
 | Gráficos | `fl_chart` 1.3.1 | MIT | histórico de peso (fase 2) |
 | HTTP | http | BSD-3 | Open Food Facts (fase 3) |
-| Exercícios | free-exercise-db (JSON + imagens) | (?) | **verificar licença** antes de embutir; alternativa: wger |
+| Exercícios | free-exercise-db (**só o JSON**, sem imagens) ou wger | Unlicense (dados do free-exercise-db); CC-BY-SA 3/4 por entrada (wger) | Verificado em 26/11/2026: free-exercise-db declara Unlicense, mas o dono diz não saber a origem das imagens (issues #2 e #12), então **não embutir as imagens**. wger: dados e imagens em CC-BY-SA 3 ou 4 **por entrada**, exige atribuição ao autor e compartilhamento pela mesma licença |
 | Alimentos (embalados) | Open Food Facts API | ODbL | exige atribuição |
 | Alimentos (caseiros) | Tabela TACO | (?) | **verificar condições de uso** |
 | Código de barras | (?) `flutter_zxing` ou `mobile_scanner` | (?) | `mobile_scanner` usa ML Kit no Android, pelo que sei (proprietário): conferir; preferir ZXing |
