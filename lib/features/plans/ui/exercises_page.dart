@@ -5,6 +5,7 @@ import '../../../data/db/app_database.dart';
 import '../../../data/providers.dart';
 import '../../shared/ui/dialogs.dart';
 import '../controller/exercises_controller.dart';
+import 'exercise_info_sheet.dart';
 
 class ExercisesPage extends ConsumerWidget {
   const ExercisesPage({super.key});
@@ -74,16 +75,47 @@ class ExercisesPage extends ConsumerWidget {
                   e.name,
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
+                leading: _thumb(e),
                 subtitle: _subtitle(e),
                 onTap: () => _edit(context, ref, e),
-                trailing: IconButton(
-                  tooltip: 'Apagar exercício',
-                  icon: const Icon(Icons.delete_outline),
-                  onPressed: () => _delete(context, ref, e),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (e.attribution != null)
+                      IconButton(
+                        tooltip: 'Imagem e créditos',
+                        icon: const Icon(Icons.info_outline_rounded),
+                        onPressed: () => showExerciseInfo(context, e),
+                      ),
+                    IconButton(
+                      tooltip: 'Apagar exercício',
+                      icon: const Icon(Icons.delete_outline),
+                      onPressed: () => _delete(context, ref, e),
+                    ),
+                  ],
                 ),
               ),
             ),
         ],
+      ),
+    );
+  }
+
+  Widget? _thumb(Exercise e) {
+    final ref = e.imageRef;
+    if (ref == null) return null;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      // Fundo branco: as ilustrações são traço preto sobre fundo transparente.
+      child: ColoredBox(
+        color: Colors.white,
+        child: Image.asset(
+          ref,
+          width: 48,
+          height: 48,
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => const SizedBox(width: 48, height: 48),
+        ),
       ),
     );
   }

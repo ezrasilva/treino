@@ -66,7 +66,7 @@ Confirmar a licença e a manutenção de cada pacote no pub.dev antes de adotar;
 | Preferências | `shared_preferences` 2.5.6 | BSD-3 | tema (fase 1); metas (fase 2) |
 | Gráficos | `fl_chart` 1.3.1 | MIT | histórico de peso (fase 2) |
 | HTTP | http | BSD-3 | Open Food Facts (fase 3) |
-| Exercícios | free-exercise-db (**só o JSON**, sem imagens) ou wger | Unlicense (dados do free-exercise-db); CC-BY-SA 3/4 por entrada (wger) | Verificado em 26/11/2026: free-exercise-db declara Unlicense, mas o dono diz não saber a origem das imagens (issues #2 e #12), então **não embutir as imagens**. wger: dados e imagens em CC-BY-SA 3 ou 4 **por entrada**, exige atribuição ao autor e compartilhamento pela mesma licença |
+| Exercícios | **wger** (decisão do autor em 26/11/2026), carga embutida como asset | CC-BY-SA 3/4 ou CC0, **por entrada** | 432 exercícios com nome em português e 128 imagens (miniaturas de 400 px, ~5 MB), geradas por `dart run tool/fetch_wger.dart` em `assets/seed/wger/`. Cada exercício guarda `attribution` (autor + licença + fonte), mostrada no detalhe do exercício e em Ajustes > Créditos dos exercícios. Exclui imagens geradas por IA e troca autores que eram e-mail por "colaborador do wger.de". CompartilhaIgual vale só para `assets/seed/wger/` (ver `ATTRIBUTION.md`), não para o código. free-exercise-db descartado: origem das imagens desconhecida |
 | Alimentos (embalados) | Open Food Facts API | ODbL | exige atribuição |
 | Alimentos (caseiros) | Tabela TACO | (?) | **verificar condições de uso** |
 | Código de barras | (?) `flutter_zxing` ou `mobile_scanner` | (?) | `mobile_scanner` usa ML Kit no Android, pelo que sei (proprietário): conferir; preferir ZXing |

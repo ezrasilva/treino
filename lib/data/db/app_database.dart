@@ -15,7 +15,7 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'treino'));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -25,6 +25,9 @@ class AppDatabase extends _$AppDatabase {
     },
     onUpgrade: (m, from, to) async {
       if (from < 2) await _migrate1to2(m);
+      // Na v1→v2, `createTable(exercises)` já cria a tabela no formato atual
+      // (com as colunas da v3); por isso o passo 2→3 só vale para quem estava na v2.
+      if (from == 2) await _migrate2to3(m);
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
@@ -57,6 +60,13 @@ class AppDatabase extends _$AppDatabase {
         },
       ),
     );
+  }
+
+  /// v2 → v3: colunas de origem/atribuição dos exercícios (carga do wger).
+  /// Só adiciona colunas nulas; nenhum dado existente é alterado.
+  Future<void> _migrate2to3(Migrator m) async {
+    await m.addColumn(exercises, exercises.wgerId);
+    await m.addColumn(exercises, exercises.attribution);
   }
 
   Future<void> _seedDefaultPlans() async {

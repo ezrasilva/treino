@@ -1,0 +1,3462 @@
+{
+  "source": "wger.de",
+  "seedVersion": 1,
+  "exercises": [
+    {
+      "wgerId": 167,
+      "name": "Abdominal",
+      "muscleGroup": "Abdômen",
+      "equipment": "Colchonete",
+      "image": "167.png",
+      "attribution": "Texto: wger.de — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Imagem: wger.de — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 167)."
+    },
+    {
+      "wgerId": 1415,
+      "name": "Abdominal com halter",
+      "muscleGroup": "Abdômen",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1415)."
+    },
+    {
+      "wgerId": 1478,
+      "name": "Abdominal com pausa no topo (levitação)",
+      "muscleGroup": "Abdômen",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1478)."
+    },
+    {
+      "wgerId": 174,
+      "name": "Abdominal com Pernas Elevadas",
+      "muscleGroup": "Abdômen",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 174)."
+    },
+    {
+      "wgerId": 1924,
+      "name": "Abdominal máquina 3008",
+      "muscleGroup": "Abdômen",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1924)."
+    },
+    {
+      "wgerId": 172,
+      "name": "Abdominal na Máquina",
+      "muscleGroup": "Abdômen",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 172)."
+    },
+    {
+      "wgerId": 173,
+      "name": "Abdominal na Polia",
+      "muscleGroup": "Abdômen",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 173)."
+    },
+    {
+      "wgerId": 171,
+      "name": "Abdominal no Banco Inclinado",
+      "muscleGroup": "Abdômen",
+      "equipment": "Banco inclinado",
+      "image": "171.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Everkinetic — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 171)."
+    },
+    {
+      "wgerId": 1476,
+      "name": "Abdominal remador com pernas em borboleta",
+      "muscleGroup": "Abdômen",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1476)."
+    },
+    {
+      "wgerId": 1933,
+      "name": "Abdominal supra (variação)",
+      "muscleGroup": "Abdômen",
+      "equipment": "Colchonete",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1933)."
+    },
+    {
+      "wgerId": 1096,
+      "name": "Abdução em pé",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1096)."
+    },
+    {
+      "wgerId": 1380,
+      "name": "Abertura com elástico",
+      "muscleGroup": "Costas",
+      "equipment": "Faixa elástica",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1380)."
+    },
+    {
+      "wgerId": 1826,
+      "name": "Abertura de elástico com rotação externa",
+      "muscleGroup": "Ombros",
+      "equipment": "Faixa elástica",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1826)."
+    },
+    {
+      "wgerId": 1605,
+      "name": "Adução de adutores Copenhagen",
+      "muscleGroup": "Pernas",
+      "equipment": "Banco",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1605)."
+    },
+    {
+      "wgerId": 1115,
+      "name": "Afundo 3D de aquecimento",
+      "muscleGroup": "Cardio",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1115)."
+    },
+    {
+      "wgerId": 1102,
+      "name": "Afundo alternado para trás",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1102)."
+    },
+    {
+      "wgerId": 206,
+      "name": "Afundo caminhando com halteres",
+      "muscleGroup": "Pernas",
+      "equipment": "Halteres",
+      "image": "206.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: nishant0712 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 206)."
+    },
+    {
+      "wgerId": 1324,
+      "name": "Afundo com peso corporal",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1324)."
+    },
+    {
+      "wgerId": 46,
+      "name": "Afundo em pé com barra",
+      "muscleGroup": "Pernas",
+      "equipment": "Barra",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 46)."
+    },
+    {
+      "wgerId": 1830,
+      "name": "Afundo para trás com barra",
+      "muscleGroup": "Pernas",
+      "equipment": "Barra",
+      "image": "1830.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: hans — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1830)."
+    },
+    {
+      "wgerId": 1651,
+      "name": "Afundo para trás com halteres",
+      "muscleGroup": "Pernas",
+      "equipment": "Halteres",
+      "image": "1651.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: AlucardEvil40 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1651)."
+    },
+    {
+      "wgerId": 1706,
+      "name": "Agachamento búlgaro com halteres",
+      "muscleGroup": "Pernas",
+      "equipment": "Halteres",
+      "image": "1706.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: AlucardEvil40 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1706)."
+    },
+    {
+      "wgerId": 124,
+      "name": "Agachamento com Anilha à Frente",
+      "muscleGroup": "Pernas",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 124)."
+    },
+    {
+      "wgerId": 1935,
+      "name": "Agachamento com cinto",
+      "muscleGroup": "Pernas",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1935)."
+    },
+    {
+      "wgerId": 1312,
+      "name": "Agachamento com peso corporal",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1312)."
+    },
+    {
+      "wgerId": 1801,
+      "name": "Agachamento completo com barra",
+      "muscleGroup": "Pernas",
+      "equipment": "Barra",
+      "image": "1801.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Workout Guru — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1801)."
+    },
+    {
+      "wgerId": 1407,
+      "name": "Agachamento cossaco",
+      "muscleGroup": "Pernas",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1407)."
+    },
+    {
+      "wgerId": 1201,
+      "name": "Agachamento cruzado",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1201)."
+    },
+    {
+      "wgerId": 616,
+      "name": "Agachamento de impulso",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: BFad07 — CC0 (http://creativecommons.org/publicdomain/zero/1.0/). Fonte: wger.de (exercício nº 616)."
+    },
+    {
+      "wgerId": 1829,
+      "name": "Agachamento e desenvolvimento com barra ancorada",
+      "muscleGroup": "Pernas",
+      "equipment": "Barra",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1829)."
+    },
+    {
+      "wgerId": 1366,
+      "name": "Agachamento em passada estática com halteres",
+      "muscleGroup": "Pernas",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1366)."
+    },
+    {
+      "wgerId": 257,
+      "name": "Agachamento frontal",
+      "muscleGroup": "Pernas",
+      "equipment": "Barra",
+      "image": "257.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Everkinetic — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 257)."
+    },
+    {
+      "wgerId": 1361,
+      "name": "Agachamento frontal com dois kettlebells",
+      "muscleGroup": "Pernas",
+      "equipment": "Kettlebell",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1361)."
+    },
+    {
+      "wgerId": 1640,
+      "name": "Agachamento frontal com halteres",
+      "muscleGroup": "Pernas",
+      "equipment": "Halteres",
+      "image": "1640.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: AlucardEvil40 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1640)."
+    },
+    {
+      "wgerId": 1414,
+      "name": "Agachamento hack",
+      "muscleGroup": "Pernas",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1414)."
+    },
+    {
+      "wgerId": 43,
+      "name": "Agachamento hack com barra",
+      "muscleGroup": "Pernas",
+      "equipment": "Barra",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 43)."
+    },
+    {
+      "wgerId": 291,
+      "name": "Agachamento hindu",
+      "muscleGroup": "Pernas",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 291)."
+    },
+    {
+      "wgerId": 1733,
+      "name": "Agachamento isométrico até a falha",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": "1733.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Tierrasverdes — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1733)."
+    },
+    {
+      "wgerId": 1653,
+      "name": "Agachamento lateral com halter",
+      "muscleGroup": "Pernas",
+      "equipment": null,
+      "image": "1653.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: AlucardEvil40 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1653)."
+    },
+    {
+      "wgerId": 977,
+      "name": "Agachamento no caixote",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 977)."
+    },
+    {
+      "wgerId": 718,
+      "name": "Agachamento parede",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: Blablabla — CC0 (http://creativecommons.org/publicdomain/zero/1.0/). Fonte: wger.de (exercício nº 718)."
+    },
+    {
+      "wgerId": 203,
+      "name": "Agachamento taça com halter",
+      "muscleGroup": "Pernas",
+      "equipment": "Halteres",
+      "image": "203.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: philip — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 203)."
+    },
+    {
+      "wgerId": 615,
+      "name": "Agachamentos",
+      "muscleGroup": "Pernas",
+      "equipment": "Barra",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 615)."
+    },
+    {
+      "wgerId": 632,
+      "name": "Agachamentos de sumô",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: sophialj — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 632)."
+    },
+    {
+      "wgerId": 1245,
+      "name": "Alavanca frontal",
+      "muscleGroup": "Abdômen",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1245)."
+    },
+    {
+      "wgerId": 1214,
+      "name": "Alavanca frontal agrupada",
+      "muscleGroup": "Costas",
+      "equipment": "Barra fixa",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1214)."
+    },
+    {
+      "wgerId": 1742,
+      "name": "Alavanca traseira na barra fixa",
+      "muscleGroup": "Costas",
+      "equipment": "Barra fixa",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1742)."
+    },
+    {
+      "wgerId": 1843,
+      "name": "Alongamento borboleta",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1843)."
+    },
+    {
+      "wgerId": 1577,
+      "name": "Alongamento bretzel",
+      "muscleGroup": "Costas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1577)."
+    },
+    {
+      "wgerId": 1450,
+      "name": "Alongamento cobra",
+      "muscleGroup": "Costas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1450)."
+    },
+    {
+      "wgerId": 1400,
+      "name": "Alongamento cruzado de isquiotibiais",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1400)."
+    },
+    {
+      "wgerId": 1590,
+      "name": "Alongamento de braços e pescoço",
+      "muscleGroup": "Abdômen",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1590)."
+    },
+    {
+      "wgerId": 1536,
+      "name": "Alongamento de deltoides",
+      "muscleGroup": "Ombros",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1536)."
+    },
+    {
+      "wgerId": 1867,
+      "name": "Alongamento de flexores do quadril",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": "1867.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Davidgj32 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1867)."
+    },
+    {
+      "wgerId": 1712,
+      "name": "Alongamento de flexão horizontal do ombro",
+      "muscleGroup": "Ombros",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1712)."
+    },
+    {
+      "wgerId": 1840,
+      "name": "Alongamento de isquiotibiais com perna flexionada",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1840)."
+    },
+    {
+      "wgerId": 1398,
+      "name": "Alongamento de isquiotibiais sentado",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1398)."
+    },
+    {
+      "wgerId": 1710,
+      "name": "Alongamento de ombros ajoelhado",
+      "muscleGroup": "Ombros",
+      "equipment": "Banco",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1710)."
+    },
+    {
+      "wgerId": 1713,
+      "name": "Alongamento de peitoral no batente",
+      "muscleGroup": "Peito",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1713)."
+    },
+    {
+      "wgerId": 1589,
+      "name": "Alongamento de pernas e quadril",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1589)."
+    },
+    {
+      "wgerId": 1010,
+      "name": "Alongamento de pescoço",
+      "muscleGroup": "Costas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1010)."
+    },
+    {
+      "wgerId": 1009,
+      "name": "Alongamento de pescoço para direita",
+      "muscleGroup": "Ombros",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1009)."
+    },
+    {
+      "wgerId": 1008,
+      "name": "Alongamento de pescoço para esquerda",
+      "muscleGroup": "Ombros",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1008)."
+    },
+    {
+      "wgerId": 1027,
+      "name": "Alongamento de prece com apoio elevado",
+      "muscleGroup": "Costas",
+      "equipment": "Banco",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1027)."
+    },
+    {
+      "wgerId": 1835,
+      "name": "Alongamento de rotação externa",
+      "muscleGroup": "Ombros",
+      "equipment": "Barra",
+      "image": "1835.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Nick E — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1835)."
+    },
+    {
+      "wgerId": 1013,
+      "name": "Alongamento do elevador da escápula esquerdo",
+      "muscleGroup": "Costas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1013)."
+    },
+    {
+      "wgerId": 1844,
+      "name": "Alongamento do sapo",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1844)."
+    },
+    {
+      "wgerId": 1921,
+      "name": "Alongamento extremo de dorsal",
+      "muscleGroup": "Costas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1921)."
+    },
+    {
+      "wgerId": 1920,
+      "name": "Alongamento extremo de ombro",
+      "muscleGroup": "Ombros",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1920)."
+    },
+    {
+      "wgerId": 1919,
+      "name": "Alongamento extremo de peitoral",
+      "muscleGroup": "Peito",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1919)."
+    },
+    {
+      "wgerId": 1011,
+      "name": "Alongamento frontal do pescoço",
+      "muscleGroup": "Costas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1011)."
+    },
+    {
+      "wgerId": 1452,
+      "name": "Alongamento joelho ao peito",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": "1452.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Davidgj32 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1452)."
+    },
+    {
+      "wgerId": 1141,
+      "name": "Arabesque unilateral",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": "1141.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: cleen — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1141)."
+    },
+    {
+      "wgerId": 1294,
+      "name": "Arco femoral unilateral",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1294)."
+    },
+    {
+      "wgerId": 1445,
+      "name": "Arremesso (jerk)",
+      "muscleGroup": "Ombros",
+      "equipment": "Barra",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1445)."
+    },
+    {
+      "wgerId": 1525,
+      "name": "Arremesso de bola ao chão",
+      "muscleGroup": "Cardio",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1525)."
+    },
+    {
+      "wgerId": 1901,
+      "name": "Arremesso e desenvolvimento",
+      "muscleGroup": "Ombros",
+      "equipment": "Barra",
+      "image": "1901.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: nishant0712 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1901)."
+    },
+    {
+      "wgerId": 1638,
+      "name": "Arremesso e desenvolvimento com barra",
+      "muscleGroup": "Ombros",
+      "equipment": "Halteres",
+      "image": "1638.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Rottekongen — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1638)."
+    },
+    {
+      "wgerId": 1360,
+      "name": "Arremesso e desenvolvimento com kettlebells",
+      "muscleGroup": "Braços",
+      "equipment": "Kettlebell",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1360)."
+    },
+    {
+      "wgerId": 1446,
+      "name": "Arremesso olímpico (clean and jerk)",
+      "muscleGroup": "Ombros",
+      "equipment": "Barra",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1446)."
+    },
+    {
+      "wgerId": 960,
+      "name": "Balanço com kettlebell",
+      "muscleGroup": "Pernas",
+      "equipment": "Kettlebell",
+      "image": "960.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 960)."
+    },
+    {
+      "wgerId": 1395,
+      "name": "Balanço de perna cruzado",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1395)."
+    },
+    {
+      "wgerId": 1409,
+      "name": "Bandeira do dragão",
+      "muscleGroup": "Abdômen",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1409)."
+    },
+    {
+      "wgerId": 1545,
+      "name": "Barra fixa arqueiro",
+      "muscleGroup": "Costas",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1545)."
+    },
+    {
+      "wgerId": 1737,
+      "name": "Barra fixa assistida",
+      "muscleGroup": "Costas",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1737)."
+    },
+    {
+      "wgerId": 1929,
+      "name": "Barra fixa assistida (variação)",
+      "muscleGroup": "Costas",
+      "equipment": "Faixa elástica",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1929)."
+    },
+    {
+      "wgerId": 1741,
+      "name": "Barra fixa em L",
+      "muscleGroup": "Braços",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1741)."
+    },
+    {
+      "wgerId": 1282,
+      "name": "Barra fixa isométrica com pegada invertida",
+      "muscleGroup": "Costas",
+      "equipment": "Barra fixa",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1282)."
+    },
+    {
+      "wgerId": 1252,
+      "name": "Barra fixa no front lever",
+      "muscleGroup": "Abdômen",
+      "equipment": "Barra fixa",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1252)."
+    },
+    {
+      "wgerId": 152,
+      "name": "Barra Fixa Supinada",
+      "muscleGroup": "Costas",
+      "equipment": "Barra fixa",
+      "image": "152.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Everkinetic — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 152)."
+    },
+    {
+      "wgerId": 272,
+      "name": "Biceps Martelo",
+      "muscleGroup": "Braços",
+      "equipment": "Halteres",
+      "image": "272.png",
+      "attribution": "Texto: roneydya — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Everkinetic — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 272)."
+    },
+    {
+      "wgerId": 1630,
+      "name": "Blaze",
+      "muscleGroup": "Cardio",
+      "equipment": "Banco, Halteres, Kettlebell",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1630)."
+    },
+    {
+      "wgerId": 1579,
+      "name": "Bronco",
+      "muscleGroup": "Cardio",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1579)."
+    },
+    {
+      "wgerId": 989,
+      "name": "Bulgarian split squats direita",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 989)."
+    },
+    {
+      "wgerId": 988,
+      "name": "Bulgarian split squats esquerda",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": "988.png",
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Franpol — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 988)."
+    },
+    {
+      "wgerId": 997,
+      "name": "Burpee sem flexão",
+      "muscleGroup": "Peito",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 997)."
+    },
+    {
+      "wgerId": 369,
+      "name": "Cadeira extensora",
+      "muscleGroup": "Pernas",
+      "equipment": null,
+      "image": "369.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 369)."
+    },
+    {
+      "wgerId": 1391,
+      "name": "Caminhada do elefante",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1391)."
+    },
+    {
+      "wgerId": 1116,
+      "name": "Caminhada do fazendeiro com halteres",
+      "muscleGroup": "Pernas",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1116)."
+    },
+    {
+      "wgerId": 57,
+      "name": "Caminhada do urso 2",
+      "muscleGroup": "Peito",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 57)."
+    },
+    {
+      "wgerId": 1514,
+      "name": "Caminhada lateral",
+      "muscleGroup": "Costas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1514)."
+    },
+    {
+      "wgerId": 1618,
+      "name": "Cardio na bicicleta estática",
+      "muscleGroup": "Cardio",
+      "equipment": "Peso corporal",
+      "image": "1618.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1618)."
+    },
+    {
+      "wgerId": 1387,
+      "name": "Chutes frontais para posterior de coxa",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": "1387.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: captive0592 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1387)."
+    },
+    {
+      "wgerId": 177,
+      "name": "Ciclismo",
+      "muscleGroup": "Cardio",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 177)."
+    },
+    {
+      "wgerId": 1438,
+      "name": "Clean (levantamento olímpico)",
+      "muscleGroup": "Pernas",
+      "equipment": "Barra",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1438)."
+    },
+    {
+      "wgerId": 990,
+      "name": "Coice",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 990)."
+    },
+    {
+      "wgerId": 1723,
+      "name": "Coice de glúteo na máquina",
+      "muscleGroup": "Pernas",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1723)."
+    },
+    {
+      "wgerId": 1509,
+      "name": "Coice de tríceps na polia",
+      "muscleGroup": "Braços",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1509)."
+    },
+    {
+      "wgerId": 1487,
+      "name": "Combo Y e W na hiperextensão",
+      "muscleGroup": "Costas",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1487)."
+    },
+    {
+      "wgerId": 1823,
+      "name": "Concha",
+      "muscleGroup": "Abdômen",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1823)."
+    },
+    {
+      "wgerId": 1842,
+      "name": "Concha com elástico",
+      "muscleGroup": "Pernas",
+      "equipment": "Faixa elástica",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1842)."
+    },
+    {
+      "wgerId": 993,
+      "name": "Corda de Salto: saltos básicos",
+      "muscleGroup": "Cardio",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 993)."
+    },
+    {
+      "wgerId": 1524,
+      "name": "Cordas navais",
+      "muscleGroup": "Cardio",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1524)."
+    },
+    {
+      "wgerId": 319,
+      "name": "Corrida leve",
+      "muscleGroup": "Cardio",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 319)."
+    },
+    {
+      "wgerId": 1318,
+      "name": "Corrida saltada com joelhos altos",
+      "muscleGroup": "Cardio",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1318)."
+    },
+    {
+      "wgerId": 323,
+      "name": "Cross-over na polia",
+      "muscleGroup": "Peito",
+      "equipment": "Polia",
+      "image": "323.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Everkinetic — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 323)."
+    },
+    {
+      "wgerId": 238,
+      "name": "Crucifixo com halteres",
+      "muscleGroup": "Peito",
+      "equipment": "Halteres",
+      "image": "238.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: cshep442 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 238)."
+    },
+    {
+      "wgerId": 1469,
+      "name": "Crucifixo curvado na polia",
+      "muscleGroup": "Peito",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1469)."
+    },
+    {
+      "wgerId": 239,
+      "name": "Crucifixo declinado com halteres",
+      "muscleGroup": "Peito",
+      "equipment": "Banco, Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 239)."
+    },
+    {
+      "wgerId": 308,
+      "name": "Crucifixo inclinado com halteres",
+      "muscleGroup": "Peito",
+      "equipment": "Halteres, Banco inclinado",
+      "image": "308.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: yuhonas/free-exercise-db — CC0 (http://creativecommons.org/publicdomain/zero/1.0/). Fonte: wger.de (exercício nº 308)."
+    },
+    {
+      "wgerId": 1936,
+      "name": "Crucifixo inverso na polia (unilateral)",
+      "muscleGroup": "Ombros",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1936)."
+    },
+    {
+      "wgerId": 237,
+      "name": "Crucifixo na polia",
+      "muscleGroup": "Peito",
+      "equipment": "Polia",
+      "image": "237.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Everkinetic — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 237)."
+    },
+    {
+      "wgerId": 1691,
+      "name": "Crucifixo na polia para peitoral inferior",
+      "muscleGroup": "Peito",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1691)."
+    },
+    {
+      "wgerId": 1689,
+      "name": "Crucifixo na polia para peitoral médio",
+      "muscleGroup": "Peito",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1689)."
+    },
+    {
+      "wgerId": 1690,
+      "name": "Crucifixo na polia para peitoral superior",
+      "muscleGroup": "Peito",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1690)."
+    },
+    {
+      "wgerId": 994,
+      "name": "Círculos com o braço pra frente",
+      "muscleGroup": "Braços",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 994)."
+    },
+    {
+      "wgerId": 995,
+      "name": "Círculos com o braço pra trás",
+      "muscleGroup": "Braços",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 995)."
+    },
+    {
+      "wgerId": 1670,
+      "name": "Círculos de perna (frente-trás)",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: Jhonatan — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1670)."
+    },
+    {
+      "wgerId": 1016,
+      "name": "Círculos de pescoço no sentido anti-horário (var.)",
+      "muscleGroup": "Costas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1016)."
+    },
+    {
+      "wgerId": 1015,
+      "name": "Círculos de pescoço no sentido horário",
+      "muscleGroup": "Costas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1015)."
+    },
+    {
+      "wgerId": 1864,
+      "name": "Círculos de tornozelo",
+      "muscleGroup": "Pernas",
+      "equipment": null,
+      "image": "1864.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Davidgj32 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1864)."
+    },
+    {
+      "wgerId": 178,
+      "name": "Dead Bug",
+      "muscleGroup": "Abdômen",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 178)."
+    },
+    {
+      "wgerId": 20,
+      "name": "Desenvolvimento Arnold",
+      "muscleGroup": "Ombros",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 20)."
+    },
+    {
+      "wgerId": 1504,
+      "name": "Desenvolvimento Bradford com halteres",
+      "muscleGroup": "Ombros",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1504)."
+    },
+    {
+      "wgerId": 193,
+      "name": "Desenvolvimento diagonal",
+      "muscleGroup": "Ombros",
+      "equipment": "Banco",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 193)."
+    },
+    {
+      "wgerId": 1441,
+      "name": "Desenvolvimento inclinado com halteres",
+      "muscleGroup": "Ombros",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1441)."
+    },
+    {
+      "wgerId": 1442,
+      "name": "Desenvolvimento Kreis com halteres",
+      "muscleGroup": "Ombros",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1442)."
+    },
+    {
+      "wgerId": 1556,
+      "name": "Devil press",
+      "muscleGroup": "Ombros",
+      "equipment": "Halteres",
+      "image": "1556.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Settebello — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1556)."
+    },
+    {
+      "wgerId": 1248,
+      "name": "Do topo da barra fixa à alavanca frontal",
+      "muscleGroup": "Abdômen",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1248)."
+    },
+    {
+      "wgerId": 1578,
+      "name": "Dobradiça de quadril",
+      "muscleGroup": "Pernas",
+      "equipment": "Barra",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1578)."
+    },
+    {
+      "wgerId": 1241,
+      "name": "Dorsiflexão com elástico",
+      "muscleGroup": "Pernas",
+      "equipment": "Faixa elástica",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1241)."
+    },
+    {
+      "wgerId": 1021,
+      "name": "Elevação da panturrilha direita",
+      "muscleGroup": "Panturrilhas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1021)."
+    },
+    {
+      "wgerId": 702,
+      "name": "Elevação da panturrilha esquerda",
+      "muscleGroup": "Panturrilhas",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: McMarcel13 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 702)."
+    },
+    {
+      "wgerId": 1606,
+      "name": "Elevação de braços em T, Y e I",
+      "muscleGroup": "Braços",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1606)."
+    },
+    {
+      "wgerId": 978,
+      "name": "Elevação de joelhos",
+      "muscleGroup": "Abdômen",
+      "equipment": "Barra fixa",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 978)."
+    },
+    {
+      "wgerId": 1243,
+      "name": "Elevação de panturrilha bilateral",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": "1243.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: erikocobra — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1243)."
+    },
+    {
+      "wgerId": 590,
+      "name": "Elevação de panturrilha na máquina (sentado)",
+      "muscleGroup": "Panturrilhas",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 590)."
+    },
+    {
+      "wgerId": 1466,
+      "name": "Elevação de panturrilha na máquina de hack",
+      "muscleGroup": "Pernas",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1466)."
+    },
+    {
+      "wgerId": 1203,
+      "name": "Elevação de panturrilha na perna esquerda",
+      "muscleGroup": "Panturrilhas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1203)."
+    },
+    {
+      "wgerId": 148,
+      "name": "Elevação de Panturrilha no Hack",
+      "muscleGroup": "Panturrilhas",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 148)."
+    },
+    {
+      "wgerId": 377,
+      "name": "Elevação de pernas deitado",
+      "muscleGroup": "Abdômen",
+      "equipment": "Colchonete",
+      "image": "377.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Everkinetic — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 377)."
+    },
+    {
+      "wgerId": 378,
+      "name": "Elevação de pernas em pé",
+      "muscleGroup": "Abdômen",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 378)."
+    },
+    {
+      "wgerId": 979,
+      "name": "Elevação de pernas na barra fixa",
+      "muscleGroup": "Abdômen",
+      "equipment": "Barra fixa",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 979)."
+    },
+    {
+      "wgerId": 1889,
+      "name": "Elevação de pernas no banco declinado",
+      "muscleGroup": "Abdômen",
+      "equipment": "Banco inclinado",
+      "image": "1889.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: nishant0712 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1889)."
+    },
+    {
+      "wgerId": 283,
+      "name": "Elevação de pernas suspenso",
+      "muscleGroup": "Abdômen",
+      "equipment": "Barra fixa",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 283)."
+    },
+    {
+      "wgerId": 292,
+      "name": "Elevação de quadril deitado",
+      "muscleGroup": "Costas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 292)."
+    },
+    {
+      "wgerId": 112,
+      "name": "Elevação do corpo na prancha",
+      "muscleGroup": "Braços",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 112)."
+    },
+    {
+      "wgerId": 1879,
+      "name": "Elevação em Y com halteres no banco inclinado",
+      "muscleGroup": "Ombros",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1879)."
+    },
+    {
+      "wgerId": 1458,
+      "name": "Elevação em Y cruzada na polia",
+      "muscleGroup": "Costas",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1458)."
+    },
+    {
+      "wgerId": 254,
+      "name": "Elevação frontal com anilha",
+      "muscleGroup": "Ombros",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 254)."
+    },
+    {
+      "wgerId": 1731,
+      "name": "Elevação frontal na polia",
+      "muscleGroup": "Ombros",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1731)."
+    },
+    {
+      "wgerId": 1745,
+      "name": "Elevação frontal na polia com barra pequena",
+      "muscleGroup": "Ombros",
+      "equipment": "Polia",
+      "image": "1745.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1745)."
+    },
+    {
+      "wgerId": 1754,
+      "name": "Elevação lateral 45 graus",
+      "muscleGroup": "Ombros",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1754)."
+    },
+    {
+      "wgerId": 82,
+      "name": "Elevação lateral curvado",
+      "muscleGroup": "Ombros",
+      "equipment": "Banco, Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 82)."
+    },
+    {
+      "wgerId": 351,
+      "name": "Elevação lateral e frontal combinada",
+      "muscleGroup": "Ombros",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 351)."
+    },
+    {
+      "wgerId": 1654,
+      "name": "Elevação lateral na mãquina",
+      "muscleGroup": "Ombros",
+      "equipment": "Colchonete",
+      "image": "1654.png",
+      "attribution": "Texto: roneydya — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: roneydya — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1654)."
+    },
+    {
+      "wgerId": 1378,
+      "name": "Elevação lateral na polia (unilateral)",
+      "muscleGroup": "Ombros",
+      "equipment": "Polia",
+      "image": "1378.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: carlos3c — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1378)."
+    },
+    {
+      "wgerId": 1882,
+      "name": "Elevação lateral na polia alta",
+      "muscleGroup": "Ombros",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1882)."
+    },
+    {
+      "wgerId": 1807,
+      "name": "Elevação lateral na polia por trás do corpo",
+      "muscleGroup": "Ombros",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1807)."
+    },
+    {
+      "wgerId": 1602,
+      "name": "Elevação no plano escapular com halteres",
+      "muscleGroup": "Ombros",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1602)."
+    },
+    {
+      "wgerId": 1825,
+      "name": "Elevação posterior com apoio no peito",
+      "muscleGroup": "Ombros",
+      "equipment": "Banco, Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1825)."
+    },
+    {
+      "wgerId": 294,
+      "name": "Elevação pélvica",
+      "muscleGroup": "Pernas",
+      "equipment": "Barra, Banco",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 294)."
+    },
+    {
+      "wgerId": 1642,
+      "name": "Elevação pélvica com halter (variação)",
+      "muscleGroup": "Pernas",
+      "equipment": "Halteres",
+      "image": "1642.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: AlucardEvil40 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1642)."
+    },
+    {
+      "wgerId": 1686,
+      "name": "Elevação pélvica com supino unilateral",
+      "muscleGroup": "Braços",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1686)."
+    },
+    {
+      "wgerId": 1503,
+      "name": "Elevação pélvica sapo com halter",
+      "muscleGroup": "Pernas",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1503)."
+    },
+    {
+      "wgerId": 1234,
+      "name": "Elevação pélvica unilateral com halter",
+      "muscleGroup": "Pernas",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1234)."
+    },
+    {
+      "wgerId": 962,
+      "name": "Elíptico",
+      "muscleGroup": "Cardio",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 962)."
+    },
+    {
+      "wgerId": 570,
+      "name": "Encolher os ombros",
+      "muscleGroup": "Ombros",
+      "equipment": "Peso corporal",
+      "image": "570.png",
+      "attribution": "Texto: BFad07 — CC0 (http://creativecommons.org/publicdomain/zero/1.0/). Imagem: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 570)."
+    },
+    {
+      "wgerId": 1925,
+      "name": "Encolhimento com barra Silverback",
+      "muscleGroup": "Ombros",
+      "equipment": "Barra",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1925)."
+    },
+    {
+      "wgerId": 572,
+      "name": "Encolhimento com halteres",
+      "muscleGroup": "Ombros",
+      "equipment": "Halteres",
+      "image": "572.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: AlucardEvil40 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 572)."
+    },
+    {
+      "wgerId": 1472,
+      "name": "Encolhimento na polia baixa (para dentro)",
+      "muscleGroup": "Ombros",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1472)."
+    },
+    {
+      "wgerId": 1143,
+      "name": "Extensão de coluna na máquina",
+      "muscleGroup": "Costas",
+      "equipment": null,
+      "image": "1143.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Franpol — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1143)."
+    },
+    {
+      "wgerId": 1132,
+      "name": "Extensão de glúteo na máquina",
+      "muscleGroup": "Pernas",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1132)."
+    },
+    {
+      "wgerId": 1131,
+      "name": "Extensão de glúteo na polia",
+      "muscleGroup": "Pernas",
+      "equipment": "Polia",
+      "image": "1131.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Franpol — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1131)."
+    },
+    {
+      "wgerId": 1881,
+      "name": "Extensão de punho com halteres",
+      "muscleGroup": "Braços",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1881)."
+    },
+    {
+      "wgerId": 50,
+      "name": "Extensão de tríceps com barra",
+      "muscleGroup": "Braços",
+      "equipment": "Barra",
+      "image": "50.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Franpol — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 50)."
+    },
+    {
+      "wgerId": 211,
+      "name": "Extensão de tríceps com halter",
+      "muscleGroup": "Braços",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 211)."
+    },
+    {
+      "wgerId": 1661,
+      "name": "Extensão de tríceps na polia",
+      "muscleGroup": "Braços",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1661)."
+    },
+    {
+      "wgerId": 1298,
+      "name": "Extensão de tríceps na polia alta cruzada",
+      "muscleGroup": "Braços",
+      "equipment": "Polia",
+      "image": "1298.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: JackSparrow — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1298)."
+    },
+    {
+      "wgerId": 1662,
+      "name": "Extensão de tríceps na polia com rotação interna",
+      "muscleGroup": "Braços",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1662)."
+    },
+    {
+      "wgerId": 660,
+      "name": "Extensões de tríceps no cabo com barra",
+      "muscleGroup": "Braços",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 660)."
+    },
+    {
+      "wgerId": 820,
+      "name": "Fingerboard com borda de 20 mm",
+      "muscleGroup": "Braços",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 820)."
+    },
+    {
+      "wgerId": 364,
+      "name": "Flexora",
+      "muscleGroup": "Pernas",
+      "equipment": null,
+      "image": "364.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Franpol — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 364)."
+    },
+    {
+      "wgerId": 132,
+      "name": "Flexão burpee",
+      "muscleGroup": "Peito",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: er0355 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 132)."
+    },
+    {
+      "wgerId": 1777,
+      "name": "Flexão com déficit",
+      "muscleGroup": "Peito",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1777)."
+    },
+    {
+      "wgerId": 801,
+      "name": "Flexão com halteres",
+      "muscleGroup": "Peito",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 801)."
+    },
+    {
+      "wgerId": 1554,
+      "name": "Flexão com palma",
+      "muscleGroup": "Peito",
+      "equipment": "Peso corporal",
+      "image": "1554.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Settebello — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1554)."
+    },
+    {
+      "wgerId": 1086,
+      "name": "Flexão com pegada fechada",
+      "muscleGroup": "Peito",
+      "equipment": "Peso corporal",
+      "image": "1086.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: philip — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1086)."
+    },
+    {
+      "wgerId": 1833,
+      "name": "Flexão de isquiotibiais com deslizador no chão",
+      "muscleGroup": "Ombros",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1833)."
+    },
+    {
+      "wgerId": 1603,
+      "name": "Flexão de joelhos com elástico",
+      "muscleGroup": "Panturrilhas",
+      "equipment": "Faixa elástica",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1603)."
+    },
+    {
+      "wgerId": 51,
+      "name": "Flexão de Punho com Barra",
+      "muscleGroup": "Braços",
+      "equipment": "Barra, Banco",
+      "image": "51.png",
+      "attribution": "Texto: burenl — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 51)."
+    },
+    {
+      "wgerId": 1006,
+      "name": "Flexão de queixo",
+      "muscleGroup": "Costas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1006)."
+    },
+    {
+      "wgerId": 1392,
+      "name": "Flexão de tronco em pé",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": "1392.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Everkinetic — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 1392)."
+    },
+    {
+      "wgerId": 1112,
+      "name": "Flexão Declinada",
+      "muscleGroup": "Peito",
+      "equipment": "Banco, Banco inclinado",
+      "image": "1112.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: anon1337 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1112)."
+    },
+    {
+      "wgerId": 282,
+      "name": "Flexão em parada de mãos",
+      "muscleGroup": "Ombros",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 282)."
+    },
+    {
+      "wgerId": 985,
+      "name": "Flexão em T",
+      "muscleGroup": "Braços",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 985)."
+    },
+    {
+      "wgerId": 1716,
+      "name": "Flexão escapular inclinada",
+      "muscleGroup": "Peito",
+      "equipment": "Banco",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1716)."
+    },
+    {
+      "wgerId": 1080,
+      "name": "Flexão hindu",
+      "muscleGroup": "Ombros",
+      "equipment": null,
+      "image": "1080.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Imobard — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1080)."
+    },
+    {
+      "wgerId": 1111,
+      "name": "Flexão inclinada",
+      "muscleGroup": "Peito",
+      "equipment": "Banco, Banco inclinado",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1111)."
+    },
+    {
+      "wgerId": 314,
+      "name": "Flexão isométrica com deslocamento lateral",
+      "muscleGroup": "Peito",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 314)."
+    },
+    {
+      "wgerId": 1650,
+      "name": "Flexão lateral com halter",
+      "muscleGroup": "Abdômen",
+      "equipment": "Halteres",
+      "image": "1650.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: AlucardEvil40 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1650)."
+    },
+    {
+      "wgerId": 1188,
+      "name": "Flexão lateral de tronco",
+      "muscleGroup": "Abdômen",
+      "equipment": "Halteres",
+      "image": "1188.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1188)."
+    },
+    {
+      "wgerId": 1217,
+      "name": "Flexão nos dedos",
+      "muscleGroup": "Braços",
+      "equipment": "Peso corporal",
+      "image": "1217.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1217)."
+    },
+    {
+      "wgerId": 454,
+      "name": "Flexão Pike",
+      "muscleGroup": "Braços",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: Nash — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 454)."
+    },
+    {
+      "wgerId": 1242,
+      "name": "Flexão plantar com elástico",
+      "muscleGroup": "Pernas",
+      "equipment": "Faixa elástica",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1242)."
+    },
+    {
+      "wgerId": 475,
+      "name": "Flexões de braço",
+      "muscleGroup": "Costas",
+      "equipment": "Barra fixa",
+      "image": "475.png",
+      "attribution": "Texto: wger.de — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Imagem: Imobard — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 475)."
+    },
+    {
+      "wgerId": 194,
+      "name": "Fundos Para Tríceps",
+      "muscleGroup": "Peito",
+      "equipment": "Peso corporal",
+      "image": "194.png",
+      "attribution": "Texto: BFad07 — CC0 (http://creativecommons.org/publicdomain/zero/1.0/). Imagem: cshep442 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 194)."
+    },
+    {
+      "wgerId": 301,
+      "name": "Hiperextensão lombar",
+      "muscleGroup": "Costas",
+      "equipment": null,
+      "image": "301.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Everkinetic — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 301)."
+    },
+    {
+      "wgerId": 1809,
+      "name": "Hiperextensão reversa",
+      "muscleGroup": "Pernas",
+      "equipment": "Banco",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1809)."
+    },
+    {
+      "wgerId": 1018,
+      "name": "Inclinação lateral de cabeça",
+      "muscleGroup": "Costas",
+      "equipment": "Peso corporal",
+      "image": "1018.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1018)."
+    },
+    {
+      "wgerId": 984,
+      "name": "Investidas",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": "984.png",
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Franpol — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 984)."
+    },
+    {
+      "wgerId": 1101,
+      "name": "Isometria de barra fixa",
+      "muscleGroup": "Costas",
+      "equipment": "Barra fixa",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1101)."
+    },
+    {
+      "wgerId": 297,
+      "name": "Isometria de canoínha",
+      "muscleGroup": "Abdômen",
+      "equipment": "Colchonete",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 297)."
+    },
+    {
+      "wgerId": 382,
+      "name": "Isometria em L",
+      "muscleGroup": "Abdômen",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 382)."
+    },
+    {
+      "wgerId": 1852,
+      "name": "Isometria em L (variação)",
+      "muscleGroup": "Abdômen",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1852)."
+    },
+    {
+      "wgerId": 1853,
+      "name": "Isometria em L com apoio dos pés",
+      "muscleGroup": "Abdômen",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1853)."
+    },
+    {
+      "wgerId": 284,
+      "name": "Isometria entre duas polias",
+      "muscleGroup": "Braços",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 284)."
+    },
+    {
+      "wgerId": 31,
+      "name": "Isometria lateral com halteres",
+      "muscleGroup": "Braços",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 31)."
+    },
+    {
+      "wgerId": 1914,
+      "name": "Isometria nas paralelas",
+      "muscleGroup": "Ombros",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1914)."
+    },
+    {
+      "wgerId": 1693,
+      "name": "Isometria no supino inclinado",
+      "muscleGroup": "Peito",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1693)."
+    },
+    {
+      "wgerId": 1302,
+      "name": "JM press",
+      "muscleGroup": "Braços",
+      "equipment": "Barra",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1302)."
+    },
+    {
+      "wgerId": 983,
+      "name": "Joelhos para cima",
+      "muscleGroup": "Cardio",
+      "equipment": "Peso corporal",
+      "image": "983.png",
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 983)."
+    },
+    {
+      "wgerId": 1434,
+      "name": "Lat pull com halter",
+      "muscleGroup": "Costas",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1434)."
+    },
+    {
+      "wgerId": 371,
+      "name": "Leg press",
+      "muscleGroup": "Pernas",
+      "equipment": null,
+      "image": "371.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 371)."
+    },
+    {
+      "wgerId": 374,
+      "name": "Leg press com pés abertos",
+      "muscleGroup": "Pernas",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 374)."
+    },
+    {
+      "wgerId": 373,
+      "name": "Leg press com pés fechados",
+      "muscleGroup": "Pernas",
+      "equipment": null,
+      "image": "373.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Franpol — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 373)."
+    },
+    {
+      "wgerId": 145,
+      "name": "Lenhador na Polia",
+      "muscleGroup": "Abdômen",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 145)."
+    },
+    {
+      "wgerId": 376,
+      "name": "Levantamento de pernas",
+      "muscleGroup": "Pernas",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: BFad07 — CC0 (http://creativecommons.org/publicdomain/zero/1.0/). Fonte: wger.de (exercício nº 376)."
+    },
+    {
+      "wgerId": 184,
+      "name": "Levantamento terra",
+      "muscleGroup": "Costas",
+      "equipment": "Barra",
+      "image": "184.png",
+      "attribution": "Texto: wger.de — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Imagem: philip — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 184)."
+    },
+    {
+      "wgerId": 1003,
+      "name": "Levantamento terra com Kettlebell",
+      "muscleGroup": "Costas",
+      "equipment": "Kettlebell",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1003)."
+    },
+    {
+      "wgerId": 484,
+      "name": "Levantamento terra em rack",
+      "muscleGroup": "Costas",
+      "equipment": null,
+      "image": "484.png",
+      "attribution": "Texto: roneydya — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Everkinetic — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 484)."
+    },
+    {
+      "wgerId": 1860,
+      "name": "Liberação de adutores com rolo",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": "1860.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Davidgj32 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1860)."
+    },
+    {
+      "wgerId": 1859,
+      "name": "Liberação de glúteo com rolo",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": "1859.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Davidgj32 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1859)."
+    },
+    {
+      "wgerId": 1854,
+      "name": "Liberação de panturrilha com rolo",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": "1854.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Davidgj32 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1854)."
+    },
+    {
+      "wgerId": 1855,
+      "name": "Liberação de posterior de coxa com rolo",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": "1855.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Davidgj32 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1855)."
+    },
+    {
+      "wgerId": 1858,
+      "name": "Liberação de quadríceps com rolo",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": "1858.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Davidgj32 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1858)."
+    },
+    {
+      "wgerId": 1856,
+      "name": "Liberação de tibial anterior com rolo",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": "1856.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Davidgj32 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1856)."
+    },
+    {
+      "wgerId": 1857,
+      "name": "Liberação de trato iliotibial com rolo",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": "1857.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Davidgj32 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1857)."
+    },
+    {
+      "wgerId": 1363,
+      "name": "Liberação miofascial com rolo",
+      "muscleGroup": "Costas",
+      "equipment": null,
+      "image": "1363.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1363)."
+    },
+    {
+      "wgerId": 999,
+      "name": "Lunge reverso",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": "999.png",
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: philip — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 999)."
+    },
+    {
+      "wgerId": 1000,
+      "name": "Mergulho em solo",
+      "muscleGroup": "Braços",
+      "equipment": "Peso corporal",
+      "image": "1000.png",
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Franpol — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1000)."
+    },
+    {
+      "wgerId": 197,
+      "name": "Mergulho entre dois bancos",
+      "muscleGroup": "Braços",
+      "equipment": "Banco",
+      "image": "197.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Everkinetic — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 197)."
+    },
+    {
+      "wgerId": 1774,
+      "name": "Mergulho na cadeira",
+      "muscleGroup": "Ombros",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1774)."
+    },
+    {
+      "wgerId": 1320,
+      "name": "Mergulho no chão para tríceps",
+      "muscleGroup": "Braços",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1320)."
+    },
+    {
+      "wgerId": 1838,
+      "name": "Mobilidade de ombro com elástico",
+      "muscleGroup": "Ombros",
+      "equipment": "Faixa elástica",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1838)."
+    },
+    {
+      "wgerId": 1865,
+      "name": "Mobilidade de tornozelo com elástico",
+      "muscleGroup": "Pernas",
+      "equipment": null,
+      "image": "1865.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Davidgj32 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1865)."
+    },
+    {
+      "wgerId": 996,
+      "name": "Montanhistas",
+      "muscleGroup": "Peito",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 996)."
+    },
+    {
+      "wgerId": 1223,
+      "name": "Palmas acima da cabeça",
+      "muscleGroup": "Braços",
+      "equipment": "Peso corporal",
+      "image": "1223.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Lynn_McIntyre — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1223)."
+    },
+    {
+      "wgerId": 146,
+      "name": "Panturrilha no Leg Press",
+      "muscleGroup": "Panturrilhas",
+      "equipment": null,
+      "image": "146.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 146)."
+    },
+    {
+      "wgerId": 1515,
+      "name": "Panturrilha no leg press (variação)",
+      "muscleGroup": "Pernas",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1515)."
+    },
+    {
+      "wgerId": 1516,
+      "name": "Parada de mãos",
+      "muscleGroup": "Ombros",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1516)."
+    },
+    {
+      "wgerId": 1020,
+      "name": "Pistol squats direita",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1020)."
+    },
+    {
+      "wgerId": 456,
+      "name": "Pistol squats esquerda",
+      "muscleGroup": "Pernas",
+      "equipment": null,
+      "image": "456.png",
+      "attribution": "Texto: minifigmaster125 — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Imagem: wakanda90 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 456)."
+    },
+    {
+      "wgerId": 1314,
+      "name": "Polichinelo",
+      "muscleGroup": "Cardio",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1314)."
+    },
+    {
+      "wgerId": 320,
+      "name": "Polichinelos",
+      "muscleGroup": "Pernas",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: student1234 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 320)."
+    },
+    {
+      "wgerId": 1263,
+      "name": "Ponte de costas",
+      "muscleGroup": "Costas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1263)."
+    },
+    {
+      "wgerId": 1906,
+      "name": "Ponte de quadril",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1906)."
+    },
+    {
+      "wgerId": 1846,
+      "name": "Posição de cavalo (abertura lateral)",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1846)."
+    },
+    {
+      "wgerId": 1238,
+      "name": "Posição de sapo",
+      "muscleGroup": "Abdômen",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1238)."
+    },
+    {
+      "wgerId": 1002,
+      "name": "Postura da criança (Balsana)",
+      "muscleGroup": "Costas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1002)."
+    },
+    {
+      "wgerId": 1087,
+      "name": "Power clean com halteres a partir da coxa",
+      "muscleGroup": "Costas",
+      "equipment": "Halteres",
+      "image": "1087.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: philip — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1087)."
+    },
+    {
+      "wgerId": 1001,
+      "name": "Prancha alta",
+      "muscleGroup": "Peito",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1001)."
+    },
+    {
+      "wgerId": 1475,
+      "name": "Prancha com joelho ao cotovelo oposto",
+      "muscleGroup": "Abdômen",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1475)."
+    },
+    {
+      "wgerId": 260,
+      "name": "Prancha com rotação e passagem de perna",
+      "muscleGroup": "Abdômen",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 260)."
+    },
+    {
+      "wgerId": 1286,
+      "name": "Prancha dinâmica com saltos",
+      "muscleGroup": "Abdômen",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1286)."
+    },
+    {
+      "wgerId": 1307,
+      "name": "Prancha frontal",
+      "muscleGroup": "Abdômen",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1307)."
+    },
+    {
+      "wgerId": 1911,
+      "name": "Prancha gato",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1911)."
+    },
+    {
+      "wgerId": 458,
+      "name": "Prancha horizontal",
+      "muscleGroup": "Abdômen",
+      "equipment": "Peso corporal",
+      "image": "458.png",
+      "attribution": "Texto: YYCfit / BFad07 — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Imagem: utkb — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 458)."
+    },
+    {
+      "wgerId": 312,
+      "name": "Prancha inclinada com toque alternado no chão",
+      "muscleGroup": "Abdômen",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 312)."
+    },
+    {
+      "wgerId": 1019,
+      "name": "Prancha lateral direita",
+      "muscleGroup": "Abdômen",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1019)."
+    },
+    {
+      "wgerId": 580,
+      "name": "Prancha lateral esquerda",
+      "muscleGroup": "Abdômen",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: http://www.bodybuilding.com/ — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 580)."
+    },
+    {
+      "wgerId": 279,
+      "name": "Preensão manual",
+      "muscleGroup": "Braços",
+      "equipment": null,
+      "image": "279.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 279)."
+    },
+    {
+      "wgerId": 1457,
+      "name": "Press around na polia",
+      "muscleGroup": "Peito",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1457)."
+    },
+    {
+      "wgerId": 1827,
+      "name": "Pressão abdominal contra os joelhos",
+      "muscleGroup": "Abdômen",
+      "equipment": "Colchonete",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1827)."
+    },
+    {
+      "wgerId": 981,
+      "name": "Progressos",
+      "muscleGroup": "Pernas",
+      "equipment": "Banco",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 981)."
+    },
+    {
+      "wgerId": 477,
+      "name": "Pull Ups na máquina",
+      "muscleGroup": "Costas",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 477)."
+    },
+    {
+      "wgerId": 161,
+      "name": "Pullover com Halter no Banco Transversal",
+      "muscleGroup": "Peito",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 161)."
+    },
+    {
+      "wgerId": 355,
+      "name": "Puxada Alta",
+      "muscleGroup": "Costas",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: br_Orion — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 355)."
+    },
+    {
+      "wgerId": 723,
+      "name": "Puxada alta aberta",
+      "muscleGroup": "Costas",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 723)."
+    },
+    {
+      "wgerId": 1125,
+      "name": "Puxada alta aberta supinada",
+      "muscleGroup": "Costas",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1125)."
+    },
+    {
+      "wgerId": 1702,
+      "name": "Puxada alta com pegada aberta (variação)",
+      "muscleGroup": "Costas",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1702)."
+    },
+    {
+      "wgerId": 158,
+      "name": "Puxada Alta com Pegada Fechada",
+      "muscleGroup": "Costas",
+      "equipment": null,
+      "image": "158.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 158)."
+    },
+    {
+      "wgerId": 1136,
+      "name": "Puxada alta com pegada neutra",
+      "muscleGroup": "Costas",
+      "equipment": "Polia",
+      "image": "1136.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Franpol — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1136)."
+    },
+    {
+      "wgerId": 1659,
+      "name": "Puxada alta cruzada unilateral",
+      "muscleGroup": "Costas",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1659)."
+    },
+    {
+      "wgerId": 79,
+      "name": "Puxada alta curvado com halteres",
+      "muscleGroup": "Ombros",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 79)."
+    },
+    {
+      "wgerId": 1127,
+      "name": "Puxada alta fechada supinada",
+      "muscleGroup": "Costas",
+      "equipment": "Polia",
+      "image": "1127.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Franpol — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1127)."
+    },
+    {
+      "wgerId": 354,
+      "name": "Puxada alta inclinando o tronco",
+      "muscleGroup": "Costas",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 354)."
+    },
+    {
+      "wgerId": 1138,
+      "name": "Puxada alta no banco inclinado",
+      "muscleGroup": "Costas",
+      "equipment": "Polia",
+      "image": "1138.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Franpol — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1138)."
+    },
+    {
+      "wgerId": 1927,
+      "name": "Puxada alta supinada",
+      "muscleGroup": "Costas",
+      "equipment": "Barra fixa",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1927)."
+    },
+    {
+      "wgerId": 1470,
+      "name": "Puxada alta unilateral meio ajoelhado",
+      "muscleGroup": "Costas",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1470)."
+    },
+    {
+      "wgerId": 1280,
+      "name": "Puxada de Biceps",
+      "muscleGroup": "Braços",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: daniel.escada — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1280)."
+    },
+    {
+      "wgerId": 1639,
+      "name": "Puxada de halteres para o rosto curvado",
+      "muscleGroup": "Costas",
+      "equipment": "Halteres",
+      "image": "1639.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: AlucardEvil40 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1639)."
+    },
+    {
+      "wgerId": 1751,
+      "name": "Puxada entre as pernas na polia",
+      "muscleGroup": "Pernas",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1751)."
+    },
+    {
+      "wgerId": 1732,
+      "name": "Puxada facial com elástico amarelo/verde",
+      "muscleGroup": "Costas",
+      "equipment": "Faixa elástica",
+      "image": "1732.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: 54str — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1732)."
+    },
+    {
+      "wgerId": 1687,
+      "name": "Puxada lateral em posição de urso",
+      "muscleGroup": "Abdômen",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1687)."
+    },
+    {
+      "wgerId": 222,
+      "name": "Puxada para o rosto na polia",
+      "muscleGroup": "Ombros",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 222)."
+    },
+    {
+      "wgerId": 694,
+      "name": "Remada alta com halteres",
+      "muscleGroup": "Ombros",
+      "equipment": "Halteres",
+      "image": "694.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: cshep442 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 694)."
+    },
+    {
+      "wgerId": 289,
+      "name": "Remada alta explosiva",
+      "muscleGroup": "Ombros",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 289)."
+    },
+    {
+      "wgerId": 1486,
+      "name": "Remada alternada na polia alta",
+      "muscleGroup": "Costas",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1486)."
+    },
+    {
+      "wgerId": 1219,
+      "name": "Remada australiana",
+      "muscleGroup": "Braços",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1219)."
+    },
+    {
+      "wgerId": 394,
+      "name": "Remada baixa",
+      "muscleGroup": "Costas",
+      "equipment": "Polia",
+      "image": "394.png",
+      "attribution": "Texto: wger.de — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Imagem: Everkinetic — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 394)."
+    },
+    {
+      "wgerId": 1283,
+      "name": "Remada com halteres apoiada no peito",
+      "muscleGroup": "Costas",
+      "equipment": "Banco, Halteres",
+      "image": "1283.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: carlos3c — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1283)."
+    },
+    {
+      "wgerId": 310,
+      "name": "Remada com halteres no banco inclinado",
+      "muscleGroup": "Costas",
+      "equipment": "Halteres, Banco inclinado",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 310)."
+    },
+    {
+      "wgerId": 83,
+      "name": "Remada Curvada",
+      "muscleGroup": "Costas",
+      "equipment": "Barra",
+      "image": "83.png",
+      "attribution": "Texto: br_Orion — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Everkinetic — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 83)."
+    },
+    {
+      "wgerId": 1698,
+      "name": "Remada curvada com pegada pronada",
+      "muscleGroup": "Costas",
+      "equipment": "Barra",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1698)."
+    },
+    {
+      "wgerId": 1699,
+      "name": "Remada curvada com pegada supinada",
+      "muscleGroup": "Costas",
+      "equipment": "Barra",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1699)."
+    },
+    {
+      "wgerId": 1082,
+      "name": "Remada curvada com rotação externa",
+      "muscleGroup": "Costas",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1082)."
+    },
+    {
+      "wgerId": 84,
+      "name": "Remada curvada inversa",
+      "muscleGroup": "Costas",
+      "equipment": "Barra",
+      "image": "84.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Everkinetic — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 84)."
+    },
+    {
+      "wgerId": 1463,
+      "name": "Remada curvada supinada com halteres",
+      "muscleGroup": "Braços",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1463)."
+    },
+    {
+      "wgerId": 81,
+      "name": "Remada curvado com halteres",
+      "muscleGroup": "Costas",
+      "equipment": "Banco, Halteres",
+      "image": "81.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Franpol — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 81)."
+    },
+    {
+      "wgerId": 923,
+      "name": "Remada deitado com halteres + encolhimento sentado",
+      "muscleGroup": "Costas",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 923)."
+    },
+    {
+      "wgerId": 380,
+      "name": "Remada em máquina articulada",
+      "muscleGroup": "Costas",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 380)."
+    },
+    {
+      "wgerId": 1501,
+      "name": "Remada gorila com halteres",
+      "muscleGroup": "Costas",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1501)."
+    },
+    {
+      "wgerId": 1303,
+      "name": "Remada Helms",
+      "muscleGroup": "Costas",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1303)."
+    },
+    {
+      "wgerId": 349,
+      "name": "Remada lateral unilateral na polia",
+      "muscleGroup": "Ombros",
+      "equipment": "Polia",
+      "image": "349.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: philip — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 349)."
+    },
+    {
+      "wgerId": 1492,
+      "name": "Remada na polia alta ajoelhado",
+      "muscleGroup": "Costas",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1492)."
+    },
+    {
+      "wgerId": 1227,
+      "name": "Remada para deltoide posterior com halteres",
+      "muscleGroup": "Ombros",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1227)."
+    },
+    {
+      "wgerId": 1471,
+      "name": "Remada unilateral pesada (Kroc)",
+      "muscleGroup": "Costas",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1471)."
+    },
+    {
+      "wgerId": 1828,
+      "name": "Retração abdominal",
+      "muscleGroup": "Abdômen",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1828)."
+    },
+    {
+      "wgerId": 1877,
+      "name": "Retração escapular com elástico",
+      "muscleGroup": "Costas",
+      "equipment": "Faixa elástica",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1877)."
+    },
+    {
+      "wgerId": 1573,
+      "name": "Roda abdominal",
+      "muscleGroup": "Abdômen",
+      "equipment": "Peso corporal",
+      "image": "1573.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1573)."
+    },
+    {
+      "wgerId": 1909,
+      "name": "Roda de pernas",
+      "muscleGroup": "Abdômen",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1909)."
+    },
+    {
+      "wgerId": 41,
+      "name": "Rollout abdominal com barra",
+      "muscleGroup": "Abdômen",
+      "equipment": "Barra",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 41)."
+    },
+    {
+      "wgerId": 1225,
+      "name": "Rosca aberta com halteres",
+      "muscleGroup": "Braços",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1225)."
+    },
+    {
+      "wgerId": 1012,
+      "name": "Rosca alternada",
+      "muscleGroup": "Braços",
+      "equipment": "Halteres",
+      "image": "1012.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Franpol — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1012)."
+    },
+    {
+      "wgerId": 1192,
+      "name": "Rosca alternada com halteres",
+      "muscleGroup": "Braços",
+      "equipment": "Halteres",
+      "image": "1192.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Franpol — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1192)."
+    },
+    {
+      "wgerId": 1224,
+      "name": "Rosca arrastada com halteres",
+      "muscleGroup": "Braços",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1224)."
+    },
+    {
+      "wgerId": 1493,
+      "name": "Rosca bayesiana na polia",
+      "muscleGroup": "Braços",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1493)."
+    },
+    {
+      "wgerId": 1608,
+      "name": "Rosca bíceps com peso corporal",
+      "muscleGroup": "Braços",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1608)."
+    },
+    {
+      "wgerId": 1424,
+      "name": "Rosca bíceps na máquina",
+      "muscleGroup": "Braços",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1424)."
+    },
+    {
+      "wgerId": 958,
+      "name": "Rosca bíceps no TRX",
+      "muscleGroup": "Braços",
+      "equipment": "Peso corporal",
+      "image": "958.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: cynomops — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 958)."
+    },
+    {
+      "wgerId": 1931,
+      "name": "Rosca com halteres",
+      "muscleGroup": "Braços",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1931)."
+    },
+    {
+      "wgerId": 1482,
+      "name": "Rosca com halteres com impulso",
+      "muscleGroup": "Braços",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1482)."
+    },
+    {
+      "wgerId": 974,
+      "name": "Rosca com kettlebell (duas mãos)",
+      "muscleGroup": "Braços",
+      "equipment": "Kettlebell",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 974)."
+    },
+    {
+      "wgerId": 1666,
+      "name": "Rosca com ombro elevado",
+      "muscleGroup": "Braços",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1666)."
+    },
+    {
+      "wgerId": 202,
+      "name": "Rosca concentrada com halter",
+      "muscleGroup": "Braços",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 202)."
+    },
+    {
+      "wgerId": 1109,
+      "name": "Rosca concentrada na polia",
+      "muscleGroup": "Braços",
+      "equipment": "Polia",
+      "image": "1109.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Franpol — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1109)."
+    },
+    {
+      "wgerId": 1333,
+      "name": "Rosca de punho com pegada supinada",
+      "muscleGroup": "Braços",
+      "equipment": "Halteres",
+      "image": "1333.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1333)."
+    },
+    {
+      "wgerId": 48,
+      "name": "Rosca de punho inversa com barra",
+      "muscleGroup": "Braços",
+      "equipment": "Barra, Banco",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 48)."
+    },
+    {
+      "wgerId": 91,
+      "name": "Rosca direta com barra reta",
+      "muscleGroup": "Braços",
+      "equipment": "Barra",
+      "image": "91.png",
+      "attribution": "Texto: roneydya — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Everkinetic — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 91)."
+    },
+    {
+      "wgerId": 94,
+      "name": "Rosca direta com barra SZ (variação)",
+      "muscleGroup": "Braços",
+      "equipment": "Barra W",
+      "image": "94.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Franpol — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 94)."
+    },
+    {
+      "wgerId": 92,
+      "name": "Rosca direta com halteres",
+      "muscleGroup": "Braços",
+      "equipment": "Halteres",
+      "image": "92.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Everkinetic — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 92)."
+    },
+    {
+      "wgerId": 1290,
+      "name": "Rosca direta com pegada pronada",
+      "muscleGroup": "Braços",
+      "equipment": "Barra",
+      "image": "1290.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Franpol — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1290)."
+    },
+    {
+      "wgerId": 95,
+      "name": "Rosca direta na polia",
+      "muscleGroup": "Braços",
+      "equipment": "Polia",
+      "image": "95.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Everkinetic — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 95)."
+    },
+    {
+      "wgerId": 1512,
+      "name": "Rosca drop",
+      "muscleGroup": "Braços",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1512)."
+    },
+    {
+      "wgerId": 1226,
+      "name": "Rosca e desenvolvimento com halteres",
+      "muscleGroup": "Braços",
+      "equipment": "Halteres",
+      "image": "1226.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Lynn_McIntyre — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1226)."
+    },
+    {
+      "wgerId": 204,
+      "name": "Rosca inclinada com halteres",
+      "muscleGroup": "Braços",
+      "equipment": "Halteres",
+      "image": "204.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: yuhonas/free-exercise-db — CC0 (http://creativecommons.org/publicdomain/zero/1.0/). Fonte: wger.de (exercício nº 204)."
+    },
+    {
+      "wgerId": 1511,
+      "name": "Rosca Kong",
+      "muscleGroup": "Braços",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1511)."
+    },
+    {
+      "wgerId": 1567,
+      "name": "Rosca martelo alternada com halteres",
+      "muscleGroup": "Braços",
+      "equipment": "Halteres",
+      "image": "1567.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Mariano_O — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1567)."
+    },
+    {
+      "wgerId": 1502,
+      "name": "Rosca martelo cruzada com halteres",
+      "muscleGroup": "Braços",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1502)."
+    },
+    {
+      "wgerId": 275,
+      "name": "Rosca martelo na polia",
+      "muscleGroup": "Braços",
+      "equipment": "Polia",
+      "image": "275.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Everkinetic — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 275)."
+    },
+    {
+      "wgerId": 1531,
+      "name": "Rosca na polia",
+      "muscleGroup": "Braços",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1531)."
+    },
+    {
+      "wgerId": 1779,
+      "name": "Rotação com barra ancorada",
+      "muscleGroup": "Abdômen",
+      "equipment": "Barra",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1779)."
+    },
+    {
+      "wgerId": 1912,
+      "name": "Rotação de core",
+      "muscleGroup": "Abdômen",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1912)."
+    },
+    {
+      "wgerId": 1429,
+      "name": "Rotação de ombro com halter",
+      "muscleGroup": "Ombros",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1429)."
+    },
+    {
+      "wgerId": 915,
+      "name": "Rotação de ombros com anilha (volante)",
+      "muscleGroup": "Ombros",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 915)."
+    },
+    {
+      "wgerId": 1863,
+      "name": "Rotação de quadril deitado",
+      "muscleGroup": "Pernas",
+      "equipment": null,
+      "image": "1863.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Davidgj32 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1863)."
+    },
+    {
+      "wgerId": 1004,
+      "name": "Rotação do ombro para frente",
+      "muscleGroup": "Costas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1004)."
+    },
+    {
+      "wgerId": 1005,
+      "name": "Rotação do ombro para trás",
+      "muscleGroup": "Costas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1005)."
+    },
+    {
+      "wgerId": 142,
+      "name": "Rotação Externa na Polia",
+      "muscleGroup": "Ombros",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 142)."
+    },
+    {
+      "wgerId": 285,
+      "name": "Salto com joelhos altos",
+      "muscleGroup": "Cardio",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 285)."
+    },
+    {
+      "wgerId": 1325,
+      "name": "Salto lateral com impulso",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": "1325.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: cleen — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1325)."
+    },
+    {
+      "wgerId": 1204,
+      "name": "Sessão de cardio na bicicleta",
+      "muscleGroup": "Cardio",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1204)."
+    },
+    {
+      "wgerId": 987,
+      "name": "Side split squats direita",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 987)."
+    },
+    {
+      "wgerId": 986,
+      "name": "Side split squats esquerda",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 986)."
+    },
+    {
+      "wgerId": 1449,
+      "name": "Simulador de escada (ClimbMill)",
+      "muscleGroup": "Cardio",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1449)."
+    },
+    {
+      "wgerId": 992,
+      "name": "Split squats direita",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 992)."
+    },
+    {
+      "wgerId": 991,
+      "name": "Split squats esquerda",
+      "muscleGroup": "Pernas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 991)."
+    },
+    {
+      "wgerId": 627,
+      "name": "Stiff",
+      "muscleGroup": "Pernas",
+      "equipment": "Barra",
+      "image": null,
+      "attribution": "Texto: admin — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 627)."
+    },
+    {
+      "wgerId": 1910,
+      "name": "Superman ajoelhado",
+      "muscleGroup": "Costas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1910)."
+    },
+    {
+      "wgerId": 1908,
+      "name": "Superman borboleta",
+      "muscleGroup": "Costas",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1908)."
+    },
+    {
+      "wgerId": 75,
+      "name": "Supino com halteres",
+      "muscleGroup": "Peito",
+      "equipment": "Banco, Halteres",
+      "image": "75.png",
+      "attribution": "Texto: Jhonatan — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Everkinetic — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 75)."
+    },
+    {
+      "wgerId": 1498,
+      "name": "Supino com halteres com cotovelos junto ao corpo",
+      "muscleGroup": "Braços",
+      "equipment": "Banco, Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1498)."
+    },
+    {
+      "wgerId": 1497,
+      "name": "Supino com halteres e pegada supinada",
+      "muscleGroup": "Peito",
+      "equipment": "Banco, Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1497)."
+    },
+    {
+      "wgerId": 76,
+      "name": "Supino com pegada fechada",
+      "muscleGroup": "Braços",
+      "equipment": "Barra, Banco",
+      "image": "76.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: nishant0712 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 76)."
+    },
+    {
+      "wgerId": 185,
+      "name": "Supino Declinado com Barra",
+      "muscleGroup": "Peito",
+      "equipment": "Barra, Banco",
+      "image": "185.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Everkinetic — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 185)."
+    },
+    {
+      "wgerId": 186,
+      "name": "Supino Declinado com Halteres",
+      "muscleGroup": "Peito",
+      "equipment": "Banco, Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 186)."
+    },
+    {
+      "wgerId": 1831,
+      "name": "Supino declinado na Hammer",
+      "muscleGroup": "Peito",
+      "equipment": null,
+      "image": "1831.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: hans — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1831)."
+    },
+    {
+      "wgerId": 1656,
+      "name": "Supino declinado unilateral na polia",
+      "muscleGroup": "Peito",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1656)."
+    },
+    {
+      "wgerId": 379,
+      "name": "Supino em máquina articulada",
+      "muscleGroup": "Peito",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 379)."
+    },
+    {
+      "wgerId": 1228,
+      "name": "Supino fechado com halteres",
+      "muscleGroup": "Braços",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1228)."
+    },
+    {
+      "wgerId": 1353,
+      "name": "Supino hexagonal com halteres",
+      "muscleGroup": "Peito",
+      "equipment": "Halteres",
+      "image": "1353.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1353)."
+    },
+    {
+      "wgerId": 1508,
+      "name": "Supino inclinado alto no smith",
+      "muscleGroup": "Peito",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1508)."
+    },
+    {
+      "wgerId": 538,
+      "name": "Supino inclinado com barra",
+      "muscleGroup": "Peito",
+      "equipment": "Barra, Banco inclinado",
+      "image": "538.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Everkinetic — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 538)."
+    },
+    {
+      "wgerId": 537,
+      "name": "Supino Inclinado com Halteres.",
+      "muscleGroup": "Peito",
+      "equipment": "Halteres, Banco inclinado",
+      "image": "537.png",
+      "attribution": "Texto: Jhonatan — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: erikocobra — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 537)."
+    },
+    {
+      "wgerId": 1467,
+      "name": "Supino inclinado com pegada fechada",
+      "muscleGroup": "Braços",
+      "equipment": "Barra",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1467)."
+    },
+    {
+      "wgerId": 1773,
+      "name": "Supino inclinado na máquina Legend",
+      "muscleGroup": "Peito",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1773)."
+    },
+    {
+      "wgerId": 1660,
+      "name": "Supino inclinado na polia",
+      "muscleGroup": "Peito",
+      "equipment": "Polia",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1660)."
+    },
+    {
+      "wgerId": 925,
+      "name": "Supino inclinado no smith",
+      "muscleGroup": "Peito",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 925)."
+    },
+    {
+      "wgerId": 1546,
+      "name": "Supino Larsen",
+      "muscleGroup": "Peito",
+      "equipment": "Barra",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1546)."
+    },
+    {
+      "wgerId": 1918,
+      "name": "Supino máquina Legend",
+      "muscleGroup": "Peito",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1918)."
+    },
+    {
+      "wgerId": 1084,
+      "name": "Supino no chão com halteres",
+      "muscleGroup": "Peito",
+      "equipment": "Halteres",
+      "image": "1084.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1084)."
+    },
+    {
+      "wgerId": 1496,
+      "name": "Supino para peitoral superior com halter",
+      "muscleGroup": "Peito",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1496)."
+    },
+    {
+      "wgerId": 73,
+      "name": "Supino reto",
+      "muscleGroup": "Peito",
+      "equipment": "Barra, Banco",
+      "image": "73.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Everkinetic — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 73)."
+    },
+    {
+      "wgerId": 1694,
+      "name": "Supino reto na máquina",
+      "muscleGroup": "Peito",
+      "equipment": "Banco",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1694)."
+    },
+    {
+      "wgerId": 182,
+      "name": "Suspensão na Barra",
+      "muscleGroup": "Braços",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 182)."
+    },
+    {
+      "wgerId": 1099,
+      "name": "Sustentação lateral com kettlebell",
+      "muscleGroup": "Abdômen",
+      "equipment": "Kettlebell",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1099)."
+    },
+    {
+      "wgerId": 9,
+      "name": "Swing com kettlebell",
+      "muscleGroup": "Abdômen",
+      "equipment": "Kettlebell",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 9)."
+    },
+    {
+      "wgerId": 331,
+      "name": "Swing com kettlebell (variação)",
+      "muscleGroup": "Pernas",
+      "equipment": "Kettlebell",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 331)."
+    },
+    {
+      "wgerId": 1824,
+      "name": "Tate press com halteres",
+      "muscleGroup": "Braços",
+      "equipment": "Banco, Halteres",
+      "image": "1824.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: yuhonas/free-exercise-db — CC0 (http://creativecommons.org/publicdomain/zero/1.0/). Fonte: wger.de (exercício nº 1824)."
+    },
+    {
+      "wgerId": 189,
+      "name": "Terra com Déficit",
+      "muscleGroup": "Costas",
+      "equipment": "Barra",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 189)."
+    },
+    {
+      "wgerId": 1370,
+      "name": "Terra com halteres",
+      "muscleGroup": "Pernas",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1370)."
+    },
+    {
+      "wgerId": 1688,
+      "name": "Terra romeno com apoio do pé",
+      "muscleGroup": "Pernas",
+      "equipment": "Barra",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1688)."
+    },
+    {
+      "wgerId": 1700,
+      "name": "Terra romeno com barra",
+      "muscleGroup": "Costas",
+      "equipment": "Barra",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1700)."
+    },
+    {
+      "wgerId": 1652,
+      "name": "Terra romeno com halteres",
+      "muscleGroup": "Pernas",
+      "equipment": "Halteres",
+      "image": "1652.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: AlucardEvil40 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1652)."
+    },
+    {
+      "wgerId": 1088,
+      "name": "Terra sumô com halteres",
+      "muscleGroup": "Pernas",
+      "equipment": "Halteres",
+      "image": "1088.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: philip — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1088)."
+    },
+    {
+      "wgerId": 1641,
+      "name": "Terra unilateral com kettlebell",
+      "muscleGroup": "Pernas",
+      "equipment": "Halteres, Kettlebell",
+      "image": "1641.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: AlucardEvil40 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1641)."
+    },
+    {
+      "wgerId": 235,
+      "name": "Tesoura de pernas",
+      "muscleGroup": "Abdômen",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 235)."
+    },
+    {
+      "wgerId": 1684,
+      "name": "Thruster com halteres",
+      "muscleGroup": "Pernas",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1684)."
+    },
+    {
+      "wgerId": 1411,
+      "name": "Toque nos calcanhares",
+      "muscleGroup": "Abdômen",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1411)."
+    },
+    {
+      "wgerId": 1092,
+      "name": "Treino com saco de pancadas",
+      "muscleGroup": "Cardio",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1092)."
+    },
+    {
+      "wgerId": 1483,
+      "name": "Trifeta de roscas para bíceps",
+      "muscleGroup": "Braços",
+      "equipment": "Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1483)."
+    },
+    {
+      "wgerId": 1481,
+      "name": "Tríceps na corda com arraste no corpo",
+      "muscleGroup": "Braços",
+      "equipment": "Polia, Barra W",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1481)."
+    },
+    {
+      "wgerId": 661,
+      "name": "Tríceps na máquina",
+      "muscleGroup": "Braços",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: stwalkerster — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 661)."
+    },
+    {
+      "wgerId": 246,
+      "name": "Tríceps testa com barra EZ",
+      "muscleGroup": "Braços",
+      "equipment": "Banco, Barra W",
+      "image": "246.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: Everkinetic — CC-BY-SA 3 (https://creativecommons.org/licenses/by-sa/3.0/deed.en). Fonte: wger.de (exercício nº 246)."
+    },
+    {
+      "wgerId": 245,
+      "name": "Tríceps testa com halteres",
+      "muscleGroup": "Braços",
+      "equipment": "Banco, Halteres",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 245)."
+    },
+    {
+      "wgerId": 911,
+      "name": "Tríceps testa inclinado",
+      "muscleGroup": "Braços",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 911)."
+    },
+    {
+      "wgerId": 1468,
+      "name": "Tríceps testa no chão",
+      "muscleGroup": "Braços",
+      "equipment": "Barra W",
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1468)."
+    },
+    {
+      "wgerId": 1007,
+      "name": "Virar a cabeça",
+      "muscleGroup": "Ombros",
+      "equipment": "Peso corporal",
+      "image": null,
+      "attribution": "Texto: wger.de — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 1007)."
+    },
+    {
+      "wgerId": 137,
+      "name": "Voador com Pegada Fechada",
+      "muscleGroup": "Peito",
+      "equipment": null,
+      "image": null,
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 137)."
+    },
+    {
+      "wgerId": 822,
+      "name": "Voador inverso na polia",
+      "muscleGroup": "Ombros",
+      "equipment": "Polia",
+      "image": "822.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: cshep442 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 822)."
+    },
+    {
+      "wgerId": 828,
+      "name": "Voador inverso no banco inclinado",
+      "muscleGroup": "Costas",
+      "equipment": "Halteres, Banco inclinado",
+      "image": "828.png",
+      "attribution": "Texto: jptjptjptjpt — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Imagem: cshep442 — CC-BY-SA 4 (https://creativecommons.org/licenses/by-sa/4.0/deed.en). Fonte: wger.de (exercício nº 828)."
+    }
+  ]
+}

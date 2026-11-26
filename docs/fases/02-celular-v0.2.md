@@ -10,6 +10,7 @@
 - **Histórico:** gráfico de peso ao longo do tempo (fl_chart); carga máxima por exercício
 - **Biblioteca de exercícios:** tabela `exercises` + carga inicial a partir de uma base aberta
   - Verificar licença da fonte (free-exercise-db ou wger) **antes** de embutir; registrar em `SPEC.md`
+  - Fonte escolhida: **wger**, com atribuição por exercício (ver `SPEC.md`, seção 5)
 - **Planos editáveis:** criar/editar plano, escolher dia da semana, ordem e esquema de séries
 - Exibir "última carga usada" ao lado de cada exercício
 - `set_logs` passa a referenciar `exerciseId` (**migração Drift 1→2**; decidir o mapeamento dos nomes em texto livre)

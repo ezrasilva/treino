@@ -457,6 +457,26 @@ class $ExercisesTable extends Exercises
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _wgerIdMeta = const VerificationMeta('wgerId');
+  @override
+  late final GeneratedColumn<int> wgerId = GeneratedColumn<int>(
+    'wger_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _attributionMeta = const VerificationMeta(
+    'attribution',
+  );
+  @override
+  late final GeneratedColumn<String> attribution = GeneratedColumn<String>(
+    'attribution',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -464,6 +484,8 @@ class $ExercisesTable extends Exercises
     muscleGroup,
     equipment,
     imageRef,
+    wgerId,
+    attribution,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -509,6 +531,21 @@ class $ExercisesTable extends Exercises
         imageRef.isAcceptableOrUnknown(data['image_ref']!, _imageRefMeta),
       );
     }
+    if (data.containsKey('wger_id')) {
+      context.handle(
+        _wgerIdMeta,
+        wgerId.isAcceptableOrUnknown(data['wger_id']!, _wgerIdMeta),
+      );
+    }
+    if (data.containsKey('attribution')) {
+      context.handle(
+        _attributionMeta,
+        attribution.isAcceptableOrUnknown(
+          data['attribution']!,
+          _attributionMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -538,6 +575,14 @@ class $ExercisesTable extends Exercises
         DriftSqlType.string,
         data['${effectivePrefix}image_ref'],
       ),
+      wgerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}wger_id'],
+      ),
+      attribution: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}attribution'],
+      ),
     );
   }
 
@@ -553,12 +598,20 @@ class Exercise extends DataClass implements Insertable<Exercise> {
   final String? muscleGroup;
   final String? equipment;
   final String? imageRef;
+
+  /// Id do exercício no wger (null para exercícios criados pelo usuário).
+  final int? wgerId;
+
+  /// Crédito de autor e licença (CC-BY-SA) do texto e da imagem vindos do wger.
+  final String? attribution;
   const Exercise({
     required this.id,
     required this.name,
     this.muscleGroup,
     this.equipment,
     this.imageRef,
+    this.wgerId,
+    this.attribution,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -573,6 +626,12 @@ class Exercise extends DataClass implements Insertable<Exercise> {
     }
     if (!nullToAbsent || imageRef != null) {
       map['image_ref'] = Variable<String>(imageRef);
+    }
+    if (!nullToAbsent || wgerId != null) {
+      map['wger_id'] = Variable<int>(wgerId);
+    }
+    if (!nullToAbsent || attribution != null) {
+      map['attribution'] = Variable<String>(attribution);
     }
     return map;
   }
@@ -590,6 +649,12 @@ class Exercise extends DataClass implements Insertable<Exercise> {
       imageRef: imageRef == null && nullToAbsent
           ? const Value.absent()
           : Value(imageRef),
+      wgerId: wgerId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(wgerId),
+      attribution: attribution == null && nullToAbsent
+          ? const Value.absent()
+          : Value(attribution),
     );
   }
 
@@ -604,6 +669,8 @@ class Exercise extends DataClass implements Insertable<Exercise> {
       muscleGroup: serializer.fromJson<String?>(json['muscleGroup']),
       equipment: serializer.fromJson<String?>(json['equipment']),
       imageRef: serializer.fromJson<String?>(json['imageRef']),
+      wgerId: serializer.fromJson<int?>(json['wgerId']),
+      attribution: serializer.fromJson<String?>(json['attribution']),
     );
   }
   @override
@@ -615,6 +682,8 @@ class Exercise extends DataClass implements Insertable<Exercise> {
       'muscleGroup': serializer.toJson<String?>(muscleGroup),
       'equipment': serializer.toJson<String?>(equipment),
       'imageRef': serializer.toJson<String?>(imageRef),
+      'wgerId': serializer.toJson<int?>(wgerId),
+      'attribution': serializer.toJson<String?>(attribution),
     };
   }
 
@@ -624,12 +693,16 @@ class Exercise extends DataClass implements Insertable<Exercise> {
     Value<String?> muscleGroup = const Value.absent(),
     Value<String?> equipment = const Value.absent(),
     Value<String?> imageRef = const Value.absent(),
+    Value<int?> wgerId = const Value.absent(),
+    Value<String?> attribution = const Value.absent(),
   }) => Exercise(
     id: id ?? this.id,
     name: name ?? this.name,
     muscleGroup: muscleGroup.present ? muscleGroup.value : this.muscleGroup,
     equipment: equipment.present ? equipment.value : this.equipment,
     imageRef: imageRef.present ? imageRef.value : this.imageRef,
+    wgerId: wgerId.present ? wgerId.value : this.wgerId,
+    attribution: attribution.present ? attribution.value : this.attribution,
   );
   Exercise copyWithCompanion(ExercisesCompanion data) {
     return Exercise(
@@ -640,6 +713,10 @@ class Exercise extends DataClass implements Insertable<Exercise> {
           : this.muscleGroup,
       equipment: data.equipment.present ? data.equipment.value : this.equipment,
       imageRef: data.imageRef.present ? data.imageRef.value : this.imageRef,
+      wgerId: data.wgerId.present ? data.wgerId.value : this.wgerId,
+      attribution: data.attribution.present
+          ? data.attribution.value
+          : this.attribution,
     );
   }
 
@@ -650,13 +727,23 @@ class Exercise extends DataClass implements Insertable<Exercise> {
           ..write('name: $name, ')
           ..write('muscleGroup: $muscleGroup, ')
           ..write('equipment: $equipment, ')
-          ..write('imageRef: $imageRef')
+          ..write('imageRef: $imageRef, ')
+          ..write('wgerId: $wgerId, ')
+          ..write('attribution: $attribution')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, name, muscleGroup, equipment, imageRef);
+  int get hashCode => Object.hash(
+    id,
+    name,
+    muscleGroup,
+    equipment,
+    imageRef,
+    wgerId,
+    attribution,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -665,7 +752,9 @@ class Exercise extends DataClass implements Insertable<Exercise> {
           other.name == this.name &&
           other.muscleGroup == this.muscleGroup &&
           other.equipment == this.equipment &&
-          other.imageRef == this.imageRef);
+          other.imageRef == this.imageRef &&
+          other.wgerId == this.wgerId &&
+          other.attribution == this.attribution);
 }
 
 class ExercisesCompanion extends UpdateCompanion<Exercise> {
@@ -674,12 +763,16 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
   final Value<String?> muscleGroup;
   final Value<String?> equipment;
   final Value<String?> imageRef;
+  final Value<int?> wgerId;
+  final Value<String?> attribution;
   const ExercisesCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
     this.muscleGroup = const Value.absent(),
     this.equipment = const Value.absent(),
     this.imageRef = const Value.absent(),
+    this.wgerId = const Value.absent(),
+    this.attribution = const Value.absent(),
   });
   ExercisesCompanion.insert({
     this.id = const Value.absent(),
@@ -687,6 +780,8 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
     this.muscleGroup = const Value.absent(),
     this.equipment = const Value.absent(),
     this.imageRef = const Value.absent(),
+    this.wgerId = const Value.absent(),
+    this.attribution = const Value.absent(),
   }) : name = Value(name);
   static Insertable<Exercise> custom({
     Expression<int>? id,
@@ -694,6 +789,8 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
     Expression<String>? muscleGroup,
     Expression<String>? equipment,
     Expression<String>? imageRef,
+    Expression<int>? wgerId,
+    Expression<String>? attribution,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -701,6 +798,8 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
       if (muscleGroup != null) 'muscle_group': muscleGroup,
       if (equipment != null) 'equipment': equipment,
       if (imageRef != null) 'image_ref': imageRef,
+      if (wgerId != null) 'wger_id': wgerId,
+      if (attribution != null) 'attribution': attribution,
     });
   }
 
@@ -710,6 +809,8 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
     Value<String?>? muscleGroup,
     Value<String?>? equipment,
     Value<String?>? imageRef,
+    Value<int?>? wgerId,
+    Value<String?>? attribution,
   }) {
     return ExercisesCompanion(
       id: id ?? this.id,
@@ -717,6 +818,8 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
       muscleGroup: muscleGroup ?? this.muscleGroup,
       equipment: equipment ?? this.equipment,
       imageRef: imageRef ?? this.imageRef,
+      wgerId: wgerId ?? this.wgerId,
+      attribution: attribution ?? this.attribution,
     );
   }
 
@@ -738,6 +841,12 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
     if (imageRef.present) {
       map['image_ref'] = Variable<String>(imageRef.value);
     }
+    if (wgerId.present) {
+      map['wger_id'] = Variable<int>(wgerId.value);
+    }
+    if (attribution.present) {
+      map['attribution'] = Variable<String>(attribution.value);
+    }
     return map;
   }
 
@@ -748,7 +857,9 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
           ..write('name: $name, ')
           ..write('muscleGroup: $muscleGroup, ')
           ..write('equipment: $equipment, ')
-          ..write('imageRef: $imageRef')
+          ..write('imageRef: $imageRef, ')
+          ..write('wgerId: $wgerId, ')
+          ..write('attribution: $attribution')
           ..write(')'))
         .toString();
   }
@@ -2431,6 +2542,8 @@ typedef $$ExercisesTableCreateCompanionBuilder = ExercisesCompanion Function({
   Value<String?> muscleGroup,
   Value<String?> equipment,
   Value<String?> imageRef,
+  Value<int?> wgerId,
+  Value<String?> attribution,
 });
 typedef $$ExercisesTableUpdateCompanionBuilder = ExercisesCompanion Function({
   Value<int> id,
@@ -2438,6 +2551,8 @@ typedef $$ExercisesTableUpdateCompanionBuilder = ExercisesCompanion Function({
   Value<String?> muscleGroup,
   Value<String?> equipment,
   Value<String?> imageRef,
+  Value<int?> wgerId,
+  Value<String?> attribution,
 });
 
 final class $$ExercisesTableReferences
@@ -2513,6 +2628,16 @@ class $$ExercisesTableFilterComposer
 
   ColumnFilters<String> get imageRef => $composableBuilder(
     column: $table.imageRef,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get wgerId => $composableBuilder(
+    column: $table.wgerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get attribution => $composableBuilder(
+    column: $table.attribution,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2600,6 +2725,16 @@ class $$ExercisesTableOrderingComposer
     column: $table.imageRef,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get wgerId => $composableBuilder(
+    column: $table.wgerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get attribution => $composableBuilder(
+    column: $table.attribution,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ExercisesTableAnnotationComposer
@@ -2627,6 +2762,14 @@ class $$ExercisesTableAnnotationComposer
 
   GeneratedColumn<String> get imageRef =>
       $composableBuilder(column: $table.imageRef, builder: (column) => column);
+
+  GeneratedColumn<int> get wgerId =>
+      $composableBuilder(column: $table.wgerId, builder: (column) => column);
+
+  GeneratedColumn<String> get attribution => $composableBuilder(
+    column: $table.attribution,
+    builder: (column) => column,
+  );
 
   Expression<T> planExercisesRefs<T extends Object>(
     Expression<T> Function($$PlanExercisesTableAnnotationComposer a) f,
@@ -2712,12 +2855,16 @@ class $$ExercisesTableTableManager
                 Value<String?> muscleGroup = const Value.absent(),
                 Value<String?> equipment = const Value.absent(),
                 Value<String?> imageRef = const Value.absent(),
+                Value<int?> wgerId = const Value.absent(),
+                Value<String?> attribution = const Value.absent(),
               }) => ExercisesCompanion(
                 id: id,
                 name: name,
                 muscleGroup: muscleGroup,
                 equipment: equipment,
                 imageRef: imageRef,
+                wgerId: wgerId,
+                attribution: attribution,
               ),
           createCompanionCallback:
               ({
@@ -2726,12 +2873,16 @@ class $$ExercisesTableTableManager
                 Value<String?> muscleGroup = const Value.absent(),
                 Value<String?> equipment = const Value.absent(),
                 Value<String?> imageRef = const Value.absent(),
+                Value<int?> wgerId = const Value.absent(),
+                Value<String?> attribution = const Value.absent(),
               }) => ExercisesCompanion.insert(
                 id: id,
                 name: name,
                 muscleGroup: muscleGroup,
                 equipment: equipment,
                 imageRef: imageRef,
+                wgerId: wgerId,
+                attribution: attribution,
               ),
           withReferenceMapper: (p0) => p0
               .map(

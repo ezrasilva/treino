@@ -114,6 +114,12 @@ class SettingsPage extends ConsumerWidget {
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => context.push('/exercicios'),
                   ),
+                  ListTile(
+                    leading: const Icon(Icons.favorite_outline_rounded),
+                    title: const Text('Créditos dos exercícios'),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => context.push('/creditos'),
+                  ),
                 ],
               ),
             ),

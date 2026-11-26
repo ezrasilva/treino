@@ -11,13 +11,20 @@ class Meals extends Table {
 }
 
 /// Biblioteca de exercícios (fase 2). `name` é único.
-/// `muscleGroup`, `equipment` e `imageRef` ficam vazios até haver uma base aberta (ver task #7).
+/// `muscleGroup`, `equipment`, `imageRef` (caminho de asset), `wgerId` e `attribution`
+/// vêm da carga do wger (ver `data/seed/wger_seeder.dart`) e ficam nulos nos exercícios do usuário.
 class Exercises extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get name => text().unique()();
   TextColumn get muscleGroup => text().nullable()();
   TextColumn get equipment => text().nullable()();
   TextColumn get imageRef => text().nullable()();
+
+  /// Id do exercício no wger (null para exercícios criados pelo usuário).
+  IntColumn get wgerId => integer().nullable()();
+
+  /// Crédito de autor e licença (CC-BY-SA) do texto e da imagem vindos do wger.
+  TextColumn get attribution => text().nullable()();
 }
 
 /// Plano de treino. `weekday` segue `DateTime.weekday` (1 = segunda ... 7 = domingo); null = sem dia fixo.
