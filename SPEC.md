@@ -65,13 +65,13 @@ Confirmar a licença e a manutenção de cada pacote no pub.dev antes de adotar;
 | Localização | `flutter_localizations` (SDK) + `intl` | BSD-3 | widgets do Material em pt-BR |
 | Preferências | `shared_preferences` 2.5.6 | BSD-3 | tema (fase 1); metas (fase 2) |
 | Gráficos | `fl_chart` 1.3.1 | MIT | histórico de peso (fase 2) |
-| HTTP | http | BSD-3 | Open Food Facts (fase 3) |
+| HTTP | `http` 1.6.0 | BSD-3 | Open Food Facts (fase 3); só leitura, User-Agent `Treino/0.3` sem dados pessoais |
 | Exercícios | **wger** (decisão do autor em 26/11/2026), carga embutida como asset | CC-BY-SA 3/4 ou CC0, **por entrada** | 432 exercícios com nome em português e 128 imagens (miniaturas de 400 px, ~5 MB), geradas por `dart run tool/fetch_wger.dart` em `assets/seed/wger/`. Cada exercício guarda `attribution` (autor + licença + fonte), mostrada no detalhe do exercício e em Ajustes > Créditos dos exercícios. Exclui imagens geradas por IA e troca autores que eram e-mail por "colaborador do wger.de". CompartilhaIgual vale só para `assets/seed/wger/` (ver `ATTRIBUTION.md`), não para o código. free-exercise-db descartado: origem das imagens desconhecida |
-| Alimentos (embalados) | Open Food Facts API | ODbL | exige atribuição |
-| Alimentos (caseiros) | Tabela TACO | (?) | **verificar condições de uso** |
-| Código de barras | (?) `flutter_zxing` ou `mobile_scanner` | (?) | `mobile_scanner` usa ML Kit no Android, pelo que sei (proprietário): conferir; preferir ZXing |
+| Alimentos (embalados) | Open Food Facts API v2 | ODbL 1.0 (base) e DbCL 1.0 (conteúdo) | Atribuição em Ajustes > Sobre e fontes. Consulta só por código de barras; produto consultado fica em cache local (offline). Limite de 15 leituras/min por usuário. Dados "como estão", não usar para fins médicos. Conferido em 26/11/2026: `energy-kcal_100g` e `proteins_100g`, com produtos brasileiros presentes |
+| Alimentos (caseiros) | **TACO 4ª ed.** (NEPA/UNICAMP, 2011), carga embutida | Uso livre com citação da fonte (pág. ii do PDF oficial: "É permitida a reprodução total ou parcial do material, desde que seja citada a fonte") | 582 alimentos extraídos da Tabela 1 do PDF por `python3 tool/extract_taco.py` em `assets/seed/taco/` (kcal e proteína por 100 g), conferidos contra uma 2ª transcrição independente. Ficam de fora os 15 sem valor publicado (`*` em reavaliação, `NA`), como leite integral e óleos. Proteína `Tr` (traço) vale 0, pela legenda da TACO. Citação em Ajustes > Sobre e fontes |
+| Código de barras | `mobile_scanner` 7.5.0 (decisão do autor, 26/11/2026) | BSD-3 (pacote); **Google ML Kit** no Android sob os termos do Google (proprietário) | **Exceção declarada ao "open source"**: usa a variante embutida do ML Kit (sem baixar nada do Play Services). A imagem é processada no aparelho, mas o ML Kit pode enviar métricas de desempenho/uso ao Google; isso é informado em Ajustes > Sobre e fontes. Alternativa open source avaliada e não escolhida: `flutter_zxing` (MIT, zxing-cpp Apache-2.0). Requer minSdk 23 |
 | Saúde | pacote `health` (Health Connect) | (?) | Samsung Health grava no Health Connect (?) confirmar nas configurações |
-| Sync celular↔relógio | Wear Data Layer (Play Services) | **proprietário, gratuito** | única exceção declarada; exige código nativo (Kotlin) |
+| Sync celular↔relógio | Wear Data Layer (Play Services) | **proprietário, gratuito** | exceção declarada; exige código nativo (Kotlin) (a outra é o ML Kit do `mobile_scanner`, acima) |
 | IA | provedor a definir | — | interface `InsightsProvider` trocável |
 
 Regra: antes de adicionar uma dependência, registrar nome, versão e licença aqui.

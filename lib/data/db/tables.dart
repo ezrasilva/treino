@@ -66,3 +66,26 @@ class WeightEntries extends Table {
   TextColumn get date => text()();
   RealColumn get kg => real()();
 }
+
+/// Base de alimentos: valores **por 100 g**. `source`: 'taco' (carga embutida),
+/// 'off' (Open Food Facts, em cache) ou 'user'. `sourceRef` = código na fonte
+/// (nº na TACO ou código de barras). `barcode` só para itens do Open Food Facts.
+class Foods extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text()();
+  RealColumn get kcal100g => real()();
+  RealColumn get protein100g => real()();
+  TextColumn get source => text()();
+  TextColumn get sourceRef => text().nullable()();
+  TextColumn get barcode => text().nullable()();
+  TextColumn get brand => text().nullable()();
+  TextColumn get groupName => text().nullable()();
+}
+
+/// Refeição favorita (ex.: "arroz + feijão + ovo"): totais prontos para relançar.
+class FavoriteMeals extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text()();
+  IntColumn get kcal => integer()();
+  RealColumn get proteinG => real()();
+}

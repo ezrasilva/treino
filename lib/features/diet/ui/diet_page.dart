@@ -1,37 +1,75 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/parse.dart';
 import '../../../core/theme.dart';
-import '../../shared/ui/dialogs.dart';
 import '../../shared/ui/progress_card.dart';
 import '../controller/diet_controller.dart';
+import 'favorites_sheet.dart';
+import 'manual_meal.dart';
+import 'weekly_summary_card.dart';
 
 class DietPage extends ConsumerWidget {
   const DietPage({super.key});
 
-  Future<void> _addMeal(BuildContext context, WidgetRef ref) async {
-    final v = await showFieldsDialog(
-      context,
-      title: 'Nova refeição',
-      fields: const [
-        FieldSpec('Nome'),
-        FieldSpec('Calorias', integer: true, suffix: 'kcal'),
-        FieldSpec('Proteína', decimal: true, suffix: 'g'),
-      ],
-      validate: (v) =>
-          v[0].isNotEmpty &&
-          int.tryParse(v[1]) != null &&
-          (parseDecimal(v[2]) ?? -1) >= 0,
-    );
-    if (v == null) return;
-    await ref
-        .read(dietActionsProvider)
-        .addMeal(
-          name: v[0],
-          kcal: int.parse(v[1]),
-          proteinG: parseDecimal(v[2])!,
+  /// Como lançar: busca, código de barras, favoritas ou manual (sempre disponível).
+  void _openAddSheet(BuildContext context, WidgetRef ref) {
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheetContext) {
+        Widget option(
+          IconData icon,
+          String title,
+          String subtitle,
+          VoidCallback onTap,
+        ) {
+          return ListTile(
+            leading: Icon(icon),
+            title: Text(title),
+            subtitle: Text(subtitle),
+            onTap: () {
+              Navigator.of(sheetContext).pop();
+              onTap();
+            },
+          );
+        }
+
+        return SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              option(
+                Icons.search_rounded,
+                'Buscar alimento',
+                'TACO e produtos já consultados, com a porção em gramas',
+                () => context.push('/dieta/buscar'),
+              ),
+              option(
+                Icons.qr_code_scanner_rounded,
+                'Escanear código de barras',
+                'Produtos embalados (Open Food Facts)',
+                () => context.push('/dieta/escanear'),
+              ),
+              option(
+                Icons.star_rounded,
+                'Favoritas',
+                'Relançar uma refeição salva',
+                () => showFavoritesSheet(context),
+              ),
+              option(
+                Icons.edit_rounded,
+                'Lançar manualmente',
+                'Nome, calorias e proteína',
+                () => addManualMeal(context, ref),
+              ),
+              const SizedBox(height: 8),
+            ],
+          ),
         );
+      },
+    );
   }
 
   @override
@@ -42,7 +80,7 @@ class DietPage extends ConsumerWidget {
 
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _addMeal(context, ref),
+        onPressed: () => _openAddSheet(context, ref),
         icon: const Icon(Icons.add),
         label: const Text('Refeição'),
       ),
@@ -112,6 +150,19 @@ class DietPage extends ConsumerWidget {
                         ),
                       ),
                       IconButton(
+                        tooltip: 'Salvar como favorita',
+                        icon: const Icon(Icons.star_outline_rounded),
+                        onPressed: () async {
+                          final messenger = ScaffoldMessenger.of(context);
+                          await ref.read(dietActionsProvider).favoriteMeal(m);
+                          messenger.showSnackBar(
+                            SnackBar(
+                              content: Text('${m.name} salva nas favoritas.'),
+                            ),
+                          );
+                        },
+                      ),
+                      IconButton(
                         tooltip: 'Remover refeição',
                         icon: const Icon(Icons.close_rounded),
                         onPressed: () =>
@@ -121,6 +172,8 @@ class DietPage extends ConsumerWidget {
                   ),
                 ),
               ),
+            const SizedBox(height: 6),
+            const WeeklySummaryCard(),
           ],
         ),
       ),

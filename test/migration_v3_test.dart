@@ -33,7 +33,7 @@ AppDatabase _openV2WithData() {
 }
 
 void main() {
-  test('migração 2→3 adiciona colunas do wger e preserva os dados', () async {
+  test('migração 2→4 adiciona colunas do wger, tabelas da dieta e preserva os dados', () async {
     final db = _openV2WithData();
     addTearDown(db.close);
 
@@ -58,6 +58,6 @@ void main() {
     final fk = await db.customSelect('PRAGMA foreign_key_check').get();
     expect(fk, isEmpty);
     final v = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(v.read<int>('user_version'), 3);
+    expect(v.read<int>('user_version'), 4);
   });
 }

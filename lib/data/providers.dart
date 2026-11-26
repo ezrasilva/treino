@@ -2,7 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/dates.dart';
 import 'db/app_database.dart';
+import 'remote/off_client.dart';
+import 'repo/barcode_lookup.dart';
 import 'repo/exercise_repo.dart';
+import 'repo/favorite_repo.dart';
+import 'repo/food_repo.dart';
 import 'repo/meal_repo.dart';
 import 'repo/plan_repo.dart';
 import 'repo/set_log_repo.dart';
@@ -31,6 +35,25 @@ final planRepoProvider = Provider<PlanRepo>(
 );
 final weightRepoProvider = Provider<WeightRepo>(
   (ref) => WeightRepo(ref.watch(databaseProvider)),
+);
+
+final foodRepoProvider = Provider<FoodRepo>(
+  (ref) => FoodRepo(ref.watch(databaseProvider)),
+);
+final favoriteRepoProvider = Provider<FavoriteRepo>(
+  (ref) => FavoriteRepo(ref.watch(databaseProvider)),
+);
+
+/// Cliente do Open Food Facts (testes sobrescrevem com um cliente HTTP falso).
+final offClientProvider = Provider<OffClient>((ref) {
+  final client = OffClient();
+  ref.onDispose(client.close);
+  return client;
+});
+
+final barcodeLookupProvider = Provider<BarcodeLookup>(
+  (ref) =>
+      BarcodeLookup(ref.watch(foodRepoProvider), ref.watch(offClientProvider)),
 );
 
 /// Intervalo com que o dia atual é reavaliado (testes sobrescrevem).

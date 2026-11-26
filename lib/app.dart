@@ -6,6 +6,10 @@ import 'package:go_router/go_router.dart';
 
 import 'core/theme.dart';
 import 'features/diet/ui/diet_page.dart';
+import 'features/diet/ui/food_search_page.dart';
+import 'features/diet/ui/scanner_page.dart';
+import 'features/settings/ui/about_page.dart';
+import 'data/seed/taco_seed_provider.dart';
 import 'features/history/ui/history_page.dart';
 import 'features/plans/ui/credits_page.dart';
 import 'features/plans/ui/exercises_page.dart';
@@ -22,6 +26,9 @@ final _router = GoRouter(
   routes: [
     GoRoute(path: '/planos', builder: (_, _) => const PlansPage()),
     GoRoute(path: '/creditos', builder: (_, _) => const CreditsPage()),
+    GoRoute(path: '/sobre', builder: (_, _) => const AboutPage()),
+    GoRoute(path: '/dieta/buscar', builder: (_, _) => const FoodSearchPage()),
+    GoRoute(path: '/dieta/escanear', builder: (_, _) => const ScannerPage()),
     GoRoute(
       path: '/planos/:id',
       builder: (_, state) =>
@@ -68,6 +75,7 @@ class TreinoApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // Carga da biblioteca de exercícios (wger), uma vez, em segundo plano.
     ref.watch(wgerSeedProvider);
+    ref.watch(tacoSeedProvider);
     return MaterialApp.router(
       title: 'Treino',
       debugShowCheckedModeBanner: false,

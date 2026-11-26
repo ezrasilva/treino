@@ -7,7 +7,16 @@ import 'tables.dart';
 part 'app_database.g.dart';
 
 @DriftDatabase(
-  tables: [Meals, Exercises, Plans, PlanExercises, SetLogs, WeightEntries],
+  tables: [
+    Meals,
+    Exercises,
+    Plans,
+    PlanExercises,
+    SetLogs,
+    WeightEntries,
+    Foods,
+    FavoriteMeals,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   /// Sem argumento abre o banco real do aparelho; testes passam um executor em memória.
@@ -15,7 +24,7 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'treino'));
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -28,6 +37,8 @@ class AppDatabase extends _$AppDatabase {
       // Na v1→v2, `createTable(exercises)` já cria a tabela no formato atual
       // (com as colunas da v3); por isso o passo 2→3 só vale para quem estava na v2.
       if (from == 2) await _migrate2to3(m);
+      // As tabelas da dieta são novas na v4: toda versão anterior precisa delas.
+      if (from < 4) await _migrate3to4(m);
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
@@ -67,6 +78,13 @@ class AppDatabase extends _$AppDatabase {
   Future<void> _migrate2to3(Migrator m) async {
     await m.addColumn(exercises, exercises.wgerId);
     await m.addColumn(exercises, exercises.attribution);
+  }
+
+  /// v3 → v4: tabelas da dieta (base de alimentos e favoritos). Só cria tabelas
+  /// novas; nenhum dado existente é tocado.
+  Future<void> _migrate3to4(Migrator m) async {
+    await m.createTable(foods);
+    await m.createTable(favoriteMeals);
   }
 
   Future<void> _seedDefaultPlans() async {

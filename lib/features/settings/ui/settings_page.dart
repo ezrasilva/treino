@@ -120,6 +120,12 @@ class SettingsPage extends ConsumerWidget {
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => context.push('/creditos'),
                   ),
+                  ListTile(
+                    leading: const Icon(Icons.info_outline_rounded),
+                    title: const Text('Sobre e fontes dos dados'),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => context.push('/sobre'),
+                  ),
                 ],
               ),
             ),

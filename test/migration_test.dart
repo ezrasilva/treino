@@ -87,7 +87,7 @@ void main() {
     expect(supinoIds.length, 1);
   });
 
-  test('migração 1→3 cria os planos iniciais e mantém a integridade', () async {
+  test('migração 1→4 cria os planos iniciais e mantém a integridade', () async {
     final db = _openV1WithData();
     addTearDown(db.close);
 
@@ -96,10 +96,10 @@ void main() {
     final fkProblems = await db.customSelect('PRAGMA foreign_key_check').get();
     expect(fkProblems, isEmpty);
     final version = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(version.read<int>('user_version'), 3);
+    expect(version.read<int>('user_version'), 4);
   });
 
-  test('banco novo (v3) nasce completo e sem a coluna antiga', () async {
+  test('banco novo (v4) nasce completo e sem a coluna antiga', () async {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
     final cols = await db.customSelect("PRAGMA table_info('set_logs')").get();

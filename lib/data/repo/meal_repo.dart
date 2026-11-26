@@ -18,6 +18,17 @@ class MealRepo {
     return q.watch();
   }
 
+  /// Refeições de um intervalo de dias (`yyyy-MM-dd`, inclusivo nas duas pontas).
+  Stream<List<Meal>> watchRange(String from, String to) {
+    final q = _db.select(_db.meals)
+      ..where((t) => t.date.isBetweenValues(from, to))
+      ..orderBy([
+        (t) => OrderingTerm.asc(t.date),
+        (t) => OrderingTerm.asc(t.id),
+      ]);
+    return q.watch();
+  }
+
   Future<void> add({
     required String date,
     required String name,
