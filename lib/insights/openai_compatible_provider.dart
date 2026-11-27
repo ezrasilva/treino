@@ -36,6 +36,10 @@ class AiConfig {
       );
 }
 
+/// Limite de saída no Groq (resposta ~300 tokens + raciocínio). Cabe folgado nos 8 mil
+/// tokens/min do plano gratuito.
+const groqMaxCompletionTokens = 2500;
+
 /// Instruções fixas para o modelo. Os números vêm do [WeekReport]; aqui só se define o
 /// comportamento: usar só os números dados, nunca inventar, e não dar conselho médico.
 const insightsSystemPrompt = '''Você acompanha o treino e a dieta de UMA pessoa e recebe os números reais da última semana.
@@ -69,6 +73,32 @@ class OpenAiCompatibleProvider implements InsightsProvider {
     return Uri.parse('$base/chat/completions');
   }
 
+  /// O Groq roda modelos de RACIOCÍNIO (gpt-oss): usa `max_completion_tokens` (o raciocínio
+  /// também gasta tokens, então o limite é folgado), pede raciocínio baixo (basta para um
+  /// resumo curto) e não devolve o raciocínio. Outros serviços recebem o pedido padrão.
+  bool get _isGroq =>
+      Uri.tryParse(config.baseUrl.trim())?.host == 'api.groq.com';
+
+  Map<String, Object?> _requestBody(String basis) {
+    final model = config.model.trim();
+    return {
+      'model': model,
+      'temperature': 0.3,
+      if (_isGroq)
+        'max_completion_tokens': groqMaxCompletionTokens
+      else
+        'max_tokens': 900,
+      if (_isGroq && model.startsWith('openai/gpt-oss')) ...{
+        'reasoning_effort': 'low',
+        'include_reasoning': false,
+      },
+      'messages': [
+        {'role': 'system', 'content': insightsSystemPrompt},
+        {'role': 'user', 'content': basis},
+      ],
+    };
+  }
+
   @override
   Future<InsightsResult> generate(WeekReport report) async {
     final basis = report.toPromptText();
@@ -82,15 +112,7 @@ class OpenAiCompatibleProvider implements InsightsProvider {
               'Content-Type': 'application/json',
               'Accept': 'application/json',
             },
-            body: jsonEncode({
-              'model': config.model.trim(),
-              'temperature': 0.3,
-              'max_tokens': 900,
-              'messages': [
-                {'role': 'system', 'content': insightsSystemPrompt},
-                {'role': 'user', 'content': basis},
-              ],
-            }),
+            body: jsonEncode(_requestBody(basis)),
           )
           .timeout(timeout);
     } on TimeoutException {
@@ -136,22 +158,25 @@ class OpenAiCompatibleProvider implements InsightsProvider {
     }
 
     final String text;
+    String? finish;
     try {
       final body =
           jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
       final choices = body['choices'] as List;
-      final message =
-          (choices.first as Map<String, dynamic>)['message']
-              as Map<String, dynamic>;
+      final first = choices.first as Map<String, dynamic>;
+      final message = first['message'] as Map<String, dynamic>;
       text = (message['content'] as String? ?? '').trim();
+      finish = first['finish_reason'] as String?;
     } catch (_) {
       throw const InsightsException(
         'A resposta do serviço de IA veio em um formato inesperado.',
       );
     }
     if (text.isEmpty) {
-      throw const InsightsException(
-        'A IA devolveu uma resposta vazia. Tente de novo.',
+      throw InsightsException(
+        finish == 'length'
+            ? 'A resposta da IA foi cortada pelo limite de tamanho antes de terminar. Tente de novo.'
+            : 'A IA devolveu uma resposta vazia. Tente de novo.',
       );
     }
 

@@ -332,6 +332,90 @@ void main() {
       },
     );
 
+    test('no Groq o pedido usa max_completion_tokens, raciocínio baixo e sem devolver o raciocínio', () async {
+      late Map<String, dynamic> body;
+      final groq = OpenAiCompatibleProvider(
+        const AiConfig(apiKey: 'k'), // padrão: Groq + openai/gpt-oss-120b
+        client: MockClient((req) async {
+          body = jsonDecode(req.body) as Map<String, dynamic>;
+          return okBody('ok');
+        }),
+      );
+      await groq.generate(report);
+      expect(body['model'], 'openai/gpt-oss-120b');
+      expect(body['max_completion_tokens'], groqMaxCompletionTokens);
+      expect(body['reasoning_effort'], 'low');
+      expect(body['include_reasoning'], false);
+      expect(body.containsKey('max_tokens'), isFalse);
+    });
+
+    test(
+      'em outro serviço o pedido é o padrão, sem parâmetros do Groq',
+      () async {
+        late Map<String, dynamic> body;
+        final other = OpenAiCompatibleProvider(
+          const AiConfig(
+            baseUrl: 'https://openrouter.ai/api/v1',
+            model: 'openai/gpt-oss-120b',
+            apiKey: 'k',
+          ),
+          client: MockClient((req) async {
+            body = jsonDecode(req.body) as Map<String, dynamic>;
+            return okBody('ok');
+          }),
+        );
+        await other.generate(report);
+        expect(body['max_tokens'], 900);
+        expect(body.containsKey('max_completion_tokens'), isFalse);
+        expect(body.containsKey('reasoning_effort'), isFalse);
+        expect(body.containsKey('include_reasoning'), isFalse);
+      },
+    );
+
+    test(
+      'modelo do Groq que não é de raciocínio não recebe reasoning_effort',
+      () async {
+        late Map<String, dynamic> body;
+        final p = OpenAiCompatibleProvider(
+          const AiConfig(model: 'llama-3.3-70b-versatile', apiKey: 'k'),
+          client: MockClient((req) async {
+            body = jsonDecode(req.body) as Map<String, dynamic>;
+            return okBody('ok');
+          }),
+        );
+        await p.generate(report);
+        expect(body['max_completion_tokens'], groqMaxCompletionTokens);
+        expect(body.containsKey('reasoning_effort'), isFalse);
+      },
+    );
+
+    test(
+      'resposta cortada pelo limite de tamanho tem mensagem própria',
+      () async {
+        final cut = http.Response(
+          jsonEncode({
+            'choices': [
+              {
+                'finish_reason': 'length',
+                'message': {'content': ''},
+              },
+            ],
+          }),
+          200,
+        );
+        await expectLater(
+          provider((_) async => cut).generate(report),
+          throwsA(
+            isA<InsightsException>().having(
+              (e) => e.message,
+              'message',
+              contains('cortada pelo limite'),
+            ),
+          ),
+        );
+      },
+    );
+
     test('o prompt do sistema proíbe inventar dados e conselho médico', () {
       expect(insightsSystemPrompt, contains('SOMENTE os números fornecidos'));
       expect(insightsSystemPrompt, contains('Não invente'));
