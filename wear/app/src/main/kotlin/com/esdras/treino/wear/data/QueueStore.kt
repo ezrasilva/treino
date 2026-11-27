@@ -5,13 +5,14 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import com.esdras.treino.wear.domain.SetLogged
+import com.esdras.treino.wear.sync.EventQueue
 
 /**
  * Séries registradas no relógio, guardadas no aparelho. Funciona de fila de envio:
  * `sent = 0` espera o celular; `sent = 1` já foi confirmado. Gravar o mesmo `uuid`
  * duas vezes é ignorado (idempotente).
  */
-class QueueStore(context: Context, name: String = "watch.db") : SQLiteOpenHelper(context, name, null, 1) {
+class QueueStore(context: Context, name: String = "watch.db") : SQLiteOpenHelper(context, name, null, 1), EventQueue {
 
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(
@@ -50,7 +51,7 @@ class QueueStore(context: Context, name: String = "watch.db") : SQLiteOpenHelper
     }
 
     /** Séries ainda não confirmadas pelo celular, da mais antiga à mais nova. */
-    fun pending(): List<SetLogged> = readableDatabase.query(
+    override fun pending(): List<SetLogged> = readableDatabase.query(
         "events", null, "sent = 0", null, null, null, "logged_at ASC",
     ).use { c ->
         buildList {
@@ -73,7 +74,7 @@ class QueueStore(context: Context, name: String = "watch.db") : SQLiteOpenHelper
     ).use { it.moveToFirst(); it.getInt(0) }
 
     /** Marca como enviadas (o celular confirmou o recebimento). */
-    fun markSent(uuids: Collection<String>) {
+    override fun markSent(uuids: Collection<String>) {
         if (uuids.isEmpty()) return
         val db = writableDatabase
         db.beginTransaction()

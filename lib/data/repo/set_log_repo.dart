@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
 
 import '../db/app_database.dart';
+import '../sync/wear_events.dart';
 
 /// Maior carga já usada em um exercício (para o histórico).
 class MaxLoad {
@@ -74,6 +75,31 @@ class SetLogRepo {
               source: Value(source),
             ),
           );
+    });
+  }
+
+  /// Grava uma série vinda do relógio. IDEMPOTENTE: o mesmo `uuid` nunca vira duas séries.
+  /// Devolve true se gravou, false se já existia (reenvio).
+  Future<bool> addFromWatch(WatchSetLogged e) {
+    return _db.transaction(() async {
+      final exists = await (_db.select(
+        _db.setLogs,
+      )..where((t) => t.uuid.equals(e.uuid))).getSingleOrNull();
+      if (exists != null) return false;
+      await _db
+          .into(_db.setLogs)
+          .insert(
+            SetLogsCompanion.insert(
+              uuid: e.uuid,
+              date: e.date,
+              exerciseId: e.exerciseId,
+              setIndex: e.setIndex,
+              reps: e.reps,
+              weightKg: e.weightKg,
+              source: const Value('watch'),
+            ),
+          );
+      return true;
     });
   }
 

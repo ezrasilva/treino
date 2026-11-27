@@ -14,6 +14,8 @@ import 'repo/food_repo.dart';
 import 'repo/meal_repo.dart';
 import 'repo/plan_repo.dart';
 import 'repo/set_log_repo.dart';
+import 'sync/wear_bridge.dart';
+import 'sync/wear_sync.dart';
 import 'repo/weight_repo.dart';
 
 final databaseProvider = Provider<AppDatabase>((ref) {
@@ -62,6 +64,18 @@ final healthSyncProvider = Provider<HealthSync>(
     ref.watch(healthSourceProvider),
     ref.watch(healthRepoProvider),
     ref.watch(clockProvider),
+  ),
+);
+
+/// Ponte com o código nativo que fala com o relógio (testes sobrescrevem).
+final wearBridgeProvider = Provider<WearBridge>((ref) => PlatformWearBridge());
+
+final wearSyncProvider = Provider<WearSync>(
+  (ref) => WearSync(
+    ref.watch(databaseProvider),
+    ref.watch(setLogRepoProvider),
+    ref.watch(planRepoProvider),
+    ref.watch(wearBridgeProvider),
   ),
 );
 

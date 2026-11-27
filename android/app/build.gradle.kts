@@ -40,6 +40,12 @@ android {
     }
 }
 
+dependencies {
+    // Data Layer do Wear OS: troca de mensagens e dados com o app do relógio.
+    // Exceção declarada ao "open source" no SPEC (Play Services), exigida pelo relógio.
+    implementation("com.google.android.gms:play-services-wearable:20.0.1")
+}
+
 kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17

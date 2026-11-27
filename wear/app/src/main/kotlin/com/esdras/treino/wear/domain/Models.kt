@@ -8,6 +8,9 @@ data class PlanExercise(
     val name: String,
     val sets: Int,
     val scheme: String,
+    /** Última carga e repetições do exercício no celular, para sugerir o ponto de partida. */
+    val lastKg: Double? = null,
+    val lastReps: Int? = null,
 )
 
 data class DayPlan(

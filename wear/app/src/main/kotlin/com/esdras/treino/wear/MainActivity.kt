@@ -5,6 +5,8 @@ import android.view.HapticFeedbackConstants
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -15,6 +17,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import com.esdras.treino.wear.data.QueueStore
 import com.esdras.treino.wear.data.SamplePlans
+import com.esdras.treino.wear.sync.PlanStore
+import com.esdras.treino.wear.sync.SyncRunner
+import com.esdras.treino.wear.sync.SyncSignal
+import com.esdras.treino.wear.sync.forDay
 import com.esdras.treino.wear.domain.SetLogged
 import com.esdras.treino.wear.domain.nextExerciseIndex
 import com.esdras.treino.wear.ui.screens.Field
@@ -26,10 +32,11 @@ import java.util.UUID
 
 class MainActivity : ComponentActivity() {
     private val store by lazy { QueueStore(applicationContext) }
+    private val planStore by lazy { PlanStore(applicationContext) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { TreinoApp(store) }
+        setContent { TreinoApp(store, planStore) }
     }
 }
 
@@ -40,14 +47,22 @@ private sealed interface Screen {
 }
 
 @Composable
-private fun TreinoApp(store: QueueStore) {
+private fun TreinoApp(store: QueueStore, planStore: PlanStore) {
     val context = LocalContext.current
     val view = LocalView.current
 
     val today = remember { LocalDate.now() }
     val dateKey = today.toString() // yyyy-MM-dd
-    val todaysPlan = remember { SamplePlans.forDay(today.dayOfWeek) }
-    val plan = todaysPlan ?: SamplePlans.superiorA // dia de descanso: deixa treinar mesmo assim
+    // Algo mudou em segundo plano (confirmação ou plano novo do celular): relê tudo.
+    val tick by SyncSignal.tick.collectAsState()
+
+    // Plano sincronizado do celular; sem ele (ainda não sincronizou), usa o de partida.
+    val synced = remember(tick) { planStore.load() }
+    val todaysPlan = remember(tick) {
+        if (synced != null) synced.forDay(today.dayOfWeek) else SamplePlans.forDay(today.dayOfWeek)
+    }
+    // Dia de descanso: deixa treinar mesmo assim, com o primeiro plano.
+    val plan = todaysPlan ?: synced?.first()?.plan ?: SamplePlans.superiorA
 
     var done by remember { mutableStateOf(store.setsDoneByExercise(dateKey)) }
     var pending by remember { mutableIntStateOf(store.pendingCount()) }
@@ -58,6 +73,13 @@ private fun TreinoApp(store: QueueStore) {
         done = store.setsDoneByExercise(dateKey)
         pending = store.pendingCount()
     }
+
+    LaunchedEffect(tick) {
+        refresh()
+        if (selected > plan.exercises.lastIndex) selected = 0
+    }
+    // Ao abrir, entrega o que ficou pendente (reenvio é seguro: o celular ignora repetidas).
+    LaunchedEffect(Unit) { SyncRunner.flushAsync(context) }
 
     when (val s = screen) {
         Screen.Home -> HomeScreen(
@@ -73,8 +95,8 @@ private fun TreinoApp(store: QueueStore) {
         is Screen.Logger -> {
             val ex = plan.exercises[s.index]
             val last = remember(s.index) { store.lastSet(ex.exerciseId) }
-            var kg by remember(s.index) { mutableDoubleStateOf(last?.first ?: 20.0) }
-            var reps by remember(s.index) { mutableIntStateOf(last?.second ?: 10) }
+            var kg by remember(s.index) { mutableDoubleStateOf(last?.first ?: ex.lastKg ?: 20.0) }
+            var reps by remember(s.index) { mutableIntStateOf(last?.second ?: ex.lastReps ?: 10) }
             var field by remember(s.index) { mutableStateOf(Field.Kg) }
             val setsDone = done[ex.exerciseId] ?: 0
 
@@ -101,6 +123,7 @@ private fun TreinoApp(store: QueueStore) {
                         ),
                     )
                     refresh()
+                    SyncRunner.flushAsync(context) // envia na hora se o celular estiver por perto
                     view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
 
                     if (setsDone + 1 >= ex.sets) {

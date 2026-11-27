@@ -62,6 +62,10 @@ dependencies {
     // Wear Compose: texto curvo (CurvedLayout) para acompanhar a borda redonda.
     implementation("androidx.wear.compose:compose-foundation:1.7.2")
 
+    // Data Layer: envia as séries ao celular e recebe o plano e as confirmações.
+    // Exceção declarada ao "open source" no SPEC (Play Services).
+    implementation("com.google.android.gms:play-services-wearable:20.0.1")
+
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20250517")
 
