@@ -16,6 +16,7 @@ import 'features/plans/ui/exercises_page.dart';
 import 'features/plans/ui/plan_edit_page.dart';
 import 'features/plans/ui/plans_page.dart';
 import 'data/seed/wger_seed_provider.dart';
+import 'features/health/controller/health_controller.dart';
 import 'features/settings/controller/theme_controller.dart';
 import 'features/settings/ui/settings_page.dart';
 import 'features/today/ui/today_page.dart';
@@ -76,6 +77,8 @@ class TreinoApp extends ConsumerWidget {
     // Carga da biblioteca de exercícios (wger), uma vez, em segundo plano.
     ref.watch(wgerSeedProvider);
     ref.watch(tacoSeedProvider);
+    // Sincroniza saúde ao abrir (sem reconstruir o app a cada mudança de estado).
+    ref.listen(healthControllerProvider, (_, _) {});
     return MaterialApp.router(
       title: 'Treino',
       debugShowCheckedModeBanner: false,

@@ -7,6 +7,7 @@ import '../../../core/parse.dart';
 import '../../../core/theme.dart';
 import '../../../data/db/app_database.dart';
 import '../../shared/ui/progress_card.dart';
+import '../../health/ui/health_history_section.dart';
 import '../controller/history_controller.dart';
 
 class HistoryPage extends ConsumerWidget {
@@ -54,6 +55,7 @@ class HistoryPage extends ConsumerWidget {
                 ),
               ),
             ),
+            const HealthHistorySection(),
             Card(
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),

@@ -6,6 +6,7 @@ import '../../../core/parse.dart';
 import '../../../core/theme.dart';
 import '../../../data/providers.dart';
 import '../../diet/controller/diet_controller.dart';
+import '../../health/ui/health_today_card.dart';
 import '../../shared/ui/dialogs.dart';
 import '../../shared/ui/progress_card.dart';
 import '../../workout/controller/workout_controller.dart';
@@ -45,6 +46,7 @@ class TodayPage extends ConsumerWidget {
                 child: MacroRings(totals: totals),
               ),
             ),
+            const HealthTodayCard(),
             if (plan == null)
               GradientCard(
                 colors: const [Color(0xFF2BB5A0), Color(0xFF1F7AE0)],

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme.dart';
+import '../../health/ui/health_settings_card.dart';
 import '../../shared/ui/dialogs.dart';
 import '../../shared/ui/progress_card.dart';
 import '../controller/goals_controller.dart';
@@ -99,6 +100,7 @@ class SettingsPage extends ConsumerWidget {
                 ),
               ),
             ),
+            const HealthSettingsCard(),
             Card(
               child: Column(
                 children: [

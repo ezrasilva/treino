@@ -4,12 +4,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:treino/core/theme.dart';
 import 'package:treino/data/db/app_database.dart';
+import 'package:treino/data/health/health_models.dart';
 import 'package:treino/data/repo/set_log_repo.dart';
+import 'package:treino/features/health/controller/health_controller.dart';
 import 'package:treino/features/history/controller/history_controller.dart';
 import 'package:treino/features/history/ui/history_page.dart';
 
+import 'support/fake_health.dart';
+
 Widget _app(List<WeightEntry> weights, List<MaxLoad> loads) => ProviderScope(
   overrides: [
+    healthControllerProvider.overrideWith(
+      () => FakeHealthController(HealthStatus.unavailable),
+    ),
     weightHistoryProvider.overrideWith((ref) => Stream.value(weights)),
     maxLoadsProvider.overrideWith((ref) => Stream.value(loads)),
   ],

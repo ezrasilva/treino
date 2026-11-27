@@ -35,6 +35,14 @@ class SetLogRepo {
     return q.watch();
   }
 
+  /// Séries de um intervalo de dias (`yyyy-MM-dd`, inclusivo).
+  Stream<List<SetLog>> watchRange(String from, String to) {
+    final q = _db.select(_db.setLogs)
+      ..where((t) => t.date.isBetweenValues(from, to))
+      ..orderBy([(t) => OrderingTerm.asc(t.id)]);
+    return q.watch();
+  }
+
   /// Registra uma série; `setIndex` é a próxima posição do exercício no dia.
   Future<void> add({
     required String date,

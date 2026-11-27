@@ -3182,6 +3182,377 @@ class FavoriteMealsCompanion extends UpdateCompanion<FavoriteMeal> {
   }
 }
 
+class $DailyHealthTable extends DailyHealth
+    with TableInfo<$DailyHealthTable, DailyHealthRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DailyHealthTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<String> date = GeneratedColumn<String>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _stepsMeta = const VerificationMeta('steps');
+  @override
+  late final GeneratedColumn<int> steps = GeneratedColumn<int>(
+    'steps',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sleepMinutesMeta = const VerificationMeta(
+    'sleepMinutes',
+  );
+  @override
+  late final GeneratedColumn<int> sleepMinutes = GeneratedColumn<int>(
+    'sleep_minutes',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _avgHrMeta = const VerificationMeta('avgHr');
+  @override
+  late final GeneratedColumn<double> avgHr = GeneratedColumn<double>(
+    'avg_hr',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _syncedAtMeta = const VerificationMeta(
+    'syncedAt',
+  );
+  @override
+  late final GeneratedColumn<int> syncedAt = GeneratedColumn<int>(
+    'synced_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    date,
+    steps,
+    sleepMinutes,
+    avgHr,
+    syncedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'daily_health';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DailyHealthRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('date')) {
+      context.handle(
+        _dateMeta,
+        date.isAcceptableOrUnknown(data['date']!, _dateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    if (data.containsKey('steps')) {
+      context.handle(
+        _stepsMeta,
+        steps.isAcceptableOrUnknown(data['steps']!, _stepsMeta),
+      );
+    }
+    if (data.containsKey('sleep_minutes')) {
+      context.handle(
+        _sleepMinutesMeta,
+        sleepMinutes.isAcceptableOrUnknown(
+          data['sleep_minutes']!,
+          _sleepMinutesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('avg_hr')) {
+      context.handle(
+        _avgHrMeta,
+        avgHr.isAcceptableOrUnknown(data['avg_hr']!, _avgHrMeta),
+      );
+    }
+    if (data.containsKey('synced_at')) {
+      context.handle(
+        _syncedAtMeta,
+        syncedAt.isAcceptableOrUnknown(data['synced_at']!, _syncedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_syncedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {date};
+  @override
+  DailyHealthRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DailyHealthRow(
+      date: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date'],
+      )!,
+      steps: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}steps'],
+      ),
+      sleepMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sleep_minutes'],
+      ),
+      avgHr: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}avg_hr'],
+      ),
+      syncedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}synced_at'],
+      )!,
+    );
+  }
+
+  @override
+  $DailyHealthTable createAlias(String alias) {
+    return $DailyHealthTable(attachedDatabase, alias);
+  }
+}
+
+class DailyHealthRow extends DataClass implements Insertable<DailyHealthRow> {
+  final String date;
+  final int? steps;
+  final int? sleepMinutes;
+  final double? avgHr;
+
+  /// Epoch millis (UTC) da última sincronização desta linha.
+  final int syncedAt;
+  const DailyHealthRow({
+    required this.date,
+    this.steps,
+    this.sleepMinutes,
+    this.avgHr,
+    required this.syncedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['date'] = Variable<String>(date);
+    if (!nullToAbsent || steps != null) {
+      map['steps'] = Variable<int>(steps);
+    }
+    if (!nullToAbsent || sleepMinutes != null) {
+      map['sleep_minutes'] = Variable<int>(sleepMinutes);
+    }
+    if (!nullToAbsent || avgHr != null) {
+      map['avg_hr'] = Variable<double>(avgHr);
+    }
+    map['synced_at'] = Variable<int>(syncedAt);
+    return map;
+  }
+
+  DailyHealthCompanion toCompanion(bool nullToAbsent) {
+    return DailyHealthCompanion(
+      date: Value(date),
+      steps: steps == null && nullToAbsent
+          ? const Value.absent()
+          : Value(steps),
+      sleepMinutes: sleepMinutes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sleepMinutes),
+      avgHr: avgHr == null && nullToAbsent
+          ? const Value.absent()
+          : Value(avgHr),
+      syncedAt: Value(syncedAt),
+    );
+  }
+
+  factory DailyHealthRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DailyHealthRow(
+      date: serializer.fromJson<String>(json['date']),
+      steps: serializer.fromJson<int?>(json['steps']),
+      sleepMinutes: serializer.fromJson<int?>(json['sleepMinutes']),
+      avgHr: serializer.fromJson<double?>(json['avgHr']),
+      syncedAt: serializer.fromJson<int>(json['syncedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'date': serializer.toJson<String>(date),
+      'steps': serializer.toJson<int?>(steps),
+      'sleepMinutes': serializer.toJson<int?>(sleepMinutes),
+      'avgHr': serializer.toJson<double?>(avgHr),
+      'syncedAt': serializer.toJson<int>(syncedAt),
+    };
+  }
+
+  DailyHealthRow copyWith({
+    String? date,
+    Value<int?> steps = const Value.absent(),
+    Value<int?> sleepMinutes = const Value.absent(),
+    Value<double?> avgHr = const Value.absent(),
+    int? syncedAt,
+  }) => DailyHealthRow(
+    date: date ?? this.date,
+    steps: steps.present ? steps.value : this.steps,
+    sleepMinutes: sleepMinutes.present ? sleepMinutes.value : this.sleepMinutes,
+    avgHr: avgHr.present ? avgHr.value : this.avgHr,
+    syncedAt: syncedAt ?? this.syncedAt,
+  );
+  DailyHealthRow copyWithCompanion(DailyHealthCompanion data) {
+    return DailyHealthRow(
+      date: data.date.present ? data.date.value : this.date,
+      steps: data.steps.present ? data.steps.value : this.steps,
+      sleepMinutes: data.sleepMinutes.present
+          ? data.sleepMinutes.value
+          : this.sleepMinutes,
+      avgHr: data.avgHr.present ? data.avgHr.value : this.avgHr,
+      syncedAt: data.syncedAt.present ? data.syncedAt.value : this.syncedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DailyHealthRow(')
+          ..write('date: $date, ')
+          ..write('steps: $steps, ')
+          ..write('sleepMinutes: $sleepMinutes, ')
+          ..write('avgHr: $avgHr, ')
+          ..write('syncedAt: $syncedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(date, steps, sleepMinutes, avgHr, syncedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DailyHealthRow &&
+          other.date == this.date &&
+          other.steps == this.steps &&
+          other.sleepMinutes == this.sleepMinutes &&
+          other.avgHr == this.avgHr &&
+          other.syncedAt == this.syncedAt);
+}
+
+class DailyHealthCompanion extends UpdateCompanion<DailyHealthRow> {
+  final Value<String> date;
+  final Value<int?> steps;
+  final Value<int?> sleepMinutes;
+  final Value<double?> avgHr;
+  final Value<int> syncedAt;
+  final Value<int> rowid;
+  const DailyHealthCompanion({
+    this.date = const Value.absent(),
+    this.steps = const Value.absent(),
+    this.sleepMinutes = const Value.absent(),
+    this.avgHr = const Value.absent(),
+    this.syncedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DailyHealthCompanion.insert({
+    required String date,
+    this.steps = const Value.absent(),
+    this.sleepMinutes = const Value.absent(),
+    this.avgHr = const Value.absent(),
+    required int syncedAt,
+    this.rowid = const Value.absent(),
+  }) : date = Value(date),
+       syncedAt = Value(syncedAt);
+  static Insertable<DailyHealthRow> custom({
+    Expression<String>? date,
+    Expression<int>? steps,
+    Expression<int>? sleepMinutes,
+    Expression<double>? avgHr,
+    Expression<int>? syncedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (date != null) 'date': date,
+      if (steps != null) 'steps': steps,
+      if (sleepMinutes != null) 'sleep_minutes': sleepMinutes,
+      if (avgHr != null) 'avg_hr': avgHr,
+      if (syncedAt != null) 'synced_at': syncedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DailyHealthCompanion copyWith({
+    Value<String>? date,
+    Value<int?>? steps,
+    Value<int?>? sleepMinutes,
+    Value<double?>? avgHr,
+    Value<int>? syncedAt,
+    Value<int>? rowid,
+  }) {
+    return DailyHealthCompanion(
+      date: date ?? this.date,
+      steps: steps ?? this.steps,
+      sleepMinutes: sleepMinutes ?? this.sleepMinutes,
+      avgHr: avgHr ?? this.avgHr,
+      syncedAt: syncedAt ?? this.syncedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (date.present) {
+      map['date'] = Variable<String>(date.value);
+    }
+    if (steps.present) {
+      map['steps'] = Variable<int>(steps.value);
+    }
+    if (sleepMinutes.present) {
+      map['sleep_minutes'] = Variable<int>(sleepMinutes.value);
+    }
+    if (avgHr.present) {
+      map['avg_hr'] = Variable<double>(avgHr.value);
+    }
+    if (syncedAt.present) {
+      map['synced_at'] = Variable<int>(syncedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DailyHealthCompanion(')
+          ..write('date: $date, ')
+          ..write('steps: $steps, ')
+          ..write('sleepMinutes: $sleepMinutes, ')
+          ..write('avgHr: $avgHr, ')
+          ..write('syncedAt: $syncedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3193,6 +3564,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $WeightEntriesTable weightEntries = $WeightEntriesTable(this);
   late final $FoodsTable foods = $FoodsTable(this);
   late final $FavoriteMealsTable favoriteMeals = $FavoriteMealsTable(this);
+  late final $DailyHealthTable dailyHealth = $DailyHealthTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3206,6 +3578,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     weightEntries,
     foods,
     favoriteMeals,
+    dailyHealth,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -5546,6 +5919,217 @@ typedef $$FavoriteMealsTableProcessedTableManager =
       FavoriteMeal,
       PrefetchHooks Function()
     >;
+typedef $$DailyHealthTableCreateCompanionBuilder =
+    DailyHealthCompanion Function({
+      required String date,
+      Value<int?> steps,
+      Value<int?> sleepMinutes,
+      Value<double?> avgHr,
+      required int syncedAt,
+      Value<int> rowid,
+    });
+typedef $$DailyHealthTableUpdateCompanionBuilder =
+    DailyHealthCompanion Function({
+      Value<String> date,
+      Value<int?> steps,
+      Value<int?> sleepMinutes,
+      Value<double?> avgHr,
+      Value<int> syncedAt,
+      Value<int> rowid,
+    });
+
+class $$DailyHealthTableFilterComposer
+    extends Composer<_$AppDatabase, $DailyHealthTable> {
+  $$DailyHealthTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get steps => $composableBuilder(
+    column: $table.steps,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sleepMinutes => $composableBuilder(
+    column: $table.sleepMinutes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get avgHr => $composableBuilder(
+    column: $table.avgHr,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get syncedAt => $composableBuilder(
+    column: $table.syncedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$DailyHealthTableOrderingComposer
+    extends Composer<_$AppDatabase, $DailyHealthTable> {
+  $$DailyHealthTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get steps => $composableBuilder(
+    column: $table.steps,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sleepMinutes => $composableBuilder(
+    column: $table.sleepMinutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get avgHr => $composableBuilder(
+    column: $table.avgHr,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get syncedAt => $composableBuilder(
+    column: $table.syncedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$DailyHealthTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DailyHealthTable> {
+  $$DailyHealthTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<int> get steps =>
+      $composableBuilder(column: $table.steps, builder: (column) => column);
+
+  GeneratedColumn<int> get sleepMinutes => $composableBuilder(
+    column: $table.sleepMinutes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get avgHr =>
+      $composableBuilder(column: $table.avgHr, builder: (column) => column);
+
+  GeneratedColumn<int> get syncedAt =>
+      $composableBuilder(column: $table.syncedAt, builder: (column) => column);
+}
+
+class $$DailyHealthTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $DailyHealthTable,
+          DailyHealthRow,
+          $$DailyHealthTableFilterComposer,
+          $$DailyHealthTableOrderingComposer,
+          $$DailyHealthTableAnnotationComposer,
+          $$DailyHealthTableCreateCompanionBuilder,
+          $$DailyHealthTableUpdateCompanionBuilder,
+          (
+            DailyHealthRow,
+            BaseReferences<_$AppDatabase, $DailyHealthTable, DailyHealthRow>,
+          ),
+          DailyHealthRow,
+          PrefetchHooks Function()
+        > {
+  $$DailyHealthTableTableManager(_$AppDatabase db, $DailyHealthTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DailyHealthTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DailyHealthTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DailyHealthTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> date = const Value.absent(),
+                Value<int?> steps = const Value.absent(),
+                Value<int?> sleepMinutes = const Value.absent(),
+                Value<double?> avgHr = const Value.absent(),
+                Value<int> syncedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DailyHealthCompanion(
+                date: date,
+                steps: steps,
+                sleepMinutes: sleepMinutes,
+                avgHr: avgHr,
+                syncedAt: syncedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String date,
+                Value<int?> steps = const Value.absent(),
+                Value<int?> sleepMinutes = const Value.absent(),
+                Value<double?> avgHr = const Value.absent(),
+                required int syncedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => DailyHealthCompanion.insert(
+                date: date,
+                steps: steps,
+                sleepMinutes: sleepMinutes,
+                avgHr: avgHr,
+                syncedAt: syncedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$DailyHealthTable, DailyHealthRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $DailyHealthTable,
+                    DailyHealthRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$DailyHealthTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $DailyHealthTable,
+      DailyHealthRow,
+      $$DailyHealthTableFilterComposer,
+      $$DailyHealthTableOrderingComposer,
+      $$DailyHealthTableAnnotationComposer,
+      $$DailyHealthTableCreateCompanionBuilder,
+      $$DailyHealthTableUpdateCompanionBuilder,
+      (
+        DailyHealthRow,
+        BaseReferences<_$AppDatabase, $DailyHealthTable, DailyHealthRow>,
+      ),
+      DailyHealthRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -5566,4 +6150,6 @@ class $AppDatabaseManager {
       $$FoodsTableTableManager(_db, _db.foods);
   $$FavoriteMealsTableTableManager get favoriteMeals =>
       $$FavoriteMealsTableTableManager(_db, _db.favoriteMeals);
+  $$DailyHealthTableTableManager get dailyHealth =>
+      $$DailyHealthTableTableManager(_db, _db.dailyHealth);
 }

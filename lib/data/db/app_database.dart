@@ -16,6 +16,7 @@ part 'app_database.g.dart';
     WeightEntries,
     Foods,
     FavoriteMeals,
+    DailyHealth,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -24,7 +25,7 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'treino'));
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -41,6 +42,8 @@ class AppDatabase extends _$AppDatabase {
       if (from < 4) await _migrate3to4(m);
       // Quem veio da v3 ou menos já recebe `foods` no formato atual (com `unit`).
       if (from == 4) await _migrate4to5(m);
+      // `daily_health` é nova na v6 (nenhuma migração anterior a cria).
+      if (from < 6) await _migrate5to6(m);
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
@@ -94,6 +97,11 @@ class AppDatabase extends _$AppDatabase {
   Future<void> _migrate4to5(Migrator m) async {
     await m.addColumn(foods, foods.unit);
     await customStatement("UPDATE foods SET unit = 'g' WHERE source = 'taco'");
+  }
+
+  /// v5 → v6: resumo diário de saúde (Health Connect). Só cria a tabela nova.
+  Future<void> _migrate5to6(Migrator m) async {
+    await m.createTable(dailyHealth);
   }
 
   Future<void> _seedDefaultPlans() async {

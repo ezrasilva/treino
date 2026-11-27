@@ -93,3 +93,20 @@ class FavoriteMeals extends Table {
   IntColumn get kcal => integer()();
   RealColumn get proteinG => real()();
 }
+
+/// Resumo diário vindo do Health Connect (somente leitura): passos, sono e FC média.
+/// `date` = `yyyy-MM-dd`. O sono é atribuído ao dia em que a pessoa acordou.
+/// Campos nulos = sem dado naquele dia. Nada daqui sai do aparelho.
+@DataClassName('DailyHealthRow')
+class DailyHealth extends Table {
+  TextColumn get date => text()();
+  IntColumn get steps => integer().nullable()();
+  IntColumn get sleepMinutes => integer().nullable()();
+  RealColumn get avgHr => real().nullable()();
+
+  /// Epoch millis (UTC) da última sincronização desta linha.
+  IntColumn get syncedAt => integer()();
+
+  @override
+  Set<Column> get primaryKey => {date};
+}

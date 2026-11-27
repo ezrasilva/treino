@@ -5,7 +5,11 @@ import 'db/app_database.dart';
 import 'remote/off_client.dart';
 import 'repo/barcode_lookup.dart';
 import 'repo/exercise_repo.dart';
+import 'health/health_connect_source.dart';
+import 'health/health_models.dart';
+import 'health/health_sync.dart';
 import 'repo/favorite_repo.dart';
+import 'repo/health_repo.dart';
 import 'repo/food_repo.dart';
 import 'repo/meal_repo.dart';
 import 'repo/plan_repo.dart';
@@ -42,6 +46,23 @@ final foodRepoProvider = Provider<FoodRepo>(
 );
 final favoriteRepoProvider = Provider<FavoriteRepo>(
   (ref) => FavoriteRepo(ref.watch(databaseProvider)),
+);
+
+final healthRepoProvider = Provider<HealthRepo>(
+  (ref) => HealthRepo(ref.watch(databaseProvider), ref.watch(clockProvider)),
+);
+
+/// Fonte de dados de saúde (testes sobrescrevem com uma falsa).
+final healthSourceProvider = Provider<HealthSource>(
+  (ref) => HealthConnectSource(),
+);
+
+final healthSyncProvider = Provider<HealthSync>(
+  (ref) => HealthSync(
+    ref.watch(healthSourceProvider),
+    ref.watch(healthRepoProvider),
+    ref.watch(clockProvider),
+  ),
 );
 
 /// Cliente do Open Food Facts (testes sobrescrevem com um cliente HTTP falso).
