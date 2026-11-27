@@ -1,6 +1,7 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/dates.dart';
 import '../../../core/parse.dart';
@@ -53,6 +54,18 @@ class HistoryPage extends ConsumerWidget {
                       _WeightChart(weights: weights),
                   ],
                 ),
+              ),
+            ),
+            Card(
+              child: ListTile(
+                leading: const Icon(
+                  Icons.insights_rounded,
+                  color: AppColors.workoutA,
+                ),
+                title: const Text('Resumo da semana'),
+                subtitle: const Text('Números dos últimos 7 dias e sugestões'),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => context.push('/semana'),
               ),
             ),
             const HealthHistorySection(),

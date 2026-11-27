@@ -13,6 +13,7 @@ class FieldSpec {
     this.decimal = false,
     this.integer = false,
     this.suffix,
+    this.obscure = false,
   });
 
   final String label;
@@ -20,6 +21,9 @@ class FieldSpec {
   final bool decimal;
   final bool integer;
   final String? suffix;
+
+  /// Esconde o texto (chaves e senhas).
+  final bool obscure;
 }
 
 Future<List<String>?> showFieldsDialog(
@@ -87,6 +91,9 @@ class _FieldsDialogState extends State<_FieldsDialog> {
                 child: TextField(
                   controller: _controllers[i],
                   autofocus: i == 0,
+                  obscureText: widget.fields[i].obscure,
+                  enableSuggestions: !widget.fields[i].obscure,
+                  autocorrect: !widget.fields[i].obscure,
                   decoration: InputDecoration(
                     labelText: widget.fields[i].label,
                     suffixText: widget.fields[i].suffix,

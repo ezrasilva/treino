@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme.dart';
 import '../../health/ui/health_settings_card.dart';
+import '../../insights/controller/insights_controller.dart';
+import '../../insights/ui/ai_config_dialog.dart';
 import '../../sync/ui/wear_sync_card.dart';
 import '../../shared/ui/dialogs.dart';
 import '../../shared/ui/progress_card.dart';
@@ -104,6 +106,22 @@ class SettingsPage extends ConsumerWidget {
             ),
             const HealthSettingsCard(),
             const WearSyncCard(),
+            Card(
+              child: ListTile(
+                leading: const Icon(
+                  Icons.auto_awesome_rounded,
+                  color: AppColors.kcal,
+                ),
+                title: const Text('IA das sugestões da semana'),
+                subtitle: Text(
+                  ref.watch(aiConfigProvider).isConfigured
+                      ? 'Configurada: ${ref.watch(aiConfigProvider).model}'
+                      : 'Sem chave: o app usa regras locais. Toque para configurar.',
+                ),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => editAiConfig(context, ref),
+              ),
+            ),
             Card(
               child: ListTile(
                 leading: const Icon(
