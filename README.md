@@ -3,7 +3,7 @@
 App pessoal (Flutter) para controle de treino e dieta, com app de Wear OS integrado.
 Escopo completo em [`SPEC.md`](SPEC.md); fases em [`docs/fases/`](docs/fases/).
 
-Status: **planejamento concluído, projeto Flutter ainda não gerado** (começa na fase 1).
+Status: **fases 1 a 6 entregues** (celular, relógio Wear OS, saúde, dieta e resumo semanal com IA). Em aberto: frequência cardíaca durante o treino (opcional). Decisões e protocolos em [`docs/decisoes/`](docs/decisoes/).
 Gestão: [MemoryCard](https://github.com/Covil-Works/MemoryCard) (`.memorycard/`). Veja `memorycard list`.
 
 ## Pré-requisitos

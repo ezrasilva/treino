@@ -27,15 +27,19 @@ do relógio. Uso exclusivo do autor, instalado diretamente no aparelho (sem Play
 - Treino 4x/semana, divisão superior/inferior (seg, ter, qui, sex).
 - Interface em português do Brasil.
 
-### Em aberto (valor assumido até o autor confirmar)
-| Tema | Pergunta | Assumido por enquanto |
+### Decididas durante o desenvolvimento (26/11/2026)
+| Tema | Decisão | Onde está |
 |---|---|---|
-| Relógio: tecnologia | App Wear em Flutter ou em Kotlin (Wear Compose)? | **Decidir na fase 5**, após um protótipo curto (ver seção 6) |
-| Relógio: offline | Precisa funcionar sem o celular por perto? | **Sim**: guarda localmente e sincroniza depois |
-| Dieta | Como lançar refeições? | Busca em base de alimentos + favoritos; código de barras depois |
-| IA | Entra no escopo? Qual provedor? | Fase 6, opcional, atrás de uma interface trocável |
-| Idioma | Só português? | Só pt-BR (textos centralizados, permite traduzir depois) |
-| Metas | Valores definitivos? | 2.600 kcal e 90 g de proteína são **valores iniciais**; ficam editáveis na fase 2 |
+| Relógio: tecnologia | **Kotlin com Wear Compose**, design próprio (anel de progresso), sem Material | `docs/decisoes/01-relogio-tecnologia.md` |
+| Relógio: offline | **Sim**: plano e fila ficam no relógio; envia ao celular quando conectado, com reenvio até a confirmação | `docs/decisoes/02-sync-relogio.md` |
+| Dieta | Busca na TACO + favoritas + código de barras (Open Food Facts); lançamento manual sempre disponível | fase 3 |
+| IA | **API hospedada de modelo aberto, formato OpenAI** (Groq + gpt-oss-120b, Apache-2.0), atrás de `InsightsProvider`; regras locais como reserva offline | fase 6 |
+| Idioma | Só pt-BR | |
+| Metas | Editáveis em Ajustes (2.600 kcal e 90 g de proteína são só os valores de partida) | fase 2 |
+| Descanso entre séries | Padrão em Ajustes e exceção por exercício no plano; vai para o relógio | fase 5 |
+
+### Em aberto
+- **Frequência cardíaca durante o treino** (opcional da fase 5): não implementada.
 
 ## 4. Escopo por fase
 
