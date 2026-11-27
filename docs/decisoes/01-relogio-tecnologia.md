@@ -1,6 +1,7 @@
 # Decisão 01 — Tecnologia do app do relógio (fase 5, etapa 0)
 
-**Estado:** recomendação registrada em 26/11/2026; **aguarda confirmação do autor**.
+**Estado:** **DECIDIDO em 26/11/2026 pelo autor: B (Kotlin com Wear Compose), com design próprio, fora do padrão visual do Wear OS.**
+A recomendação abaixo era A (Flutter); o autor preferiu B. O protótipo Flutter em `wear/` serve só como referência (fica no histórico do git).
 **Pergunta:** relógio em **A) Flutter** ou **B) Kotlin com Wear Compose**?
 
 ## Aparelho de teste

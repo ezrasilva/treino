@@ -72,6 +72,7 @@ Confirmar a licença e a manutenção de cada pacote no pub.dev antes de adotar;
 | Código de barras | `mobile_scanner` 7.5.0 (decisão do autor, 26/11/2026) | BSD-3 (pacote); **Google ML Kit** no Android sob os termos do Google (proprietário) | **Exceção declarada ao "open source"**: usa a variante embutida do ML Kit (sem baixar nada do Play Services). A imagem é processada no aparelho, mas o ML Kit pode enviar métricas de desempenho/uso ao Google; isso é informado em Ajustes > Sobre e fontes. Alternativa open source avaliada e não escolhida: `flutter_zxing` (MIT, zxing-cpp Apache-2.0). Requer minSdk 23 |
 | Saúde | pacote `health` 14.0.0 (Health Connect) | MIT (pacote); `androidx.health.connect:connect-client` 1.2.0-alpha06 é Apache-2.0 (Jetpack, não é Play Services) | **Somente leitura** de passos, sono e frequência cardíaca (permissões `READ_STEPS`, `READ_SLEEP`, `READ_HEART_RATE`). Exige `compileSdk` 37, AGP 9.1+/Gradle 9.3.1+ (já eram os do Flutter 3.47) e `minSdk` 26. No Android 14+ o Health Connect é parte do sistema. Conferido em 26/11/2026 no aparelho: Android 16 e Samsung Health aparece no Health Connect com "Contributed Data: true". Dados ficam só no banco local (`daily_health`); nada é enviado |
 | Sync celular↔relógio | Wear Data Layer (Play Services) | **proprietário, gratuito** | exceção declarada; exige código nativo (Kotlin) (a outra é o ML Kit do `mobile_scanner`, acima) |
+| App do relógio (UI) | Kotlin + Jetpack Compose (BOM 2026.11.01) + `androidx.wear.compose:compose-foundation` 1.7.2 | Apache-2.0 | Decisão do autor em 26/11/2026 (ver `docs/decisoes/01-relogio-tecnologia.md`). **Design próprio, sem Material/Wear Material**: anel segmentado desenhado em `Canvas`, texto com `BasicText`. Mesmo `applicationId` (`com.esdras.treino`) do celular, requisito para o Data Layer reconhecer o par. `compileSdk` 37, `minSdk` 30 |
 | IA | provedor a definir | — | interface `InsightsProvider` trocável |
 
 Regra: antes de adicionar uma dependência, registrar nome, versão e licença aqui.
@@ -124,7 +125,7 @@ treino/
 │       └── shared/              # widgets reutilizáveis (diálogos, cards)
 ├── test/                        # unitários e de widget
 ├── android/                     # gerado pelo Flutter; aqui entra o Kotlin do Data Layer (fase 5)
-└── wear/                        # (fase 5) app do relógio: Flutter ou Kotlin, conforme decisão
+└── wear/                        # (fase 5) app do relógio em Kotlin + Compose (projeto Gradle próprio)
 ```
 
 A pasta `android/` é gerada por `flutter create`. Não editar o que o Flutter gera, exceto onde a fase pedir

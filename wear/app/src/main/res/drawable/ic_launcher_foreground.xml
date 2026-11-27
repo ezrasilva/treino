@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícone: anel laranja aberto (o anel de séries do app) com um ponto central. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF6A2B"
+        android:strokeWidth="9"
+        android:strokeLineCap="round"
+        android:pathData="M54,24 A30,30 0 1,1 31,73" />
+    <path
+        android:fillColor="#1FD6A0"
+        android:pathData="M54,44 a10,10 0 1,0 0.01,0 z" />
+</vector>
