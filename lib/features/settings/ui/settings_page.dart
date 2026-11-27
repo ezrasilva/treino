@@ -8,6 +8,7 @@ import '../../sync/ui/wear_sync_card.dart';
 import '../../shared/ui/dialogs.dart';
 import '../../shared/ui/progress_card.dart';
 import '../controller/goals_controller.dart';
+import '../controller/rest_controller.dart';
 import 'theme_sheet.dart';
 
 class SettingsPage extends ConsumerWidget {
@@ -103,6 +104,48 @@ class SettingsPage extends ConsumerWidget {
             ),
             const HealthSettingsCard(),
             const WearSyncCard(),
+            Card(
+              child: ListTile(
+                leading: const Icon(
+                  Icons.timer_rounded,
+                  color: AppColors.workoutA,
+                ),
+                title: const Text('Descanso entre séries'),
+                subtitle: const Text(
+                  'Padrão para todos os exercícios; cada exercício pode ter o seu '
+                  'no editor do plano. O relógio usa estes tempos.',
+                ),
+                trailing: Text(
+                  formatRest(ref.watch(defaultRestProvider)),
+                  style: theme.textTheme.titleMedium,
+                ),
+                onTap: () async {
+                  final v = await showFieldsDialog(
+                    context,
+                    title: 'Descanso padrão',
+                    fields: [
+                      FieldSpec(
+                        'Segundos ($minRestSeconds a $maxRestSeconds)',
+                        integer: true,
+                        suffix: 's',
+                        initial: '${ref.read(defaultRestProvider)}',
+                      ),
+                    ],
+                    validate: (v) {
+                      final n = int.tryParse(v[0]);
+                      return n != null &&
+                          n >= minRestSeconds &&
+                          n <= maxRestSeconds;
+                    },
+                  );
+                  if (v != null) {
+                    await ref
+                        .read(defaultRestProvider.notifier)
+                        .setSeconds(int.parse(v[0]));
+                  }
+                },
+              ),
+            ),
             Card(
               child: Column(
                 children: [

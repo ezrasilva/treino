@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme.dart';
 import '../../../data/providers.dart';
 import '../../../data/repo/plan_repo.dart';
+import '../../settings/controller/rest_controller.dart';
 import '../../shared/ui/dialogs.dart';
 import '../../workout/controller/workout_controller.dart';
 import 'exercise_picker.dart';
@@ -69,20 +70,37 @@ class PlanEditPage extends ConsumerWidget {
     }
 
     Future<void> editItem(PlanItem item) async {
+      final defaultRest = ref.read(defaultRestProvider);
       final v = await showFieldsDialog(
         context,
         title: item.exercise.name,
         fields: [
           FieldSpec('Séries', integer: true, initial: '${item.link.sets}'),
           FieldSpec('Esquema (ex.: 3x8-12)', initial: item.link.scheme),
+          FieldSpec(
+            'Descanso (padrão ${formatRest(defaultRest)})',
+            integer: true,
+            suffix: 's',
+            initial: item.link.restSeconds == null
+                ? ''
+                : '${item.link.restSeconds}',
+          ),
         ],
-        validate: (v) => (int.tryParse(v[0]) ?? 0) > 0 && v[1].isNotEmpty,
+        validate: (v) {
+          if ((int.tryParse(v[0]) ?? 0) <= 0 || v[1].isEmpty) return false;
+          if (v[2].isEmpty) return true; // sem valor = usa o padrão
+          final rest = int.tryParse(v[2]);
+          return rest != null &&
+              rest >= minRestSeconds &&
+              rest <= maxRestSeconds;
+        },
       );
       if (v != null) {
         await repo.updateItem(
           item.link.id,
           sets: int.parse(v[0]),
           scheme: v[1],
+          restSeconds: Value(v[2].isEmpty ? null : int.parse(v[2])),
         );
       }
     }
@@ -173,7 +191,9 @@ class PlanEditPage extends ConsumerWidget {
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                     subtitle: Text(
-                      '${plan.items[i].link.sets} séries · ${plan.items[i].link.scheme}',
+                      '${plan.items[i].link.sets} séries · ${plan.items[i].link.scheme}'
+                      ' · descanso ${formatRest(plan.items[i].link.restSeconds ?? ref.watch(defaultRestProvider))}'
+                      '${plan.items[i].link.restSeconds == null ? ' (padrão)' : ''}',
                     ),
                     onTap: () => editItem(plan.items[i]),
                     trailing: IconButton(

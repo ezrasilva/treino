@@ -1233,6 +1233,17 @@ class $PlanExercisesTable extends PlanExercises
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _restSecondsMeta = const VerificationMeta(
+    'restSeconds',
+  );
+  @override
+  late final GeneratedColumn<int> restSeconds = GeneratedColumn<int>(
+    'rest_seconds',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1241,6 +1252,7 @@ class $PlanExercisesTable extends PlanExercises
     ordem,
     sets,
     scheme,
+    restSeconds,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1297,6 +1309,15 @@ class $PlanExercisesTable extends PlanExercises
     } else if (isInserting) {
       context.missing(_schemeMeta);
     }
+    if (data.containsKey('rest_seconds')) {
+      context.handle(
+        _restSecondsMeta,
+        restSeconds.isAcceptableOrUnknown(
+          data['rest_seconds']!,
+          _restSecondsMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -1330,6 +1351,10 @@ class $PlanExercisesTable extends PlanExercises
         DriftSqlType.string,
         data['${effectivePrefix}scheme'],
       )!,
+      restSeconds: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}rest_seconds'],
+      ),
     );
   }
 
@@ -1348,6 +1373,9 @@ class PlanExercise extends DataClass implements Insertable<PlanExercise> {
 
   /// Texto do esquema, ex.: "3x8-12".
   final String scheme;
+
+  /// Descanso entre séries deste exercício, em segundos. Nulo = usa o padrão dos Ajustes.
+  final int? restSeconds;
   const PlanExercise({
     required this.id,
     required this.planId,
@@ -1355,6 +1383,7 @@ class PlanExercise extends DataClass implements Insertable<PlanExercise> {
     required this.ordem,
     required this.sets,
     required this.scheme,
+    this.restSeconds,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1365,6 +1394,9 @@ class PlanExercise extends DataClass implements Insertable<PlanExercise> {
     map['ordem'] = Variable<int>(ordem);
     map['sets'] = Variable<int>(sets);
     map['scheme'] = Variable<String>(scheme);
+    if (!nullToAbsent || restSeconds != null) {
+      map['rest_seconds'] = Variable<int>(restSeconds);
+    }
     return map;
   }
 
@@ -1376,6 +1408,9 @@ class PlanExercise extends DataClass implements Insertable<PlanExercise> {
       ordem: Value(ordem),
       sets: Value(sets),
       scheme: Value(scheme),
+      restSeconds: restSeconds == null && nullToAbsent
+          ? const Value.absent()
+          : Value(restSeconds),
     );
   }
 
@@ -1391,6 +1426,7 @@ class PlanExercise extends DataClass implements Insertable<PlanExercise> {
       ordem: serializer.fromJson<int>(json['ordem']),
       sets: serializer.fromJson<int>(json['sets']),
       scheme: serializer.fromJson<String>(json['scheme']),
+      restSeconds: serializer.fromJson<int?>(json['restSeconds']),
     );
   }
   @override
@@ -1403,6 +1439,7 @@ class PlanExercise extends DataClass implements Insertable<PlanExercise> {
       'ordem': serializer.toJson<int>(ordem),
       'sets': serializer.toJson<int>(sets),
       'scheme': serializer.toJson<String>(scheme),
+      'restSeconds': serializer.toJson<int?>(restSeconds),
     };
   }
 
@@ -1413,6 +1450,7 @@ class PlanExercise extends DataClass implements Insertable<PlanExercise> {
     int? ordem,
     int? sets,
     String? scheme,
+    Value<int?> restSeconds = const Value.absent(),
   }) => PlanExercise(
     id: id ?? this.id,
     planId: planId ?? this.planId,
@@ -1420,6 +1458,7 @@ class PlanExercise extends DataClass implements Insertable<PlanExercise> {
     ordem: ordem ?? this.ordem,
     sets: sets ?? this.sets,
     scheme: scheme ?? this.scheme,
+    restSeconds: restSeconds.present ? restSeconds.value : this.restSeconds,
   );
   PlanExercise copyWithCompanion(PlanExercisesCompanion data) {
     return PlanExercise(
@@ -1431,6 +1470,9 @@ class PlanExercise extends DataClass implements Insertable<PlanExercise> {
       ordem: data.ordem.present ? data.ordem.value : this.ordem,
       sets: data.sets.present ? data.sets.value : this.sets,
       scheme: data.scheme.present ? data.scheme.value : this.scheme,
+      restSeconds: data.restSeconds.present
+          ? data.restSeconds.value
+          : this.restSeconds,
     );
   }
 
@@ -1442,13 +1484,15 @@ class PlanExercise extends DataClass implements Insertable<PlanExercise> {
           ..write('exerciseId: $exerciseId, ')
           ..write('ordem: $ordem, ')
           ..write('sets: $sets, ')
-          ..write('scheme: $scheme')
+          ..write('scheme: $scheme, ')
+          ..write('restSeconds: $restSeconds')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, planId, exerciseId, ordem, sets, scheme);
+  int get hashCode =>
+      Object.hash(id, planId, exerciseId, ordem, sets, scheme, restSeconds);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1458,7 +1502,8 @@ class PlanExercise extends DataClass implements Insertable<PlanExercise> {
           other.exerciseId == this.exerciseId &&
           other.ordem == this.ordem &&
           other.sets == this.sets &&
-          other.scheme == this.scheme);
+          other.scheme == this.scheme &&
+          other.restSeconds == this.restSeconds);
 }
 
 class PlanExercisesCompanion extends UpdateCompanion<PlanExercise> {
@@ -1468,6 +1513,7 @@ class PlanExercisesCompanion extends UpdateCompanion<PlanExercise> {
   final Value<int> ordem;
   final Value<int> sets;
   final Value<String> scheme;
+  final Value<int?> restSeconds;
   const PlanExercisesCompanion({
     this.id = const Value.absent(),
     this.planId = const Value.absent(),
@@ -1475,6 +1521,7 @@ class PlanExercisesCompanion extends UpdateCompanion<PlanExercise> {
     this.ordem = const Value.absent(),
     this.sets = const Value.absent(),
     this.scheme = const Value.absent(),
+    this.restSeconds = const Value.absent(),
   });
   PlanExercisesCompanion.insert({
     this.id = const Value.absent(),
@@ -1483,6 +1530,7 @@ class PlanExercisesCompanion extends UpdateCompanion<PlanExercise> {
     required int ordem,
     required int sets,
     required String scheme,
+    this.restSeconds = const Value.absent(),
   }) : planId = Value(planId),
        exerciseId = Value(exerciseId),
        ordem = Value(ordem),
@@ -1495,6 +1543,7 @@ class PlanExercisesCompanion extends UpdateCompanion<PlanExercise> {
     Expression<int>? ordem,
     Expression<int>? sets,
     Expression<String>? scheme,
+    Expression<int>? restSeconds,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -1503,6 +1552,7 @@ class PlanExercisesCompanion extends UpdateCompanion<PlanExercise> {
       if (ordem != null) 'ordem': ordem,
       if (sets != null) 'sets': sets,
       if (scheme != null) 'scheme': scheme,
+      if (restSeconds != null) 'rest_seconds': restSeconds,
     });
   }
 
@@ -1513,6 +1563,7 @@ class PlanExercisesCompanion extends UpdateCompanion<PlanExercise> {
     Value<int>? ordem,
     Value<int>? sets,
     Value<String>? scheme,
+    Value<int?>? restSeconds,
   }) {
     return PlanExercisesCompanion(
       id: id ?? this.id,
@@ -1521,6 +1572,7 @@ class PlanExercisesCompanion extends UpdateCompanion<PlanExercise> {
       ordem: ordem ?? this.ordem,
       sets: sets ?? this.sets,
       scheme: scheme ?? this.scheme,
+      restSeconds: restSeconds ?? this.restSeconds,
     );
   }
 
@@ -1545,6 +1597,9 @@ class PlanExercisesCompanion extends UpdateCompanion<PlanExercise> {
     if (scheme.present) {
       map['scheme'] = Variable<String>(scheme.value);
     }
+    if (restSeconds.present) {
+      map['rest_seconds'] = Variable<int>(restSeconds.value);
+    }
     return map;
   }
 
@@ -1556,7 +1611,8 @@ class PlanExercisesCompanion extends UpdateCompanion<PlanExercise> {
           ..write('exerciseId: $exerciseId, ')
           ..write('ordem: $ordem, ')
           ..write('sets: $sets, ')
-          ..write('scheme: $scheme')
+          ..write('scheme: $scheme, ')
+          ..write('restSeconds: $restSeconds')
           ..write(')'))
         .toString();
   }
@@ -4517,6 +4573,7 @@ typedef $$PlanExercisesTableCreateCompanionBuilder =
       required int ordem,
       required int sets,
       required String scheme,
+      Value<int?> restSeconds,
     });
 typedef $$PlanExercisesTableUpdateCompanionBuilder =
     PlanExercisesCompanion Function({
@@ -4526,6 +4583,7 @@ typedef $$PlanExercisesTableUpdateCompanionBuilder =
       Value<int> ordem,
       Value<int> sets,
       Value<String> scheme,
+      Value<int?> restSeconds,
     });
 
 final class $$PlanExercisesTableReferences
@@ -4597,6 +4655,11 @@ class $$PlanExercisesTableFilterComposer
 
   ColumnFilters<String> get scheme => $composableBuilder(
     column: $table.scheme,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get restSeconds => $composableBuilder(
+    column: $table.restSeconds,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -4676,6 +4739,11 @@ class $$PlanExercisesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get restSeconds => $composableBuilder(
+    column: $table.restSeconds,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$PlansTableOrderingComposer get planId {
     final $$PlansTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -4743,6 +4811,11 @@ class $$PlanExercisesTableAnnotationComposer
 
   GeneratedColumn<String> get scheme =>
       $composableBuilder(column: $table.scheme, builder: (column) => column);
+
+  GeneratedColumn<int> get restSeconds => $composableBuilder(
+    column: $table.restSeconds,
+    builder: (column) => column,
+  );
 
   $$PlansTableAnnotationComposer get planId {
     final $$PlansTableAnnotationComposer composer = $composerBuilder(
@@ -4825,6 +4898,7 @@ class $$PlanExercisesTableTableManager
                 Value<int> ordem = const Value.absent(),
                 Value<int> sets = const Value.absent(),
                 Value<String> scheme = const Value.absent(),
+                Value<int?> restSeconds = const Value.absent(),
               }) => PlanExercisesCompanion(
                 id: id,
                 planId: planId,
@@ -4832,6 +4906,7 @@ class $$PlanExercisesTableTableManager
                 ordem: ordem,
                 sets: sets,
                 scheme: scheme,
+                restSeconds: restSeconds,
               ),
           createCompanionCallback:
               ({
@@ -4841,6 +4916,7 @@ class $$PlanExercisesTableTableManager
                 required int ordem,
                 required int sets,
                 required String scheme,
+                Value<int?> restSeconds = const Value.absent(),
               }) => PlanExercisesCompanion.insert(
                 id: id,
                 planId: planId,
@@ -4848,6 +4924,7 @@ class $$PlanExercisesTableTableManager
                 ordem: ordem,
                 sets: sets,
                 scheme: scheme,
+                restSeconds: restSeconds,
               ),
           withReferenceMapper: (p0) => p0
               .map(

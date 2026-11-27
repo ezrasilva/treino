@@ -46,6 +46,9 @@ class PlanExercises extends Table {
 
   /// Texto do esquema, ex.: "3x8-12".
   TextColumn get scheme => text()();
+
+  /// Descanso entre séries deste exercício, em segundos. Nulo = usa o padrão dos Ajustes.
+  IntColumn get restSeconds => integer().nullable()();
 }
 
 /// Séries registradas. `uuid` existe desde a fase 1 para o sync idempotente da fase 5.

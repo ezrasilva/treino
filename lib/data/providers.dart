@@ -14,6 +14,7 @@ import 'repo/food_repo.dart';
 import 'repo/meal_repo.dart';
 import 'repo/plan_repo.dart';
 import 'repo/set_log_repo.dart';
+import '../features/settings/controller/rest_controller.dart';
 import 'sync/wear_bridge.dart';
 import 'sync/wear_sync.dart';
 import 'repo/weight_repo.dart';
@@ -76,6 +77,8 @@ final wearSyncProvider = Provider<WearSync>(
     ref.watch(setLogRepoProvider),
     ref.watch(planRepoProvider),
     ref.watch(wearBridgeProvider),
+    // Lido na hora de publicar (não observado): quem muda o padrão republica o plano.
+    defaultRest: () => ref.read(defaultRestProvider),
   ),
 );
 

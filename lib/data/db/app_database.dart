@@ -25,7 +25,7 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'treino'));
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -44,6 +44,9 @@ class AppDatabase extends _$AppDatabase {
       if (from == 4) await _migrate4to5(m);
       // `daily_health` é nova na v6 (nenhuma migração anterior a cria).
       if (from < 6) await _migrate5to6(m);
+      // Quem veio da v5 ou menos já recebe `plan_exercises` no formato atual (com
+      // `rest_seconds`) nas migrações que a criam; só a v6 precisa da coluna nova.
+      if (from == 6) await _migrate6to7(m);
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
@@ -102,6 +105,12 @@ class AppDatabase extends _$AppDatabase {
   /// v5 → v6: resumo diário de saúde (Health Connect). Só cria a tabela nova.
   Future<void> _migrate5to6(Migrator m) async {
     await m.createTable(dailyHealth);
+  }
+
+  /// v6 → v7: descanso por exercício do plano (nulo = padrão dos Ajustes).
+  /// Só adiciona uma coluna nula; nenhum dado existente é alterado.
+  Future<void> _migrate6to7(Migrator m) async {
+    await m.addColumn(planExercises, planExercises.restSeconds);
   }
 
   Future<void> _seedDefaultPlans() async {

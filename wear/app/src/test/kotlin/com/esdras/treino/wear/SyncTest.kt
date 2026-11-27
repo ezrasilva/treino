@@ -169,3 +169,31 @@ class PlansCodecTest {
         assertFalse(p.isEmpty())
     }
 }
+
+class RestSecondsTest {
+    private fun plan(rest: String) = """{"type":"Plans","plans":[{"name":"X","weekday":1,"exercises":[
+        {"exerciseId":1,"name":"A","sets":3,"scheme":"3x10"$rest}]}]}"""
+
+    private fun parsed(rest: String) = PlansCodec.parse(plan(rest)).single().plan.exercises.single().restSeconds
+
+    @Test fun `le o descanso definido no celular`() {
+        assertEquals(120, parsed(""","restSeconds":120"""))
+    }
+
+    @Test fun `sem descanso no plano fica nulo e o app usa o padrao dele`() {
+        assertNull(parsed(""))
+        assertNull(parsed(""","restSeconds":null"""))
+    }
+
+    @Test fun `descanso fora dos limites e corrigido em vez de rejeitar o plano`() {
+        assertEquals(10, parsed(""","restSeconds":2"""))
+        assertEquals(600, parsed(""","restSeconds":99999"""))
+        assertEquals(10, parsed(""","restSeconds":-30"""))
+    }
+
+    @Test fun `limites iguais aos do celular`() {
+        assertEquals(10, com.esdras.treino.wear.domain.MIN_REST_SECONDS)
+        assertEquals(600, com.esdras.treino.wear.domain.MAX_REST_SECONDS)
+        assertEquals(90, com.esdras.treino.wear.domain.clampRest(90))
+    }
+}

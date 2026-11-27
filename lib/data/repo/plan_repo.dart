@@ -126,15 +126,21 @@ class PlanRepo {
         );
   }
 
+  /// [restSeconds]: ausente = não mexe; `Value(null)` = volta ao padrão dos Ajustes.
   Future<void> updateItem(
     int itemId, {
     required int sets,
     required String scheme,
+    Value<int?> restSeconds = const Value.absent(),
   }) {
     return (_db.update(
       _db.planExercises,
     )..where((t) => t.id.equals(itemId))).write(
-      PlanExercisesCompanion(sets: Value(sets), scheme: Value(scheme.trim())),
+      PlanExercisesCompanion(
+        sets: Value(sets),
+        scheme: Value(scheme.trim()),
+        restSeconds: restSeconds,
+      ),
     );
   }
 

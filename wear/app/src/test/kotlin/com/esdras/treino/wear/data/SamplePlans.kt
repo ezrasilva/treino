@@ -5,9 +5,9 @@ import com.esdras.treino.wear.domain.PlanExercise
 import java.time.DayOfWeek
 
 /**
- * Planos iniciais do app (os mesmos que o celular carrega na criação do banco).
- * São o plano de partida do relógio; quando o celular sincroniza, o plano dele
- * (com os ids reais dos exercícios) passa a valer no lugar destes.
+ * Planos de EXEMPLO, só para testes (os mesmos nomes que o celular carrega na criação do banco).
+ * O app do relógio NÃO usa isto: sem plano sincronizado ele pede para abrir o celular, porque
+ * os ids dos exercícios aqui podem não ser os do banco do celular e a série iria para o exercício errado.
  */
 object SamplePlans {
     private fun ex(id: Int, name: String, scheme: String = "3x8-12") = PlanExercise(id, name, 3, scheme)

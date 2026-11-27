@@ -7,7 +7,9 @@ import 'package:treino/data/repo/plan_repo.dart';
 import 'package:treino/data/repo/set_log_repo.dart';
 import 'package:treino/data/sync/wear_bridge.dart';
 import 'package:treino/data/sync/wear_events.dart';
+import 'package:drift/drift.dart' show Value;
 import 'package:treino/data/sync/wear_sync.dart';
+import 'package:treino/features/settings/controller/rest_controller.dart';
 
 class FakeBridge implements WearBridge {
   List<String> inbox = [];
@@ -334,6 +336,99 @@ void main() {
         isTrue,
       );
       expect(id, greaterThan(0));
+    });
+  });
+
+  group('descanso entre séries', () {
+    Future<List<Map<String, dynamic>>> pushedExercises(WearSync s) async {
+      await s.pushPlans();
+      final json = jsonDecode(bridge.pushedPlans.last) as Map<String, dynamic>;
+      return [
+        for (final p in (json['plans'] as List).cast<Map<String, dynamic>>())
+          ...(p['exercises'] as List).cast<Map<String, dynamic>>(),
+      ];
+    }
+
+    test('sem exceção, todo exercício leva o padrão dos Ajustes', () async {
+      final custom = WearSync(
+        db,
+        sets,
+        PlanRepo(db),
+        bridge,
+        defaultRest: () => 75,
+      );
+      final exs = await pushedExercises(custom);
+      expect(exs.every((e) => e['restSeconds'] == 75), isTrue);
+      final json = jsonDecode(bridge.pushedPlans.last) as Map<String, dynamic>;
+      expect(json['defaultRestSeconds'], 75);
+    });
+
+    test(
+      'o descanso do exercício vence o padrão, e os outros seguem o padrão',
+      () async {
+        final repo = PlanRepo(db);
+        final first = (await repo.watchAll().first).first.items.first;
+        await repo.updateItem(
+          first.link.id,
+          sets: first.link.sets,
+          scheme: first.link.scheme,
+          restSeconds: const Value(150),
+        );
+        final s = WearSync(db, sets, repo, bridge, defaultRest: () => 60);
+        final exs = await pushedExercises(s);
+        expect(exs.where((e) => e['restSeconds'] == 150).length, 1);
+        expect(exs.where((e) => e['restSeconds'] == 60).length, exs.length - 1);
+      },
+    );
+
+    test('apagar a exceção (Value(null)) volta ao padrão', () async {
+      final repo = PlanRepo(db);
+      final first = (await repo.watchAll().first).first.items.first;
+      await repo.updateItem(
+        first.link.id,
+        sets: 3,
+        scheme: '3x8',
+        restSeconds: const Value(150),
+      );
+      await repo.updateItem(
+        first.link.id,
+        sets: 3,
+        scheme: '3x8',
+        restSeconds: const Value(null),
+      );
+      final item = (await repo.watchAll().first).first.items.first;
+      expect(item.link.restSeconds, isNull);
+    });
+
+    test(
+      'editar séries/esquema sem passar o descanso NÃO apaga a exceção',
+      () async {
+        final repo = PlanRepo(db);
+        final first = (await repo.watchAll().first).first.items.first;
+        await repo.updateItem(
+          first.link.id,
+          sets: 3,
+          scheme: '3x8',
+          restSeconds: const Value(150),
+        );
+        await repo.updateItem(
+          first.link.id,
+          sets: 4,
+          scheme: '4x6',
+        ); // sem mexer no descanso
+        final item = (await repo.watchAll().first).first.items.first;
+        expect((item.link.sets, item.link.restSeconds), (4, 150));
+      },
+    );
+
+    test('limites e formato do valor', () {
+      expect(clampRest(5), minRestSeconds);
+      expect(clampRest(9999), maxRestSeconds);
+      expect(clampRest(90), 90);
+      expect(formatRest(90), '1:30');
+      expect(formatRest(120), '2:00');
+      expect(formatRest(65), '1:05');
+      expect(formatRest(45), '0:45');
     });
   });
 }

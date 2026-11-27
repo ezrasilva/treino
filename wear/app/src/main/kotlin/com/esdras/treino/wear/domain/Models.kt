@@ -11,6 +11,8 @@ data class PlanExercise(
     /** Última carga e repetições do exercício no celular, para sugerir o ponto de partida. */
     val lastKg: Double? = null,
     val lastReps: Int? = null,
+    /** Descanso entre séries deste exercício (já resolvido pelo celular); nulo = padrão do app. */
+    val restSeconds: Int? = null,
 )
 
 data class DayPlan(

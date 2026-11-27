@@ -23,6 +23,19 @@ O ack só sai **depois** que o Dart grava no banco. Evento válido cujo exercíc
 entrada e **não** é confirmado (aparece em Ajustes > Relógio como "aguardando"); evento malformado é descartado e o
 `uuid` confirmado, para não travar a fila.
 
+## Tempo de descanso (definido pelo autor)
+- **Padrão** em Ajustes > Descanso entre séries (90 s de partida; limites de 10 a 600 s).
+- **Exceção por exercício** no editor do plano (`plan_exercises.rest_seconds`, nulo = padrão).
+- O celular resolve o valor de cada exercício e o envia em `restSeconds` dentro do plano (mais `defaultRestSeconds`
+  no topo); mudar o padrão republica o plano. No relógio, a coroa soma ou tira 5 s do descanso em andamento.
+- Validado nos aparelhos: padrão 45 s => relógio mostrou 0:42; exceção de 120 s no Supino => 1:58, e os demais
+  seguiram o padrão. Os valores de teste foram revertidos (padrão 90 s, sem exceções).
+
+## Relógio sem plano sincronizado
+O relógio **não** usa plano de exemplo: os ids dos exercícios são os do banco do celular, e um id errado gravaria a
+série no exercício errado. Sem plano ele mostra "SEM PLANO" e busca o plano já publicado no Data Layer ao abrir
+(cobre aviso perdido, app limpo ou reinstalado).
+
 ## Onde está
 - Celular (Dart): `lib/data/sync/` (contrato validado, importação, plano), `lib/features/sync/` (ciclo de vida e cartão em Ajustes).
 - Celular (Kotlin): `android/app/.../WearInbox.kt`, `WearListener.kt`, `WearBridge.kt`, canal `treino/wear` em `MainActivity.kt`.

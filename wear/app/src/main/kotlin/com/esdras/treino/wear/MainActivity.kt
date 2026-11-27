@@ -16,11 +16,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import com.esdras.treino.wear.data.QueueStore
-import com.esdras.treino.wear.data.SamplePlans
 import com.esdras.treino.wear.sync.PlanStore
 import com.esdras.treino.wear.sync.SyncRunner
 import com.esdras.treino.wear.sync.SyncSignal
+import com.esdras.treino.wear.sync.WeekPlan
 import com.esdras.treino.wear.sync.forDay
+import com.esdras.treino.wear.ui.screens.NoPlanScreen
 import com.esdras.treino.wear.domain.SetLogged
 import com.esdras.treino.wear.domain.nextExerciseIndex
 import com.esdras.treino.wear.ui.screens.Field
@@ -49,20 +50,36 @@ private sealed interface Screen {
 @Composable
 private fun TreinoApp(store: QueueStore, planStore: PlanStore) {
     val context = LocalContext.current
+
+    // Algo mudou em segundo plano (confirmação ou plano novo do celular): relê tudo.
+    val tick by SyncSignal.tick.collectAsState()
+    val synced = remember(tick) { planStore.load() }
+
+    // Ao abrir: entrega a fila pendente (reenvio é seguro: o celular ignora repetidas) e
+    // busca o plano já publicado pelo celular, caso o aviso de plano novo tenha se perdido.
+    LaunchedEffect(Unit) {
+        SyncRunner.flushAsync(context)
+        SyncRunner.pullPlansAsync(context)
+    }
+
+    if (synced == null) {
+        // Sem plano real não há treino: os ids dos exercícios são os do banco do celular.
+        NoPlanScreen(onRetry = { SyncRunner.pullPlansAsync(context) })
+    } else {
+        Workout(store, synced, tick)
+    }
+}
+
+@Composable
+private fun Workout(store: QueueStore, synced: List<WeekPlan>, tick: Int) {
+    val context = LocalContext.current
     val view = LocalView.current
 
     val today = remember { LocalDate.now() }
     val dateKey = today.toString() // yyyy-MM-dd
-    // Algo mudou em segundo plano (confirmação ou plano novo do celular): relê tudo.
-    val tick by SyncSignal.tick.collectAsState()
-
-    // Plano sincronizado do celular; sem ele (ainda não sincronizou), usa o de partida.
-    val synced = remember(tick) { planStore.load() }
-    val todaysPlan = remember(tick) {
-        if (synced != null) synced.forDay(today.dayOfWeek) else SamplePlans.forDay(today.dayOfWeek)
-    }
+    val todaysPlan = remember(synced) { synced.forDay(today.dayOfWeek) }
     // Dia de descanso: deixa treinar mesmo assim, com o primeiro plano.
-    val plan = todaysPlan ?: synced?.first()?.plan ?: SamplePlans.superiorA
+    val plan = todaysPlan ?: synced.first().plan
 
     var done by remember { mutableStateOf(store.setsDoneByExercise(dateKey)) }
     var pending by remember { mutableIntStateOf(store.pendingCount()) }
@@ -78,8 +95,6 @@ private fun TreinoApp(store: QueueStore, planStore: PlanStore) {
         refresh()
         if (selected > plan.exercises.lastIndex) selected = 0
     }
-    // Ao abrir, entrega o que ficou pendente (reenvio é seguro: o celular ignora repetidas).
-    LaunchedEffect(Unit) { SyncRunner.flushAsync(context) }
 
     when (val s = screen) {
         Screen.Home -> HomeScreen(
@@ -131,7 +146,8 @@ private fun TreinoApp(store: QueueStore, planStore: PlanStore) {
                         selected = nextExerciseIndex(plan, done)
                         screen = Screen.Home
                     } else {
-                        val total = BuildConfig.REST_SECONDS * 1000L
+                        // Descanso do exercício (definido no celular); sem ele, o padrão do app.
+                        val total = (ex.restSeconds ?: BuildConfig.REST_SECONDS) * 1000L
                         val endAt = System.currentTimeMillis() + total
                         RestTimer.schedule(context, endAt)
                         screen = Screen.Rest(s.index, endAt, total)

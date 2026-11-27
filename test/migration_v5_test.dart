@@ -52,6 +52,6 @@ void main() {
     expect((await db.select(db.meals).getSingle()).kcal, 800);
     expect(await db.customSelect('PRAGMA foreign_key_check').get(), isEmpty);
     final v = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(v.read<int>('user_version'), 6);
+    expect(v.read<int>('user_version'), 7);
   });
 }

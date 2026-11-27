@@ -36,12 +36,21 @@ class ImportResult {
 
 /// Importa as séries do relógio para o banco e publica o plano para o relógio.
 class WearSync {
-  WearSync(this._db, this._sets, this._plans, this._bridge);
+  WearSync(
+    this._db,
+    this._sets,
+    this._plans,
+    this._bridge, {
+    int Function()? defaultRest,
+  }) : _defaultRest = defaultRest ?? (() => 90);
 
   final AppDatabase _db;
   final SetLogRepo _sets;
   final PlanRepo _plans;
   final WearBridge _bridge;
+
+  /// Descanso padrão (segundos), lido na hora de publicar o plano.
+  final int Function() _defaultRest;
 
   /// Passa as séries recebidas para o banco (idempotente por `uuid`) e confirma ao nativo
   /// só o que ficou gravado, para o relógio parar de reenviar.
@@ -95,7 +104,14 @@ class WearSync {
         last[i.exercise.id] ??= await _sets.lastFor(i.exercise.id);
       }
     }
-    await _bridge.pushPlans(buildPlansJson(plans, last, now ?? DateTime.now()));
+    await _bridge.pushPlans(
+      buildPlansJson(
+        plans,
+        last,
+        now ?? DateTime.now(),
+        defaultRestSeconds: _defaultRest(),
+      ),
+    );
   }
 
   Future<bool> _exerciseExists(int id) async {
@@ -121,12 +137,14 @@ class WearSync {
 String buildPlansJson(
   List<PlanWithItems> plans,
   Map<int, SetLog?> lastByExercise,
-  DateTime now,
-) {
+  DateTime now, {
+  int defaultRestSeconds = 90,
+}) {
   return jsonEncode({
     'type': 'Plans',
     'version': 1,
     'generatedAt': now.toUtc().millisecondsSinceEpoch,
+    'defaultRestSeconds': defaultRestSeconds,
     'plans': [
       for (final p in plans)
         {
@@ -139,6 +157,8 @@ String buildPlansJson(
                 'name': i.exercise.name,
                 'sets': i.link.sets,
                 'scheme': i.link.scheme,
+                // Já resolvido: o do exercício, ou o padrão dos Ajustes.
+                'restSeconds': i.link.restSeconds ?? defaultRestSeconds,
                 'lastKg': lastByExercise[i.exercise.id]?.weightKg,
                 'lastReps': lastByExercise[i.exercise.id]?.reps,
               },

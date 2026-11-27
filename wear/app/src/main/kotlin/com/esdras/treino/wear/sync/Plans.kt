@@ -2,6 +2,7 @@ package com.esdras.treino.wear.sync
 
 import com.esdras.treino.wear.domain.DayPlan
 import com.esdras.treino.wear.domain.PlanExercise
+import com.esdras.treino.wear.domain.clampRest
 import org.json.JSONObject
 import java.time.DayOfWeek
 
@@ -34,6 +35,9 @@ object PlansCodec {
                                 scheme = e.optString("scheme", ""),
                                 lastKg = if (e.isNull("lastKg")) null else e.getDouble("lastKg"),
                                 lastReps = if (e.isNull("lastReps")) null else e.getInt("lastReps"),
+                                // Descanso fora dos limites (dado ruim) é corrigido, não rejeitado.
+                                restSeconds = if (e.isNull("restSeconds") || !e.has("restSeconds")) null
+                                else clampRest(e.getInt("restSeconds")),
                             ),
                         )
                     }

@@ -47,3 +47,9 @@ fun formatClock(totalSeconds: Int): String {
     val s = abs(totalSeconds)
     return "%d:%02d".format(s / 60, s % 60)
 }
+
+/** Limites do descanso aceitos pelo app (os mesmos do celular). */
+const val MIN_REST_SECONDS = 10
+const val MAX_REST_SECONDS = 600
+
+fun clampRest(seconds: Int): Int = seconds.coerceIn(MIN_REST_SECONDS, MAX_REST_SECONDS)

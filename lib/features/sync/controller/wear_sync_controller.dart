@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../data/providers.dart';
+import '../../settings/controller/rest_controller.dart';
 
 class WearSyncState {
   const WearSyncState({
@@ -48,16 +49,12 @@ class WearSyncController extends Notifier<WearSyncState> {
     _lifecycle = AppLifecycleListener(onResume: () => unawaited(sync()));
 
     // Plano mudou (ou é a primeira leitura): publica para o relógio, sem rajada.
-    _plansSub = ref.read(planRepoProvider).watchAll().listen((_) {
-      _debounce?.cancel();
-      _debounce = Timer(const Duration(milliseconds: 1500), () async {
-        try {
-          await ref.read(wearSyncProvider).pushPlans();
-        } catch (_) {
-          // Sem relógio por perto não é erro: o plano vai na próxima vez.
-        }
-      });
-    });
+    _plansSub = ref
+        .read(planRepoProvider)
+        .watchAll()
+        .listen((_) => _schedulePush());
+    // O descanso padrão também vai no plano: mudou nos Ajustes, republica.
+    ref.listen(defaultRestProvider, (_, _) => _schedulePush());
 
     ref.onDispose(() {
       _debounce?.cancel();
@@ -67,6 +64,17 @@ class WearSyncController extends Notifier<WearSyncState> {
 
     Future.microtask(sync);
     return const WearSyncState();
+  }
+
+  void _schedulePush() {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 1500), () async {
+      try {
+        await ref.read(wearSyncProvider).pushPlans();
+      } catch (_) {
+        // Sem relógio por perto não é erro: o plano vai na próxima vez.
+      }
+    });
   }
 
   Future<void> sync() async {
