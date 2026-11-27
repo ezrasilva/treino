@@ -3,12 +3,12 @@ package com.esdras.treino.wear.ui.screens
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
@@ -18,12 +18,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.esdras.treino.wear.domain.Geometry
 import com.esdras.treino.wear.domain.PlanExercise
 import com.esdras.treino.wear.domain.Stepper
+import com.esdras.treino.wear.domain.kgTextSize
 import com.esdras.treino.wear.domain.setFills
 import com.esdras.treino.wear.ui.components.ActionPill
+import com.esdras.treino.wear.ui.components.CurvedTop
 import com.esdras.treino.wear.ui.components.Label
 import com.esdras.treino.wear.ui.components.SegmentRing
 import com.esdras.treino.wear.ui.components.crown
@@ -32,8 +37,9 @@ import com.esdras.treino.wear.ui.theme.Palette
 enum class Field { Kg, Reps }
 
 /**
- * Registro de uma série. O anel mostra as séries do exercício (verde = feita,
- * contorno = a atual). A coroa ajusta o campo ativo; tocar num valor troca o campo.
+ * Registro de uma série. O anel mostra as séries do exercício (verde = feita, contorno =
+ * a atual). O nome do exercício acompanha a curva do topo. A coroa ajusta o campo ativo;
+ * tocar num valor troca o campo.
  */
 @Composable
 fun LoggerScreen(
@@ -67,41 +73,39 @@ fun LoggerScreen(
             modifier = Modifier.fillMaxSize(),
         )
 
+        CurvedTop(exercise.name.uppercase())
+
         Column(
-            Modifier
-                .fillMaxSize()
-                .padding(top = 30.dp, bottom = 30.dp, start = 30.dp, end = 30.dp),
+            modifier = Modifier
+                .align(Alignment.Center)
+                .offset(y = (-23).dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.SpaceBetween,
         ) {
-            Label(
-                text = exercise.name,
-                size = 13.sp,
-                color = Palette.textDim,
-                weight = FontWeight.SemiBold,
+            ValueRow(
+                text = Stepper.formatKg(kg),
+                unit = "KG",
+                size = kgTextSize(Stepper.formatKg(kg)).sp,
+                barHeight = 28.dp,
+                active = field == Field.Kg,
+                onClick = { onField(Field.Kg) },
             )
-
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                ValueRow(
-                    text = Stepper.formatKg(kg),
-                    unit = "KG",
-                    size = 44.sp,
-                    barHeight = 30.dp,
-                    active = field == Field.Kg,
-                    onClick = { onField(Field.Kg) },
-                )
-                ValueRow(
-                    text = "$reps",
-                    unit = "REPS",
-                    size = 27.sp,
-                    barHeight = 20.dp,
-                    active = field == Field.Reps,
-                    onClick = { onField(Field.Reps) },
-                )
-            }
-
-            ActionPill(label = "REGISTRAR", onClick = onLog)
+            ValueRow(
+                text = "$reps",
+                unit = "REPS",
+                size = 24.sp,
+                barHeight = 18.dp,
+                active = field == Field.Reps,
+                onClick = { onField(Field.Reps) },
+            )
         }
+
+        ActionPill(
+            label = "REGISTRAR",
+            onClick = onLog,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = Geometry.PILL_BOTTOM_DP.dp),
+        )
     }
 }
 
@@ -114,14 +118,14 @@ fun LoggerScreen(
 private fun ValueRow(
     text: String,
     unit: String,
-    size: androidx.compose.ui.unit.TextUnit,
-    barHeight: androidx.compose.ui.unit.Dp,
+    size: TextUnit,
+    barHeight: Dp,
     active: Boolean,
     onClick: () -> Unit,
 ) {
     Row(
         modifier = Modifier
-            .width(128.dp)
+            .width(124.dp)
             .clickable(onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -143,8 +147,8 @@ private fun ValueRow(
             text = unit,
             size = 9.sp,
             color = if (active) Palette.orange else Palette.textDim,
-            letterSpacing = 1.5.sp,
-            modifier = Modifier.width(32.dp),
+            letterSpacing = 1.sp,
+            modifier = Modifier.width(30.dp),
         )
     }
 }

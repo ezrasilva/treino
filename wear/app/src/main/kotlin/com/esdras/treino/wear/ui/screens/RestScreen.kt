@@ -2,10 +2,10 @@ package com.esdras.treino.wear.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -20,7 +20,9 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.esdras.treino.wear.domain.Geometry
 import com.esdras.treino.wear.domain.formatClock
+import com.esdras.treino.wear.ui.components.CurvedTop
 import com.esdras.treino.wear.ui.components.ActionPill
 import com.esdras.treino.wear.ui.components.Label
 import com.esdras.treino.wear.ui.components.SegmentRing
@@ -79,17 +81,17 @@ fun RestScreen(
             modifier = Modifier.fillMaxSize(),
         )
 
+        CurvedTop("DESCANSO")
+
         Column(
             Modifier
                 .align(Alignment.Center)
-                .padding(bottom = 18.dp),
+                .offset(y = (-23).dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            Label(text = "DESCANSO", size = 10.sp, color = Palette.textDim, letterSpacing = 2.sp)
             Label(
                 text = formatClock(seconds),
-                size = 54.sp,
+                size = 46.sp,
                 weight = FontWeight.ExtraBold,
                 color = Palette.text,
             )
@@ -104,7 +106,7 @@ fun RestScreen(
             ),
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = 26.dp),
+                .padding(bottom = Geometry.PILL_BOTTOM_DP.dp),
         )
     }
 }

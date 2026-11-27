@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
@@ -25,6 +26,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.esdras.treino.wear.domain.DetentAccumulator
+import com.esdras.treino.wear.domain.Geometry
 import com.esdras.treino.wear.ui.theme.Palette
 
 /**
@@ -61,18 +63,20 @@ fun ActionPill(
 ) {
     Box(
         modifier = modifier
-            .height(40.dp)
+            // Medidas de Geometry: com isso o botão cabe dentro do anel (ver GeometryTest).
+            .height(Geometry.PILL_HEIGHT_DP.dp)
+            .widthIn(min = 84.dp, max = Geometry.PILL_MAX_WIDTH_DP.dp)
             .clip(CircleShape)
             .background(brush)
             .clickable(onClick = onClick)
-            .padding(horizontal = 22.dp),
+            .padding(horizontal = 14.dp),
         contentAlignment = Alignment.Center,
     ) {
         Label(
             text = label,
-            size = 13.sp,
+            size = 12.sp,
             weight = FontWeight.ExtraBold,
-            letterSpacing = 1.5.sp,
+            letterSpacing = 1.sp,
         )
     }
 }
