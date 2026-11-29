@@ -8,12 +8,16 @@ import '../../../data/providers.dart';
 import '../../../program/exercise_match.dart';
 import '../../../program/program_plan.dart';
 import '../../plans/ui/exercise_picker.dart';
+import '../../server/controller/server_controller.dart';
 import '../controller/program_import_controller.dart';
 
 /// Importar programa: arquivo `.json`, texto colado ou compartilhado de outro app.
 /// Sempre passa pela prévia; nada é gravado antes de "Confirmar".
 class ProgramImportPage extends ConsumerStatefulWidget {
-  const ProgramImportPage({super.key, this.sharedText});
+  const ProgramImportPage({super.key, this.sharedText, this.proposalId});
+
+  /// Proposta do Claude (id no servidor): depois de confirmar, o servidor é avisado.
+  final int? proposalId;
 
   /// Texto recebido por compartilhamento (abre direto na prévia).
   final String? sharedText;
@@ -98,9 +102,19 @@ class _ProgramImportPageState extends ConsumerState<ProgramImportPage> {
     try {
       final id = await ref.read(programImportProvider.notifier).confirm();
       if (id == null || !mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Programa importado e ativo.')),
-      );
+      var msg = 'Programa importado e ativo.';
+      final pid = widget.proposalId;
+      if (pid != null) {
+        // Só avisa o servidor DEPOIS de gravar (a ativação é sempre sua).
+        final ok = await ref
+            .read(serverControllerProvider.notifier)
+            .ackProposal(id: pid, applied: true);
+        if (!ok) {
+          msg = 'Programa ativo. Não consegui avisar o servidor agora; tento de novo na próxima abertura.';
+        }
+      }
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
       context.go('/programa');
     } catch (e) {
       if (!mounted) return;

@@ -18,12 +18,14 @@ import 'features/plans/ui/credits_page.dart';
 import 'features/report/ui/report_page.dart';
 import 'features/program/ui/program_import_page.dart';
 import 'features/program/ui/program_page.dart';
+import 'server/server_client.dart' show ProposalImport;
 import 'features/plans/ui/exercises_page.dart';
 import 'features/plans/ui/plan_edit_page.dart';
 import 'features/plans/ui/plans_page.dart';
 import 'data/seed/wger_seed_provider.dart';
 import 'features/health/controller/health_controller.dart';
 import 'features/sync/controller/wear_sync_controller.dart';
+import 'features/server/controller/server_controller.dart';
 import 'features/settings/controller/theme_controller.dart';
 import 'features/settings/ui/settings_page.dart';
 import 'features/today/ui/today_page.dart';
@@ -41,8 +43,15 @@ final _router = GoRouter(
     GoRoute(path: '/programa', builder: (_, _) => const ProgramPage()),
     GoRoute(
       path: '/programa/importar',
-      builder: (_, state) =>
-          ProgramImportPage(sharedText: state.extra as String?),
+      builder: (_, state) {
+        final extra = state.extra;
+        return ProgramImportPage(
+          sharedText: extra is ProposalImport
+              ? extra.json
+              : (extra is String ? extra : null),
+          proposalId: extra is ProposalImport ? extra.id : null,
+        );
+      },
     ),
     GoRoute(path: '/dieta/buscar', builder: (_, _) => const FoodSearchPage()),
     GoRoute(path: '/dieta/escanear', builder: (_, _) => const ScannerPage()),
@@ -103,6 +112,10 @@ class _TreinoAppState extends ConsumerState<TreinoApp> {
     intake.initial().then((t) {
       if (t != null) open(t);
     });
+    // Servidor: reenvia a fila, manda a semana (se ligado) e busca a proposta do Claude.
+    Future.microtask(
+      () => ref.read(serverControllerProvider.notifier).syncOnOpen(),
+    );
   }
 
   @override

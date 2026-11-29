@@ -6,23 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../data/providers.dart';
-import '../../../report/report_service.dart';
 import '../../../report/treino_report.dart';
+import '../../server/controller/server_controller.dart';
 import '../../settings/controller/goals_controller.dart';
-
-final reportServiceProvider = Provider<ReportService>(
-  (ref) => ReportService(
-    db: ref.watch(databaseProvider),
-    meals: ref.watch(mealRepoProvider),
-    sets: ref.watch(setLogRepoProvider),
-    weights: ref.watch(weightRepoProvider),
-    health: ref.watch(healthRepoProvider),
-    measurements: ref.watch(measurementRepoProvider),
-    plans: ref.watch(planRepoProvider),
-    programs: ref.watch(programRepoProvider),
-    now: ref.watch(clockProvider),
-  ),
-);
 
 /// Relatório da semana: 0 = esta semana (até hoje), 1 = semana passada.
 final reportProvider = FutureProvider.autoDispose
@@ -126,6 +112,21 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                       onPressed: () => _copy(text),
                       icon: const Icon(Icons.copy_rounded),
                       label: const Text('Copiar relatório'),
+                    ),
+                    const SizedBox(height: 8),
+                    FilledButton.tonalIcon(
+                      onPressed: ref.watch(serverControllerProvider).busy
+                          ? null
+                          : () async {
+                              final msg = await ref
+                                  .read(serverControllerProvider.notifier)
+                                  .sendReport(weeksAgo: _weeksAgo);
+                              if (!context.mounted) return;
+                              ScaffoldMessenger.of(context)
+                                  .showSnackBar(SnackBar(content: Text(msg)));
+                            },
+                      icon: const Icon(Icons.cloud_upload_rounded),
+                      label: const Text('Enviar ao servidor'),
                     ),
                     const SizedBox(height: 8),
                     OutlinedButton.icon(

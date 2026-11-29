@@ -7,6 +7,7 @@ import '../../../core/theme.dart';
 import '../../health/ui/health_settings_card.dart';
 import '../../insights/controller/insights_controller.dart';
 import '../../insights/ui/ai_config_dialog.dart';
+import '../../server/ui/server_card.dart';
 import '../../sync/ui/wear_sync_card.dart';
 import '../../shared/ui/dialogs.dart';
 import '../../shared/ui/progress_card.dart';
@@ -156,6 +157,7 @@ class SettingsPage extends ConsumerWidget {
             ),
             const HealthSettingsCard(),
             const WearSyncCard(),
+            const ServerCard(),
             Card(
               child: ListTile(
                 leading: const Icon(

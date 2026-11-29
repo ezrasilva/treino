@@ -17,6 +17,7 @@ import 'repo/plan_repo.dart';
 import 'repo/program_repo.dart';
 import 'repo/set_log_repo.dart';
 import '../features/settings/controller/rest_controller.dart';
+import '../report/report_service.dart';
 import 'sync/wear_bridge.dart';
 import 'sync/wear_sync.dart';
 import 'repo/weight_repo.dart';
@@ -122,3 +123,17 @@ final todayProvider = StreamProvider<String>((ref) async* {
     }
   }
 });
+
+final reportServiceProvider = Provider<ReportService>(
+  (ref) => ReportService(
+    db: ref.watch(databaseProvider),
+    meals: ref.watch(mealRepoProvider),
+    sets: ref.watch(setLogRepoProvider),
+    weights: ref.watch(weightRepoProvider),
+    health: ref.watch(healthRepoProvider),
+    measurements: ref.watch(measurementRepoProvider),
+    plans: ref.watch(planRepoProvider),
+    programs: ref.watch(programRepoProvider),
+    now: ref.watch(clockProvider),
+  ),
+);

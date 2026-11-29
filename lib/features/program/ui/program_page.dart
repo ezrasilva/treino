@@ -4,6 +4,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/dates.dart';
 import '../../../data/providers.dart';
+import '../../../server/server_client.dart';
+import '../../server/controller/server_controller.dart';
+import '../../shared/ui/dialogs.dart';
 import '../../workout/controller/program_controller.dart';
 
 final _archivedCountProvider = FutureProvider.autoDispose<int>((ref) {
@@ -26,6 +29,57 @@ class ProgramPage extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            if (ref.watch(serverControllerProvider).proposal case final p?)
+              Card(
+                color: theme.colorScheme.tertiaryContainer,
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'O Claude propôs um programa',
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      const Text(
+                        'Nada foi ativado. Veja a prévia e decida: só vale depois que você confirmar.',
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          FilledButton(
+                            onPressed: () => context.push(
+                              '/programa/importar',
+                              extra: ProposalImport(p.id, p.programJson),
+                            ),
+                            child: const Text('Ver prévia'),
+                          ),
+                          const SizedBox(width: 8),
+                          TextButton(
+                            onPressed: () async {
+                              final ok = await confirmDialog(
+                                context,
+                                title: 'Recusar proposta?',
+                                message: 'O Claude será informado de que você recusou. Seu programa atual não muda.',
+                                confirmLabel: 'Recusar',
+                              );
+                              if (ok) {
+                                await ref
+                                    .read(serverControllerProvider.notifier)
+                                    .ackProposal(id: p.id, applied: false);
+                              }
+                            },
+                            child: const Text('Recusar'),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             if (view == null)
               const Card(
                 child: Padding(

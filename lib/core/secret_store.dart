@@ -61,3 +61,6 @@ Future<String> migrateAiKey(SharedPreferences prefs, SecretStore store) async {
     return old ?? '';
   }
 }
+
+/// Token do servidor do Treino (`APP_TOKEN`).
+const serverTokenName = 'server_token';
