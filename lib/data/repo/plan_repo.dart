@@ -158,6 +158,30 @@ class PlanRepo {
     );
   }
 
+  /// Troca o exercício de um item MANTENDO o resto (posição, séries, descanso e, nos planos
+  /// de programa, a prescrição por bloco). Devolve false se o novo exercício já está no
+  /// mesmo plano (ficaria duplicado) ou se o item não existe.
+  Future<bool> swapExercise(int itemId, int newExerciseId) {
+    return _db.transaction(() async {
+      final item = await (_db.select(
+        _db.planExercises,
+      )..where((t) => t.id.equals(itemId))).getSingleOrNull();
+      if (item == null) return false;
+      final dup =
+          await (_db.select(_db.planExercises)..where(
+                (t) =>
+                    t.planId.equals(item.planId) &
+                    t.exerciseId.equals(newExerciseId) &
+                    t.id.isNotValue(itemId),
+              ))
+              .getSingleOrNull();
+      if (dup != null) return false;
+      await (_db.update(_db.planExercises)..where((t) => t.id.equals(itemId)))
+          .write(PlanExercisesCompanion(exerciseId: Value(newExerciseId)));
+      return true;
+    });
+  }
+
   Future<void> removeItem(int itemId) =>
       (_db.delete(_db.planExercises)..where((t) => t.id.equals(itemId))).go();
 

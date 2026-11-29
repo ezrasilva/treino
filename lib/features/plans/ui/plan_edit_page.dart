@@ -69,14 +69,32 @@ class PlanEditPage extends ConsumerWidget {
       if (exerciseId != null) await repo.addExercise(planId, exerciseId);
     }
 
+    // Plano de programa: a estrutura (sessões, exercícios, ordem, séries e faixas) vem do
+    // arquivo. Dá para trocar o exercício, o descanso, o dia e o nome; o resto fica travado
+    // para não desalinhar os alvos da semana (inclusive no relógio).
+    final locked = plan.plan.programId != null;
+
+    Future<void> swap(PlanItem item) async {
+      final newId = await pickExercise(context);
+      if (newId == null || newId == item.exercise.id) return;
+      final ok = await repo.swapExercise(item.link.id, newId);
+      if (!ok && context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Esse exercício já está neste plano.')),
+        );
+      }
+    }
+
     Future<void> editItem(PlanItem item) async {
       final defaultRest = ref.read(defaultRestProvider);
       final v = await showFieldsDialog(
         context,
         title: item.exercise.name,
         fields: [
-          FieldSpec('Séries', integer: true, initial: '${item.link.sets}'),
-          FieldSpec('Esquema (ex.: 3x8-12)', initial: item.link.scheme),
+          if (!locked) ...[
+            FieldSpec('Séries', integer: true, initial: '${item.link.sets}'),
+            FieldSpec('Esquema (ex.: 3x8-12)', initial: item.link.scheme),
+          ],
           FieldSpec(
             'Descanso (padrão ${formatRest(defaultRest)})',
             integer: true,
@@ -87,20 +105,24 @@ class PlanEditPage extends ConsumerWidget {
           ),
         ],
         validate: (v) {
-          if ((int.tryParse(v[0]) ?? 0) <= 0 || v[1].isEmpty) return false;
-          if (v[2].isEmpty) return true; // sem valor = usa o padrão
-          final rest = int.tryParse(v[2]);
+          if (!locked && ((int.tryParse(v[0]) ?? 0) <= 0 || v[1].isEmpty)) {
+            return false;
+          }
+          final restText = v.last;
+          if (restText.isEmpty) return true; // sem valor = usa o padrão
+          final rest = int.tryParse(restText);
           return rest != null &&
               rest >= minRestSeconds &&
               rest <= maxRestSeconds;
         },
       );
       if (v != null) {
+        final restText = v.last;
         await repo.updateItem(
           item.link.id,
-          sets: int.parse(v[0]),
-          scheme: v[1],
-          restSeconds: Value(v[2].isEmpty ? null : int.parse(v[2])),
+          sets: locked ? item.link.sets : int.parse(v[0]),
+          scheme: locked ? item.link.scheme : v[1],
+          restSeconds: Value(restText.isEmpty ? null : int.parse(restText)),
         );
       }
     }
@@ -114,18 +136,21 @@ class PlanEditPage extends ConsumerWidget {
             icon: const Icon(Icons.edit_rounded),
             onPressed: rename,
           ),
-          IconButton(
-            tooltip: 'Apagar plano',
-            icon: const Icon(Icons.delete_outline),
-            onPressed: delete,
-          ),
+          if (!locked)
+            IconButton(
+              tooltip: 'Apagar plano',
+              icon: const Icon(Icons.delete_outline),
+              onPressed: delete,
+            ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: add,
-        icon: const Icon(Icons.add),
-        label: const Text('Exercício'),
-      ),
+      floatingActionButton: locked
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: add,
+              icon: const Icon(Icons.add),
+              label: const Text('Exercício'),
+            ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 100),
         children: [
@@ -159,9 +184,19 @@ class PlanEditPage extends ConsumerWidget {
           ),
           const SizedBox(height: 20),
           Text(
-            'Exercícios (arraste para reordenar)',
+            locked
+                ? 'Exercícios do programa'
+                : 'Exercícios (arraste para reordenar)',
             style: theme.textTheme.titleSmall,
           ),
+          if (locked)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                'Este plano vem do programa. Você pode trocar um exercício por outro (a prescrição de séries, faixa e RIR é mantida) e ajustar o descanso e o dia. Para mudar a estrutura, importe um programa novo.',
+                style: theme.textTheme.bodySmall,
+              ),
+            ),
           const SizedBox(height: 8),
           if (plan.items.isEmpty)
             const Padding(
@@ -173,6 +208,7 @@ class PlanEditPage extends ConsumerWidget {
             physics: const NeverScrollableScrollPhysics(),
             buildDefaultDragHandles: false,
             onReorderItem: (oldIndex, newIndex) {
+              if (locked) return;
               final ids = plan.items.map((i) => i.link.id).toList();
               ids.insert(newIndex, ids.removeAt(oldIndex));
               repo.reorder(ids);
@@ -182,10 +218,12 @@ class PlanEditPage extends ConsumerWidget {
                 Card(
                   key: ValueKey(plan.items[i].link.id),
                   child: ListTile(
-                    leading: ReorderableDragStartListener(
-                      index: i,
-                      child: const Icon(Icons.drag_handle_rounded),
-                    ),
+                    leading: locked
+                        ? const Icon(Icons.lock_outline_rounded)
+                        : ReorderableDragStartListener(
+                            index: i,
+                            child: const Icon(Icons.drag_handle_rounded),
+                          ),
                     title: Text(
                       plan.items[i].exercise.name,
                       style: const TextStyle(fontWeight: FontWeight.w700),
@@ -196,11 +234,18 @@ class PlanEditPage extends ConsumerWidget {
                       '${plan.items[i].link.restSeconds == null ? ' (padrão)' : ''}',
                     ),
                     onTap: () => editItem(plan.items[i]),
-                    trailing: IconButton(
-                      tooltip: 'Remover do plano',
-                      icon: const Icon(Icons.close_rounded),
-                      onPressed: () => repo.removeItem(plan.items[i].link.id),
-                    ),
+                    trailing: locked
+                        ? IconButton(
+                            tooltip: 'Trocar exercício',
+                            icon: const Icon(Icons.swap_horiz_rounded),
+                            onPressed: () => swap(plan.items[i]),
+                          )
+                        : IconButton(
+                            tooltip: 'Remover do plano',
+                            icon: const Icon(Icons.close_rounded),
+                            onPressed: () =>
+                                repo.removeItem(plan.items[i].link.id),
+                          ),
                   ),
                 ),
             ],

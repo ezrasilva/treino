@@ -57,11 +57,32 @@ class ExerciseRepo {
     return q.map((r) => r.read(c) ?? 0).getSingle();
   }
 
+  /// O exercício está em um plano de programa ARQUIVADO ou ATIVO? Só o ativo trava a
+  /// remoção: apagá-lo tiraria o item do plano e desalinharia os alvos da semana.
+  Future<bool> usedInActiveProgram(int id) async {
+    final q =
+        _db.select(_db.planExercises).join([
+          innerJoin(
+            _db.plans,
+            _db.plans.id.equalsExp(_db.planExercises.planId),
+          ),
+          innerJoin(
+            _db.programs,
+            _db.programs.id.equalsExp(_db.plans.programId),
+          ),
+        ])..where(
+          _db.planExercises.exerciseId.equals(id) &
+              _db.programs.status.equals('active'),
+        );
+    return (await q.get()).isNotEmpty;
+  }
+
   /// Remove o exercício (e o tira dos planos). Recusa se houver séries registradas,
   /// para não apagar histórico: devolve false nesse caso.
   Future<bool> delete(int id) {
     return _db.transaction(() async {
       if (await logCount(id) > 0) return false;
+      if (await usedInActiveProgram(id)) return false;
       await (_db.delete(
         _db.planExercises,
       )..where((t) => t.exerciseId.equals(id))).go();

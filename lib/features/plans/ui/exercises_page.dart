@@ -32,6 +32,17 @@ class ExercisesPage extends ConsumerWidget {
 
   Future<void> _delete(BuildContext context, WidgetRef ref, Exercise e) async {
     final messenger = ScaffoldMessenger.of(context);
+    if (await ref.read(exerciseRepoProvider).usedInActiveProgram(e.id)) {
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Este exercício faz parte do programa ativo. Troque-o no plano (Planos > plano > trocar) antes de apagar.',
+          ),
+        ),
+      );
+      return;
+    }
+    if (!context.mounted) return;
     final ok = await confirmDialog(
       context,
       title: 'Apagar exercício?',
