@@ -22,11 +22,16 @@ class PlanWithItems {
 
 /// Plano do dia: o primeiro plano configurado para o dia da semana.
 /// [weekday] segue [DateTime.weekday] (1 = segunda ... 7 = domingo). Null = descanso.
+///
+/// Planos do programa ativo têm prioridade sobre os avulsos no mesmo dia.
 PlanWithItems? planForWeekday(List<PlanWithItems> plans, int weekday) {
+  PlanWithItems? loose;
   for (final p in plans) {
-    if (p.plan.weekday == weekday) return p;
+    if (p.plan.weekday != weekday) continue;
+    if (p.plan.programId != null) return p;
+    loose ??= p;
   }
-  return null;
+  return loose;
 }
 
 class PlanRepo {
@@ -38,20 +43,29 @@ class PlanRepo {
   Stream<List<PlanWithItems>> watchAll() {
     final q =
         _db.select(_db.plans).join([
-          leftOuterJoin(
-            _db.planExercises,
-            _db.planExercises.planId.equalsExp(_db.plans.id),
-          ),
-          leftOuterJoin(
-            _db.exercises,
-            _db.exercises.id.equalsExp(_db.planExercises.exerciseId),
-          ),
-        ])..orderBy([
-          OrderingTerm.asc(_db.plans.ordem),
-          OrderingTerm.asc(_db.plans.id),
-          OrderingTerm.asc(_db.planExercises.ordem),
-          OrderingTerm.asc(_db.planExercises.id),
-        ]);
+            leftOuterJoin(
+              _db.planExercises,
+              _db.planExercises.planId.equalsExp(_db.plans.id),
+            ),
+            leftOuterJoin(
+              _db.exercises,
+              _db.exercises.id.equalsExp(_db.planExercises.exerciseId),
+            ),
+            leftOuterJoin(
+              _db.programs,
+              _db.programs.id.equalsExp(_db.plans.programId),
+            ),
+          ])
+          // Planos de programas arquivados ficam guardados, mas fora da lista.
+          ..where(
+            _db.plans.programId.isNull() | _db.programs.status.equals('active'),
+          )
+          ..orderBy([
+            OrderingTerm.asc(_db.plans.ordem),
+            OrderingTerm.asc(_db.plans.id),
+            OrderingTerm.asc(_db.planExercises.ordem),
+            OrderingTerm.asc(_db.planExercises.id),
+          ]);
     return q.watch().map((rows) {
       final byPlan = <int, PlanWithItems>{};
       final items = <int, List<PlanItem>>{};

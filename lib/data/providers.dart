@@ -13,6 +13,7 @@ import 'repo/health_repo.dart';
 import 'repo/food_repo.dart';
 import 'repo/meal_repo.dart';
 import 'repo/plan_repo.dart';
+import 'repo/program_repo.dart';
 import 'repo/set_log_repo.dart';
 import '../features/settings/controller/rest_controller.dart';
 import 'sync/wear_bridge.dart';
@@ -39,6 +40,9 @@ final exerciseRepoProvider = Provider<ExerciseRepo>(
 );
 final planRepoProvider = Provider<PlanRepo>(
   (ref) => PlanRepo(ref.watch(databaseProvider)),
+);
+final programRepoProvider = Provider<ProgramRepo>(
+  (ref) => ProgramRepo(ref.watch(databaseProvider), ref.watch(clockProvider)),
 );
 final weightRepoProvider = Provider<WeightRepo>(
   (ref) => WeightRepo(ref.watch(databaseProvider)),

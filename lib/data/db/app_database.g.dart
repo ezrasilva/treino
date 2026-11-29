@@ -3920,7 +3920,8 @@ class DailyHealthCompanion extends UpdateCompanion<DailyHealthRow> {
   }
 }
 
-class $ProgramsTable extends Programs with TableInfo<$ProgramsTable, Program> {
+class $ProgramsTable extends Programs
+    with TableInfo<$ProgramsTable, ProgramRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -4025,7 +4026,7 @@ class $ProgramsTable extends Programs with TableInfo<$ProgramsTable, Program> {
   static const String $name = 'programs';
   @override
   VerificationContext validateIntegrity(
-    Insertable<Program> instance, {
+    Insertable<ProgramRow> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -4098,9 +4099,9 @@ class $ProgramsTable extends Programs with TableInfo<$ProgramsTable, Program> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Program map(Map<String, dynamic> data, {String? tablePrefix}) {
+  ProgramRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Program(
+    return ProgramRow(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}id'],
@@ -4142,7 +4143,7 @@ class $ProgramsTable extends Programs with TableInfo<$ProgramsTable, Program> {
   }
 }
 
-class Program extends DataClass implements Insertable<Program> {
+class ProgramRow extends DataClass implements Insertable<ProgramRow> {
   final int id;
   final String name;
   final String schema;
@@ -4151,7 +4152,7 @@ class Program extends DataClass implements Insertable<Program> {
   final String json;
   final String contentHash;
   final int importedAt;
-  const Program({
+  const ProgramRow({
     required this.id,
     required this.name,
     required this.schema,
@@ -4188,12 +4189,12 @@ class Program extends DataClass implements Insertable<Program> {
     );
   }
 
-  factory Program.fromJson(
+  factory ProgramRow.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Program(
+    return ProgramRow(
       id: serializer.fromJson<int>(json['id']),
       name: serializer.fromJson<String>(json['name']),
       schema: serializer.fromJson<String>(json['schema']),
@@ -4219,7 +4220,7 @@ class Program extends DataClass implements Insertable<Program> {
     };
   }
 
-  Program copyWith({
+  ProgramRow copyWith({
     int? id,
     String? name,
     String? schema,
@@ -4228,7 +4229,7 @@ class Program extends DataClass implements Insertable<Program> {
     String? json,
     String? contentHash,
     int? importedAt,
-  }) => Program(
+  }) => ProgramRow(
     id: id ?? this.id,
     name: name ?? this.name,
     schema: schema ?? this.schema,
@@ -4238,8 +4239,8 @@ class Program extends DataClass implements Insertable<Program> {
     contentHash: contentHash ?? this.contentHash,
     importedAt: importedAt ?? this.importedAt,
   );
-  Program copyWithCompanion(ProgramsCompanion data) {
-    return Program(
+  ProgramRow copyWithCompanion(ProgramsCompanion data) {
+    return ProgramRow(
       id: data.id.present ? data.id.value : this.id,
       name: data.name.present ? data.name.value : this.name,
       schema: data.schema.present ? data.schema.value : this.schema,
@@ -4257,7 +4258,7 @@ class Program extends DataClass implements Insertable<Program> {
 
   @override
   String toString() {
-    return (StringBuffer('Program(')
+    return (StringBuffer('ProgramRow(')
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('schema: $schema, ')
@@ -4284,7 +4285,7 @@ class Program extends DataClass implements Insertable<Program> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Program &&
+      (other is ProgramRow &&
           other.id == this.id &&
           other.name == this.name &&
           other.schema == this.schema &&
@@ -4295,7 +4296,7 @@ class Program extends DataClass implements Insertable<Program> {
           other.importedAt == this.importedAt);
 }
 
-class ProgramsCompanion extends UpdateCompanion<Program> {
+class ProgramsCompanion extends UpdateCompanion<ProgramRow> {
   final Value<int> id;
   final Value<String> name;
   final Value<String> schema;
@@ -4330,7 +4331,7 @@ class ProgramsCompanion extends UpdateCompanion<Program> {
        json = Value(json),
        contentHash = Value(contentHash),
        importedAt = Value(importedAt);
-  static Insertable<Program> custom({
+  static Insertable<ProgramRow> custom({
     Expression<int>? id,
     Expression<String>? name,
     Expression<String>? schema,
@@ -8743,7 +8744,7 @@ typedef $$ProgramsTableUpdateCompanionBuilder = ProgramsCompanion Function({
 });
 
 final class $$ProgramsTableReferences
-    extends BaseReferences<_$AppDatabase, $ProgramsTable, Program> {
+    extends BaseReferences<_$AppDatabase, $ProgramsTable, ProgramRow> {
   $$ProgramsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static MultiTypedResultKey<$ProgramBlocksTable, List<ProgramBlock>>
@@ -8958,14 +8959,14 @@ class $$ProgramsTableTableManager
         RootTableManager<
           _$AppDatabase,
           $ProgramsTable,
-          Program,
+          ProgramRow,
           $$ProgramsTableFilterComposer,
           $$ProgramsTableOrderingComposer,
           $$ProgramsTableAnnotationComposer,
           $$ProgramsTableCreateCompanionBuilder,
           $$ProgramsTableUpdateCompanionBuilder,
-          (Program, $$ProgramsTableReferences),
-          Program,
+          (ProgramRow, $$ProgramsTableReferences),
+          ProgramRow,
           PrefetchHooks Function({bool programBlocksRefs})
         > {
   $$ProgramsTableTableManager(_$AppDatabase db, $ProgramsTable table)
@@ -9022,7 +9023,7 @@ class $$ProgramsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable<$ProgramsTable, Program>(table),
+                  e.readTable<$ProgramsTable, ProgramRow>(table),
                   $$ProgramsTableReferences(db, table, e),
                 ),
               )
@@ -9038,7 +9039,7 @@ class $$ProgramsTableTableManager
                 return [
                   if (programBlocksRefs)
                     await $_getPrefetchedDataByColumns<
-                      Program,
+                      ProgramRow,
                       $ProgramsTable,
                       ProgramBlock,
                       $ProgramBlocksTable
@@ -9067,14 +9068,14 @@ typedef $$ProgramsTableProcessedTableManager =
     ProcessedTableManager<
       _$AppDatabase,
       $ProgramsTable,
-      Program,
+      ProgramRow,
       $$ProgramsTableFilterComposer,
       $$ProgramsTableOrderingComposer,
       $$ProgramsTableAnnotationComposer,
       $$ProgramsTableCreateCompanionBuilder,
       $$ProgramsTableUpdateCompanionBuilder,
-      (Program, $$ProgramsTableReferences),
-      Program,
+      (ProgramRow, $$ProgramsTableReferences),
+      ProgramRow,
       PrefetchHooks Function({bool programBlocksRefs})
     >;
 typedef $$ProgramBlocksTableCreateCompanionBuilder =

@@ -68,11 +68,20 @@ class WorkoutActions {
     required int exerciseId,
     required int reps,
     required double weightKg,
+    int? rir,
+    String? side,
   }) async {
     final day = dayKey(_ref.read(clockProvider)());
     await _ref
         .read(setLogRepoProvider)
-        .add(date: day, exerciseId: exerciseId, reps: reps, weightKg: weightKg);
+        .add(
+          date: day,
+          exerciseId: exerciseId,
+          reps: reps,
+          weightKg: weightKg,
+          rir: rir,
+          side: side,
+        );
   }
 
   Future<void> deleteSet(int id) => _ref.read(setLogRepoProvider).delete(id);

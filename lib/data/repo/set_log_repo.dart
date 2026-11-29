@@ -51,7 +51,11 @@ class SetLogRepo {
     required int reps,
     required double weightKg,
     String source = 'phone',
+    int? rir,
+    String? side,
   }) {
+    assert(rir == null || (rir >= 0 && rir <= 4), 'RIR de 0 a 4');
+    assert(side == null || const {'left', 'right', 'both'}.contains(side));
     return _db.transaction(() async {
       final count =
           await (_db.selectOnly(_db.setLogs)
@@ -73,6 +77,8 @@ class SetLogRepo {
               reps: reps,
               weightKg: weightKg,
               source: Value(source),
+              rir: Value(rir),
+              side: Value(side),
             ),
           );
     });
@@ -97,10 +103,38 @@ class SetLogRepo {
               reps: e.reps,
               weightKg: e.weightKg,
               source: const Value('watch'),
+              rir: Value(e.rir),
+              side: Value(e.side),
             ),
           );
       return true;
     });
+  }
+
+  /// Sessões anteriores a [beforeDate] (exclusive) do exercício, da mais recente para a
+  /// mais antiga, até [limit]; cada sessão são as séries de um dia, em ordem.
+  Future<List<List<SetLog>>> sessionsBefore(
+    int exerciseId,
+    String beforeDate, {
+    int limit = 2,
+  }) async {
+    final rows =
+        await (_db.select(_db.setLogs)
+              ..where(
+                (t) =>
+                    t.exerciseId.equals(exerciseId) &
+                    t.date.isSmallerThanValue(beforeDate),
+              )
+              ..orderBy([
+                (t) => OrderingTerm.desc(t.date),
+                (t) => OrderingTerm.asc(t.id),
+              ]))
+            .get();
+    final byDay = <String, List<SetLog>>{};
+    for (final r in rows) {
+      byDay.putIfAbsent(r.date, () => []).add(r);
+    }
+    return byDay.values.take(limit).toList();
   }
 
   Future<void> delete(int id) =>

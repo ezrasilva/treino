@@ -136,6 +136,7 @@ class DailyHealth extends Table {
 /// `status`: `active` ou `archived` (no máximo um ativo). `json` guarda o arquivo
 /// original inteiro (reimportar e ler os parâmetros do programa). `startDate` define a
 /// semana atual (sempre calculada pela data). `contentHash` torna a reimportação idempotente.
+@DataClassName('ProgramRow')
 class Programs extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get name => text()();

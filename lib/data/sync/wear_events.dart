@@ -12,6 +12,8 @@ class WatchSetLogged {
     required this.reps,
     required this.weightKg,
     required this.loggedAt,
+    this.rir,
+    this.side,
   });
 
   static const type = 'SetLogged';
@@ -27,6 +29,10 @@ class WatchSetLogged {
 
   /// Instante em epoch millis (UTC).
   final int loggedAt;
+
+  /// Opcionais (v0.7): relógio antigo não envia. RIR de 0 a 4; lado `left`/`right`/`both`.
+  final int? rir;
+  final String? side;
 
   /// Lê e VALIDA um evento. Lança [FormatException] se estiver malformado ou com valores
   /// absurdos (para não gravar lixo vindo da rede).
@@ -74,6 +80,19 @@ class WatchSetLogged {
       throw const FormatException('série fora do limite');
     }
 
+    // Campos opcionais: ausentes ou nulos valem "não informado"; presentes e fora do
+    // limite são rejeitados (para não gravar lixo).
+    final rawRir = raw['rir'];
+    if (rawRir != null && (rawRir is! int || rawRir < 0 || rawRir > 4)) {
+      throw const FormatException('RIR fora do limite');
+    }
+    final rawSide = raw['side'];
+    if (rawSide != null &&
+        (rawSide is! String ||
+            !const {'left', 'right', 'both'}.contains(rawSide))) {
+      throw const FormatException('lado inválido');
+    }
+
     return WatchSetLogged(
       uuid: uuid,
       date: date,
@@ -82,6 +101,8 @@ class WatchSetLogged {
       reps: reps,
       weightKg: weight,
       loggedAt: need<int>('loggedAt'),
+      rir: rawRir as int?,
+      side: rawSide as String?,
     );
   }
 
@@ -94,5 +115,7 @@ class WatchSetLogged {
     'reps': reps,
     'weightKg': weightKg,
     'loggedAt': loggedAt,
+    if (rir != null) 'rir': rir,
+    if (side != null) 'side': side,
   });
 }
