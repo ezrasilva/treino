@@ -49,6 +49,23 @@ class ProgramRepo {
     return r.isOk ? ActiveProgram(row, r.program!) : null;
   }
 
+  /// Escolhas de correspondência já confirmadas (nome normalizado -> id do exercício).
+  Future<Map<String, int>> aliases() async => {
+    for (final a in await _db.select(_db.exerciseAliases).get())
+      a.alias: a.exerciseId,
+  };
+
+  /// O mesmo arquivo já é o programa ativo (reimportar não muda nada).
+  Future<bool> isActive(String json) async {
+    final a = await active();
+    return a != null && a.row.contentHash == contentHashOf(json);
+  }
+
+  /// Quantos programas arquivados existem.
+  Future<int> archivedCount() async => (await (_db.select(
+    _db.programs,
+  )..where((p) => p.status.equals('archived'))).get()).length;
+
   /// Instala o programa: arquiva o ativo, cria um plano por sessão (com as prescrições)
   /// e não toca em séries, refeições, pesos nem medidas. [exerciseIds] mapeia o nome de
   /// cada exercício do arquivo para o exercício da biblioteca, **já confirmado pelo
@@ -59,6 +76,7 @@ class ProgramRepo {
     required String json,
     required String startDate,
     required Map<String, int> exerciseIds,
+    Map<String, int> newAliases = const {},
   }) {
     final hash = contentHashOf(json);
     return _db.transaction(() async {
@@ -76,6 +94,19 @@ class ProgramRepo {
         throw StateError(
           'Exercícios sem correspondência confirmada: ${missing.join(", ")}.',
         );
+      }
+
+      // Escolhas confirmadas pelo usuário (nome normalizado -> exercício), lembradas.
+      for (final e in newAliases.entries) {
+        await _db
+            .into(_db.exerciseAliases)
+            .insert(
+              ExerciseAliasesCompanion.insert(
+                alias: e.key,
+                exerciseId: e.value,
+              ),
+              mode: InsertMode.insertOrReplace,
+            );
       }
 
       await (_db.update(_db.programs)..where((p) => p.status.equals('active')))

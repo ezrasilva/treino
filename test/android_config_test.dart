@@ -53,4 +53,22 @@ void main() {
       expect(manifest, contains('android:allowBackup="false"'));
     },
   );
+
+  test(
+    'manifesto: recebe texto e .json compartilhados (importar programa)',
+    () {
+      expect(manifest, contains('android.intent.action.SEND'));
+      expect(manifest, contains('android:mimeType="text/plain"'));
+      expect(manifest, contains('android:mimeType="application/json"'));
+      expect(manifest, contains('android.intent.action.VIEW'));
+    },
+  );
+
+  test('o recebimento só lê texto, com limite de 256 KB', () {
+    final intake = File(
+      'android/app/src/main/kotlin/com/esdras/treino/ShareIntake.kt',
+    ).readAsStringSync();
+    expect(intake, contains('MAX_BYTES = 256 * 1024'));
+    expect(intake, isNot(contains('Runtime')));
+  });
 }

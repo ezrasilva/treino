@@ -145,6 +145,15 @@ class SettingsPage extends ConsumerWidget {
                 ),
               ),
             ),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.event_note_rounded),
+                title: const Text('Programa de treino'),
+                subtitle: const Text('Semana, blocos e importar arquivo'),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => context.push('/programa'),
+              ),
+            ),
             const HealthSettingsCard(),
             const WearSyncCard(),
             Card(

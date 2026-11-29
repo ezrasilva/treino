@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'core/theme.dart';
+import 'data/sync/share_intake.dart';
 import 'features/diet/ui/diet_page.dart';
 import 'features/diet/ui/food_search_page.dart';
 import 'features/diet/ui/scanner_page.dart';
@@ -14,6 +15,8 @@ import 'features/history/ui/history_page.dart';
 import 'features/insights/ui/week_page.dart';
 import 'features/measurements/ui/measurements_page.dart';
 import 'features/plans/ui/credits_page.dart';
+import 'features/program/ui/program_import_page.dart';
+import 'features/program/ui/program_page.dart';
 import 'features/plans/ui/exercises_page.dart';
 import 'features/plans/ui/plan_edit_page.dart';
 import 'features/plans/ui/plans_page.dart';
@@ -33,6 +36,12 @@ final _router = GoRouter(
     GoRoute(path: '/sobre', builder: (_, _) => const AboutPage()),
     GoRoute(path: '/semana', builder: (_, _) => const WeekPage()),
     GoRoute(path: '/medidas', builder: (_, _) => const MeasurementsPage()),
+    GoRoute(path: '/programa', builder: (_, _) => const ProgramPage()),
+    GoRoute(
+      path: '/programa/importar',
+      builder: (_, state) =>
+          ProgramImportPage(sharedText: state.extra as String?),
+    ),
     GoRoute(path: '/dieta/buscar', builder: (_, _) => const FoodSearchPage()),
     GoRoute(path: '/dieta/escanear', builder: (_, _) => const ScannerPage()),
     GoRoute(
@@ -74,11 +83,28 @@ final _router = GoRouter(
   ],
 );
 
-class TreinoApp extends ConsumerWidget {
+class TreinoApp extends ConsumerStatefulWidget {
   const TreinoApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<TreinoApp> createState() => _TreinoAppState();
+}
+
+class _TreinoAppState extends ConsumerState<TreinoApp> {
+  @override
+  void initState() {
+    super.initState();
+    // Programa recebido por compartilhamento: abre a importação (sempre com prévia).
+    final intake = ShareIntake();
+    void open(String text) => _router.push('/programa/importar', extra: text);
+    intake.listen(open);
+    intake.initial().then((t) {
+      if (t != null) open(t);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     // Carga da biblioteca de exercícios (wger), uma vez, em segundo plano.
     ref.watch(wgerSeedProvider);
     ref.watch(tacoSeedProvider);
