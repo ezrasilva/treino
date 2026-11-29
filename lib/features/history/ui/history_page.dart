@@ -68,6 +68,18 @@ class HistoryPage extends ConsumerWidget {
                 onTap: () => context.push('/semana'),
               ),
             ),
+            Card(
+              child: ListTile(
+                leading: const Icon(
+                  Icons.straighten_rounded,
+                  color: AppColors.workoutA,
+                ),
+                title: const Text('Medidas com fita'),
+                subtitle: const Text('Braço, antebraço e coxa'),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => context.push('/medidas'),
+              ),
+            ),
             const HealthHistorySection(),
             Card(
               child: Padding(

@@ -7,6 +7,10 @@ import '../../../core/theme.dart';
 import '../../../data/providers.dart';
 import '../../diet/controller/diet_controller.dart';
 import '../../health/ui/health_today_card.dart';
+
+import 'package:go_router/go_router.dart';
+
+import '../../measurements/controller/measurements_controller.dart';
 import '../../shared/ui/dialogs.dart';
 import '../../shared/ui/progress_card.dart';
 import '../../workout/controller/workout_controller.dart';
@@ -47,6 +51,18 @@ class TodayPage extends ConsumerWidget {
               ),
             ),
             const HealthTodayCard(),
+            if (ref.watch(measurementReminderProvider))
+              Card(
+                child: ListTile(
+                  leading: const Icon(Icons.straighten_rounded),
+                  title: const Text('Hora de medir'),
+                  subtitle: const Text(
+                    'Passaram 2 semanas (ou ainda não há medidas): braço, antebraço e coxa.',
+                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push('/medidas'),
+                ),
+              ),
             if (plan == null)
               GradientCard(
                 colors: const [Color(0xFF2BB5A0), Color(0xFF1F7AE0)],

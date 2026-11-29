@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/parse.dart';
 import '../../../core/theme.dart';
 import '../../health/ui/health_settings_card.dart';
 import '../../insights/controller/insights_controller.dart';
@@ -33,6 +34,46 @@ class SettingsPage extends ConsumerWidget {
       validate: (v) => (int.tryParse(v[0]) ?? 0) > 0,
     );
     if (v != null) await onSave(int.parse(v[0]));
+  }
+
+  Future<void> _editProtein(
+    BuildContext context,
+    Goals goals,
+    GoalsController controller,
+  ) async {
+    final v = await showFieldsDialog(
+      context,
+      title: 'Meta de proteína',
+      fields: [
+        FieldSpec(
+          'Por kg de peso (usual 1,6 a 2,0)',
+          decimal: true,
+          suffix: 'g/kg',
+          initial: goals.proteinPerKg == null
+              ? ''
+              : formatNumber(goals.proteinPerKg!),
+        ),
+        FieldSpec(
+          'Ou gramas fixas por dia',
+          integer: true,
+          suffix: 'g',
+          initial: goals.proteinPerKg == null ? '${goals.proteinG}' : '',
+        ),
+      ],
+      validate: (v) {
+        final perKg = parseDecimal(v[0]);
+        if (v[0].isNotEmpty) {
+          return perKg != null && perKg >= 1.0 && perKg <= 3.0;
+        }
+        return (int.tryParse(v[1]) ?? 0) > 0;
+      },
+    );
+    if (v == null) return;
+    if (v[0].isNotEmpty) {
+      await controller.setProteinPerKg(parseDecimal(v[0])!);
+    } else {
+      await controller.setProteinG(int.parse(v[1]));
+    }
   }
 
   @override
@@ -87,18 +128,18 @@ class SettingsPage extends ConsumerWidget {
                         color: AppColors.protein,
                       ),
                       title: const Text('Proteína'),
+                      subtitle: Text(
+                        goals.proteinFromWeight
+                            ? '${formatNumber(goals.proteinPerKg!)} g/kg × ${formatNumber(goals.weightKg!)} kg (último peso)'
+                            : goals.proteinPerKg != null
+                            ? 'Registre seu peso para usar g/kg'
+                            : 'Toque para definir em g/kg (usual: 1,6 a 2,0)',
+                      ),
                       trailing: Text(
                         '${goals.proteinG} g',
                         style: theme.textTheme.titleMedium,
                       ),
-                      onTap: () => _editGoal(
-                        context,
-                        title: 'Meta de proteína',
-                        label: 'Proteína',
-                        suffix: 'g',
-                        current: goals.proteinG,
-                        onSave: controller.setProteinG,
-                      ),
+                      onTap: () => _editProtein(context, goals, controller),
                     ),
                   ],
                 ),
