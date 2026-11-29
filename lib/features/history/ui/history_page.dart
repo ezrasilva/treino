@@ -71,6 +71,18 @@ class HistoryPage extends ConsumerWidget {
             Card(
               child: ListTile(
                 leading: const Icon(
+                  Icons.ios_share_rounded,
+                  color: AppColors.workoutA,
+                ),
+                title: const Text('Relatório da semana'),
+                subtitle: const Text('Copiar ou compartilhar (app do Claude)'),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => context.push('/relatorio'),
+              ),
+            ),
+            Card(
+              child: ListTile(
+                leading: const Icon(
                   Icons.straighten_rounded,
                   color: AppColors.workoutA,
                 ),

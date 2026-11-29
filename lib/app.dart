@@ -15,6 +15,7 @@ import 'features/history/ui/history_page.dart';
 import 'features/insights/ui/week_page.dart';
 import 'features/measurements/ui/measurements_page.dart';
 import 'features/plans/ui/credits_page.dart';
+import 'features/report/ui/report_page.dart';
 import 'features/program/ui/program_import_page.dart';
 import 'features/program/ui/program_page.dart';
 import 'features/plans/ui/exercises_page.dart';
@@ -36,6 +37,7 @@ final _router = GoRouter(
     GoRoute(path: '/sobre', builder: (_, _) => const AboutPage()),
     GoRoute(path: '/semana', builder: (_, _) => const WeekPage()),
     GoRoute(path: '/medidas', builder: (_, _) => const MeasurementsPage()),
+    GoRoute(path: '/relatorio', builder: (_, _) => const ReportPage()),
     GoRoute(path: '/programa', builder: (_, _) => const ProgramPage()),
     GoRoute(
       path: '/programa/importar',

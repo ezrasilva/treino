@@ -50,6 +50,10 @@ void main() {
   testWidgets('com pesos desenha o gráfico, a variação e as cargas máximas', (
     tester,
   ) async {
+    // A página ganhou atalhos (relatório, medidas): usa uma tela alta para ver a lista inteira.
+    tester.view.physicalSize = const Size(900, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(
       _app(
         const [
