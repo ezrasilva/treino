@@ -77,7 +77,7 @@ fun HomeScreen(
             Row(verticalAlignment = Alignment.Bottom) {
                 Label(
                     text = "$done",
-                    size = 38.sp,
+                    size = if (exercise.targetReps != null) 32.sp else 38.sp,
                     weight = FontWeight.ExtraBold,
                     color = if (complete) Palette.mint else Palette.orange,
                 )
@@ -87,6 +87,14 @@ fun HomeScreen(
                     color = Palette.textDim,
                     modifier = Modifier.padding(bottom = 6.dp),
                 )
+            }
+            // Alvo da semana do programa (faixa de repetições e RIR), quando há programa.
+            val target = listOfNotNull(
+                exercise.targetReps?.let { "ALVO $it" },
+                exercise.targetRir?.let { "RIR $it" },
+            ).joinToString(" · ")
+            if (target.isNotEmpty()) {
+                Label(text = target, size = 10.sp, color = Palette.textDim, letterSpacing = 0.5.sp)
             }
         }
 

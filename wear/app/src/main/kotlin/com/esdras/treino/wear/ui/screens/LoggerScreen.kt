@@ -78,62 +78,58 @@ fun LoggerScreen(
             modifier = Modifier.fillMaxSize(),
         )
 
-        CurvedTop(exercise.name.uppercase())
+        // Nos unilaterais o lado vai no título ("ESQ · ") e tocar nele alterna.
+        CurvedTop(
+            when (side) {
+                "left" -> "ESQ · "
+                "right" -> "DIR · "
+                else -> ""
+            } + exercise.name.uppercase(),
+            color = if (side != null) Palette.orange else Palette.textDim,
+        )
+        if (side != null) {
+            Box(
+                Modifier
+                    .align(Alignment.TopCenter)
+                    .padding(top = Geometry.RING_INSET_DP.dp)
+                    .width(110.dp)
+                    .height(26.dp)
+                    .clickable(onClick = onSide),
+            )
+        }
 
         Column(
+            // Ancorado embaixo do título (não centralizado): três linhas cabem entre o título
+            // curvo e o botão sem invadir nenhum dos dois.
             modifier = Modifier
-                .align(Alignment.Center)
-                .offset(y = (-30).dp),
+                .align(Alignment.TopCenter)
+                .padding(top = 42.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             ValueRow(
                 text = Stepper.formatKg(kg),
                 unit = "KG",
-                size = kgTextSize(Stepper.formatKg(kg)).sp,
-                barHeight = 28.dp,
+                size = (kgTextSize(Stepper.formatKg(kg)) * 0.84f).sp,
+                barHeight = 24.dp,
                 active = field == Field.Kg,
                 onClick = { onField(Field.Kg) },
             )
             ValueRow(
                 text = "$reps",
                 unit = "REPS",
-                size = 22.sp,
-                barHeight = 16.dp,
+                size = 20.sp,
+                barHeight = 14.dp,
                 active = field == Field.Reps,
                 onClick = { onField(Field.Reps) },
             )
             ValueRow(
                 text = Stepper.formatRir(rir),
                 unit = "RIR",
-                size = 18.sp,
-                barHeight = 14.dp,
+                size = 16.sp,
+                barHeight = 12.dp,
                 active = field == Field.Rir,
                 onClick = { onField(Field.Rir) },
             )
-            // Alvo da semana (faixa e RIR) e, nos unilaterais, o lado (toque troca).
-            val target = listOfNotNull(
-                exercise.targetReps?.let { "ALVO $it" },
-                exercise.targetRir?.let { "RIR $it" },
-            ).joinToString(" · ")
-            if (side != null) {
-                Label(
-                    text = if (side == "left") "◀ ESQUERDO" else "DIREITO ▶",
-                    size = 10.sp,
-                    weight = FontWeight.Bold,
-                    color = Palette.orange,
-                    letterSpacing = 1.sp,
-                    modifier = Modifier.width(124.dp).clickable(onClick = onSide),
-                )
-            }
-            if (target.isNotEmpty()) {
-                Label(
-                    text = target,
-                    size = 9.sp,
-                    color = Palette.textDim,
-                    letterSpacing = 0.5.sp,
-                    modifier = Modifier.width(124.dp),
-                )
-            }
         }
 
         ActionPill(
