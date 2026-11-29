@@ -37,7 +37,7 @@ do relógio. Uso exclusivo do autor, instalado diretamente no aparelho (sem Play
 | Idioma | Só pt-BR | |
 | Metas | Editáveis em Ajustes (2.600 kcal e 90 g de proteína são só os valores de partida) | fase 2 |
 | Descanso entre séries | Padrão em Ajustes e exceção por exercício no plano; vai para o relógio | fase 5 |
-| Conector com o Claude | **MCP próprio na Vercel com Neon** (26–29/11/2026); pasta `server-mcp/` neste repositório; plano Pro do autor; autenticação ainda não confirmada (perguntar antes de implementar OAuth) | fase 7 |
+| Conector com o Claude | **MCP próprio na Vercel com Neon** (26–29/11/2026); pasta `server-mcp/` neste repositório; plano Pro do autor. Autenticação: **sem OAuth**; conector em "Sem login" com cabeçalho `Authorization: Bearer <token>` (a tela do autor oferece "Cabeçalhos de requisição") | fase 7 |
 | Programa de treino | Arquivo JSON `treino-program/1`, importado com prévia; o Claude só propõe, o usuário confirma | fase 7, `docs/formatos/` |
 | Semana 1 do programa | Calibração: achar a carga com RIR 3, sem sugerir carga | fase 7 |
 | Semana 12 do programa | Reavaliação (5 reps, RIR 1) é a única série pesada dos 4 compostos; o resto segue o deload | fase 7 |
@@ -86,6 +86,7 @@ Confirmar a licença e a manutenção de cada pacote no pub.dev antes de adotar;
 | Segredos | `flutter_secure_storage` 11.2.0 (Android Keystore) | BSD-3-Clause (editora verificada steenbakker.dev; 160/160 pontos no pub.dev em 29/11/2026) | Chave da IA e, depois, token do conector. Exige `allowBackup="false"` (o Auto Backup restaura os dados sem a chave do Keystore). Migra a chave antiga de `shared_preferences` só após reler o valor |
 | Importar programa | `file_picker` 13.4.1 (seletor de `.json`) | MIT (editora verificada victorcarreras.dev; 150 pontos no pub.dev em 29/11/2026) | Traz dependências transitivas (`file_picker_platform_interface`, `cross_file`, `path`). Receber compartilhamento/abrir com: **código Kotlin próprio** (`ShareIntake.kt`), sem pacote: `receive_sharing_intent` 1.9.0 exige Kotlin 2.4.0 e `share_handler` 0.0.25 está sem release há 16 meses. Só texto, leitura limitada a 256 KB |
 | Compartilhar relatório | `share_plus` 13.3.1 | BSD-3-Clause (editora verificada fluttercommunity.dev; Flutter Favorite; 140 pontos no pub.dev em 29/11/2026) | Só ENVIA texto ou arquivo `.json` pelo menu de compartilhamento do Android (relatório semanal, fase 7.3). Requisitos da página: Flutter ≥ 3.38, Kotlin 2.2, AGP ≥ 8.12.1 (conferir no build) |
+| Servidor do conector (`server-mcp/`) | Next.js 16.4.6, `mcp-handler` 2.4.0, `@modelcontextprotocol/server` 2.4.0, `@neondatabase/serverless` 1.2.2, `zod` 4.6.7; dev: `vitest` 5.1.2, `typescript` 5.x, `@electric-sql/pglite` 0.6.1 | Next, Neon driver, zod, vitest: MIT; mcp-handler, MCP server SDK, typescript, pglite: Apache-2.0 (licenças lidas no registro do npm em 29/11/2026) | Hospedagem **Vercel** e banco **Neon** (Postgres): serviços de terceiros em plano gratuito; limites mudam, conferir antes de depender (Neon, FAQ de 03/11/2026: 1 GB e 100 CU-horas por projeto). Autenticação: token fixo em `Authorization: Bearer` (conector em "Sem login" + cabeçalho de requisição, confirmado na tela do autor); tokens só nas variáveis da Vercel. Dois tokens separados (app e conector) |
 
 Regra: antes de adicionar uma dependência, registrar nome, versão e licença aqui.
 

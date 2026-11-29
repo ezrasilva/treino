@@ -1,0 +1,29 @@
+{
+  "name": "treino-server-mcp",
+  "version": "0.7.0",
+  "private": true,
+  "description": "Servidor do app Treino: recebe o relatório semanal, guarda no Neon e expõe um conector MCP para o Claude.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "@neondatabase/serverless": "^1.2.2",
+    "mcp-handler": "^2.4.0",
+    "next": "^16.4.6",
+    "react": "^19",
+    "react-dom": "^19",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "typescript": "^5.9",
+    "vitest": "^5.1.2"
+  }
+}

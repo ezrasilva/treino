@@ -1,0 +1,108 @@
+{
+  "schema": "treino-report/1",
+  "weekId": "2026-W49",
+  "period": {
+    "from": "2026-11-30",
+    "to": "2026-12-06"
+  },
+  "program": {
+    "name": "Hipertrofia, definição e força — 12 semanas",
+    "week": 2,
+    "block": 1,
+    "isDeload": false
+  },
+  "adherence": {
+    "plannedSessions": 4,
+    "doneSessions": 2
+  },
+  "sessions": [
+    {
+      "date": "2026-11-30",
+      "name": "Superior A",
+      "exercises": [
+        {
+          "exercise": "Supino reto com halteres",
+          "target": {
+            "sets": 3,
+            "reps": "8-10",
+            "rir": "2"
+          },
+          "sets": [
+            {
+              "index": 1,
+              "kg": 12.0,
+              "reps": 10,
+              "rir": 3,
+              "side": null
+            },
+            {
+              "index": 2,
+              "kg": 12.0,
+              "reps": 9,
+              "rir": 2,
+              "side": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "name": null,
+      "exercises": [
+        {
+          "exercise": "Agachamento búlgaro (ou afundo)",
+          "target": {
+            "sets": 3,
+            "reps": "8-10",
+            "rir": "2"
+          },
+          "sets": [
+            {
+              "index": 1,
+              "kg": 10.0,
+              "reps": 8,
+              "rir": 2,
+              "side": "left"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "bodyweight": {
+    "entries": [
+      {
+        "date": "2026-11-30",
+        "kg": 59.5
+      },
+      {
+        "date": "2026-12-02",
+        "kg": 59.9
+      }
+    ],
+    "weeklyChangeKg": 0.4
+  },
+  "measurements": [
+    {
+      "date": "2026-12-01",
+      "site": "braco",
+      "side": "left",
+      "state": "relaxed",
+      "cm": 31.0
+    }
+  ],
+  "nutrition": {
+    "avgKcal": 700,
+    "avgProteinG": 40.0,
+    "daysLogged": 1,
+    "kcalGoal": 2600,
+    "proteinGoalG": 90
+  },
+  "health": {
+    "avgSleepHours": 7.0,
+    "nightsUnder5h": 0,
+    "avgSteps": 8000
+  },
+  "flags": []
+}
