@@ -1,0 +1,60 @@
+name: CI
+
+# Verifica o app Flutter (análise, código gerado e testes) e os testes JVM do app do relógio.
+# Nenhum segredo é usado: a chave da IA e o token do conector nunca estão no repositório.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    name: App (Flutter)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.9
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      # O código gerado do Drift é versionado: falha se estiver desatualizado.
+      - name: Código gerado está em dia
+        run: |
+          dart run build_runner build --delete-conflicting-outputs
+          git diff --exit-code -- lib
+
+      - run: flutter analyze
+
+      - run: flutter test
+
+  wear:
+    name: Relógio (Kotlin)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: wear
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      # Testes JVM (53+ testes de domínio, geometria e protocolo). Os instrumentados
+      # (`connectedDebugAndroidTest`) precisam do relógio de verdade e ficam de fora.
+      - run: ./gradlew --no-daemon testDebugUnitTest
