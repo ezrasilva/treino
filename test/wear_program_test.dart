@@ -174,5 +174,20 @@ void main() {
         }
       },
     );
+
+    test('com programa ativo, o plano do programa vem antes do avulso no mesmo dia', () async {
+      await install('2026-11-25');
+      await sync.pushPlans(now: DateTime(2026, 11, 30, 9));
+      final json = jsonDecode(bridge.pushedPlans.last) as Map<String, dynamic>;
+      final plans = (json['plans'] as List).cast<Map<String, dynamic>>();
+      // O relógio usa o PRIMEIRO plano do dia: para a segunda (1) tem que ser o do programa.
+      final firstMonday = plans.firstWhere((p) => p['weekday'] == 1);
+      final exs = (firstMonday['exercises'] as List)
+          .cast<Map<String, dynamic>>();
+      expect(exs.length, 6); // Superior A do programa (o avulso inicial tem 5)
+      expect(exs.first['targetReps'], isNotNull);
+      // Os avulsos continuam na lista, depois.
+      expect(plans.length, 8);
+    });
   });
 }

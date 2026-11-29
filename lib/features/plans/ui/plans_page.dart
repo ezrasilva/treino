@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/dates.dart';
 import '../../../core/theme.dart';
 import '../../../data/providers.dart';
+import '../../../data/repo/plan_repo.dart';
 import '../../shared/ui/dialogs.dart';
 import '../../workout/controller/workout_controller.dart';
 
@@ -23,9 +24,41 @@ class PlansPage extends ConsumerWidget {
     if (context.mounted) context.push('/planos/$id');
   }
 
+  Widget _planCard(BuildContext context, PlanWithItems p, ThemeData theme) {
+    return Card(
+      child: ListTile(
+        contentPadding: const EdgeInsets.fromLTRB(20, 8, 12, 8),
+        leading: CircleAvatar(
+          backgroundColor: planAccent(
+            p.plan.name,
+            p.plan.ordem,
+          ).withValues(alpha: 0.2),
+          child: Icon(
+            Icons.fitness_center_rounded,
+            color: planAccent(p.plan.name, p.plan.ordem),
+          ),
+        ),
+        title: Text(
+          p.plan.name,
+          style: theme.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        subtitle: Text(
+          '${p.plan.weekday == null ? 'Sem dia fixo' : weekdayName(p.plan.weekday!)}'
+          ' · ${p.items.length} exercícios',
+        ),
+        trailing: const Icon(Icons.chevron_right_rounded),
+        onTap: () => context.push('/planos/${p.plan.id}'),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final plans = ref.watch(plansProvider).value ?? const [];
+    final all = ref.watch(plansProvider).value ?? const <PlanWithItems>[];
+    final plans = programFirst(all);
+    final hasProgram = plans.any((p) => p.plan.programId != null);
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: const Text('Planos de treino')),
@@ -37,34 +70,34 @@ class PlansPage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 100),
         children: [
-          for (final p in plans)
-            Card(
-              child: ListTile(
-                contentPadding: const EdgeInsets.fromLTRB(20, 8, 12, 8),
-                leading: CircleAvatar(
-                  backgroundColor: planAccent(
-                    p.plan.name,
-                    p.plan.ordem,
-                  ).withValues(alpha: 0.2),
-                  child: Icon(
-                    Icons.fitness_center_rounded,
-                    color: planAccent(p.plan.name, p.plan.ordem),
+          for (var i = 0; i < plans.length; i++) ...[
+            if (hasProgram &&
+                (i == 0 ||
+                    (plans[i - 1].plan.programId != null) !=
+                        (plans[i].plan.programId != null)))
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 12, 4, 6),
+                child: Text(
+                  plans[i].plan.programId != null
+                      ? 'Programa ativo'
+                      : 'Planos avulsos',
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
                   ),
                 ),
-                title: Text(
-                  p.plan.name,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                subtitle: Text(
-                  '${p.plan.weekday == null ? 'Sem dia fixo' : weekdayName(p.plan.weekday!)}'
-                  ' · ${p.items.length} exercícios',
-                ),
-                trailing: const Icon(Icons.chevron_right_rounded),
-                onTap: () => context.push('/planos/${p.plan.id}'),
               ),
-            ),
+            if (hasProgram &&
+                plans[i].plan.programId == null &&
+                (i == 0 || plans[i - 1].plan.programId != null))
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 0, 4, 6),
+                child: Text(
+                  'Não fazem parte do programa. Nos dias em que o programa tem treino, o relógio e a tela Treino usam o do programa. Apague os que você não usa.',
+                  style: theme.textTheme.bodySmall,
+                ),
+              ),
+            _planCard(context, plans[i], theme),
+          ],
           if (plans.isEmpty)
             const Padding(
               padding: EdgeInsets.all(32),

@@ -18,7 +18,10 @@ class WorkoutPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final plan = ref.watch(activePlanProvider);
-    final plans = ref.watch(plansProvider).value ?? const <PlanWithItems>[];
+    final plans = programFirst(
+      ref.watch(plansProvider).value ?? const <PlanWithItems>[],
+    );
+    final hasProgram = plans.any((p) => p.plan.programId != null);
     final sets = ref.watch(setsTodayProvider).value ?? const [];
     final view = ref.watch(programViewProvider);
     final warnings = ref.watch(earlyDeloadWarningsProvider).value ?? const [];
@@ -61,7 +64,12 @@ class WorkoutPage extends ConsumerWidget {
                 children: [
                   for (final p in plans)
                     ChoiceChip(
-                      label: Text(p.plan.name),
+                      // Com programa ativo, o avulso é identificado (há nomes repetidos).
+                      label: Text(
+                        hasProgram && p.plan.programId == null
+                            ? '${p.plan.name} · avulso'
+                            : p.plan.name,
+                      ),
                       selected: p.plan.id == plan.plan.id,
                       showCheckmark: false,
                       selectedColor: planAccent(p.plan.name, p.plan.ordem),

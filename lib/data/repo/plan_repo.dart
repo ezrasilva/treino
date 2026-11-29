@@ -34,6 +34,14 @@ PlanWithItems? planForWeekday(List<PlanWithItems> plans, int weekday) {
   return loose;
 }
 
+/// Planos do programa ativo primeiro, depois os avulsos (a ordem relativa de cada grupo
+/// se mantém). Quem escolhe "o primeiro plano do dia" (como o relógio) passa a preferir o
+/// do programa, e as listas mostram o programa no topo.
+List<PlanWithItems> programFirst(List<PlanWithItems> plans) => [
+  ...plans.where((p) => p.plan.programId != null),
+  ...plans.where((p) => p.plan.programId == null),
+];
+
 class PlanRepo {
   PlanRepo(this._db);
 

@@ -103,7 +103,7 @@ class WearSync {
   /// Monta o plano (todos os planos, com ids reais dos exercícios e a última carga de
   /// cada um) e entrega ao nativo para ir ao relógio.
   Future<void> pushPlans({DateTime? now}) async {
-    final plans = await _plans.watchAll().first;
+    final plans = programFirst(await _plans.watchAll().first);
     final last = <int, SetLog?>{};
     for (final p in plans) {
       for (final i in p.items) {
