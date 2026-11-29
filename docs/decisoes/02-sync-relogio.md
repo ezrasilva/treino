@@ -31,6 +31,21 @@ entrada e **não** é confirmado (aparece em Ajustes > Relógio como "aguardando
 - Validado nos aparelhos: padrão 45 s => relógio mostrou 0:42; exceção de 120 s no Supino => 1:58, e os demais
   seguiram o padrão. Os valores de teste foram revertidos (padrão 90 s, sem exceções).
 
+## Campos opcionais da fase 7 (v0.7)
+
+Aditivos: nenhum campo antigo mudou, então celular e relógio de versões diferentes convivem e o `uuid`
+continua sendo a chave de deduplicação.
+
+- `SetLogged` ganha `rir` (inteiro de 0 a 4) e `side` (`left`, `right` ou `both`). Ausentes ou nulos = não informado.
+  O celular **rejeita** o evento se `rir` ou `side` vierem presentes e fora do limite (nunca grava lixo).
+  Relógio antigo não envia os campos; celular antigo ignora os campos novos.
+- `Plans`: cada exercício pode trazer `targetReps` (ex.: `"8-10"`), `targetRir` (ex.: `"2"` ou `"4+"` no deload) e
+  `unilateral` (booleano). `sets` já vem resolvido para a semana (o deload reduz). Sem programa ativo, nada disso aparece.
+- A fila do relógio (SQLite) passou à versão 2 com as colunas `rir` e `side`; a migração só acrescenta colunas
+  e preserva a fila pendente (teste instrumentado `migracaoDaV1PreservaAFilaPendente`).
+- No relógio o RIR começa em "não informado" (—) e a coroa vai de 0 a 4; nos unilaterais o lado começa no esquerdo e
+  alterna depois de cada série.
+
 ## Relógio sem plano sincronizado
 O relógio **não** usa plano de exemplo: os ids dos exercícios são os do banco do celular, e um id errado gravaria a
 série no exercício errado. Sem plano ele mostra "SEM PLANO" e busca o plano já publicado no Data Layer ao abrir

@@ -34,7 +34,7 @@ import com.esdras.treino.wear.ui.components.SegmentRing
 import com.esdras.treino.wear.ui.components.crown
 import com.esdras.treino.wear.ui.theme.Palette
 
-enum class Field { Kg, Reps }
+enum class Field { Kg, Reps, Rir }
 
 /**
  * Registro de uma série. O anel mostra as séries do exercício (verde = feita, contorno =
@@ -47,9 +47,13 @@ fun LoggerScreen(
     setsDone: Int,
     kg: Double,
     reps: Int,
+    rir: Int,
+    side: String?,
     field: Field,
     onKg: (Double) -> Unit,
     onReps: (Int) -> Unit,
+    onRir: (Int) -> Unit,
+    onSide: () -> Unit,
     onField: (Field) -> Unit,
     onLog: () -> Unit,
     onBack: () -> Unit,
@@ -64,6 +68,7 @@ fun LoggerScreen(
                 when (field) {
                     Field.Kg -> onKg(Stepper.addKg(kg, d))
                     Field.Reps -> onReps(Stepper.addReps(reps, d))
+                    Field.Rir -> onRir(Stepper.addRir(rir, d))
                 }
             },
     ) {
@@ -78,7 +83,7 @@ fun LoggerScreen(
         Column(
             modifier = Modifier
                 .align(Alignment.Center)
-                .offset(y = (-23).dp),
+                .offset(y = (-30).dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             ValueRow(
@@ -92,11 +97,43 @@ fun LoggerScreen(
             ValueRow(
                 text = "$reps",
                 unit = "REPS",
-                size = 24.sp,
-                barHeight = 18.dp,
+                size = 22.sp,
+                barHeight = 16.dp,
                 active = field == Field.Reps,
                 onClick = { onField(Field.Reps) },
             )
+            ValueRow(
+                text = Stepper.formatRir(rir),
+                unit = "RIR",
+                size = 18.sp,
+                barHeight = 14.dp,
+                active = field == Field.Rir,
+                onClick = { onField(Field.Rir) },
+            )
+            // Alvo da semana (faixa e RIR) e, nos unilaterais, o lado (toque troca).
+            val target = listOfNotNull(
+                exercise.targetReps?.let { "ALVO $it" },
+                exercise.targetRir?.let { "RIR $it" },
+            ).joinToString(" · ")
+            if (side != null) {
+                Label(
+                    text = if (side == "left") "◀ ESQUERDO" else "DIREITO ▶",
+                    size = 10.sp,
+                    weight = FontWeight.Bold,
+                    color = Palette.orange,
+                    letterSpacing = 1.sp,
+                    modifier = Modifier.width(124.dp).clickable(onClick = onSide),
+                )
+            }
+            if (target.isNotEmpty()) {
+                Label(
+                    text = target,
+                    size = 9.sp,
+                    color = Palette.textDim,
+                    letterSpacing = 0.5.sp,
+                    modifier = Modifier.width(124.dp),
+                )
+            }
         }
 
         ActionPill(

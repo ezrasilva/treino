@@ -12,7 +12,7 @@ import com.esdras.treino.wear.sync.EventQueue
  * `sent = 0` espera o celular; `sent = 1` já foi confirmado. Gravar o mesmo `uuid`
  * duas vezes é ignorado (idempotente).
  */
-class QueueStore(context: Context, name: String = "watch.db") : SQLiteOpenHelper(context, name, null, 1), EventQueue {
+class QueueStore(context: Context, name: String = "watch.db") : SQLiteOpenHelper(context, name, null, 2), EventQueue {
 
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(
@@ -24,14 +24,21 @@ class QueueStore(context: Context, name: String = "watch.db") : SQLiteOpenHelper
                 reps INTEGER NOT NULL,
                 weight_kg REAL NOT NULL,
                 logged_at INTEGER NOT NULL,
-                sent INTEGER NOT NULL DEFAULT 0
+                sent INTEGER NOT NULL DEFAULT 0,
+                rir INTEGER,
+                side TEXT
             )""",
         )
         db.execSQL("CREATE INDEX events_day ON events (date, exercise_id)")
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        // Sem migrações ainda (versão 1). Futuras mudanças NÃO podem apagar a fila.
+        // Migrações NUNCA apagam a fila: só acrescentam.
+        // v1 -> v2: RIR e lado opcionais (linhas antigas ficam nulas).
+        if (oldVersion < 2) {
+            db.execSQL("ALTER TABLE events ADD COLUMN rir INTEGER")
+            db.execSQL("ALTER TABLE events ADD COLUMN side TEXT")
+        }
     }
 
     /** Grava a série. Devolve false se o `uuid` já existia. */
@@ -44,6 +51,8 @@ class QueueStore(context: Context, name: String = "watch.db") : SQLiteOpenHelper
             put("reps", e.reps)
             put("weight_kg", e.weightKg)
             put("logged_at", e.loggedAt)
+            put("rir", e.rir)
+            put("side", e.side)
         }
         return writableDatabase.insertWithOnConflict(
             "events", null, values, SQLiteDatabase.CONFLICT_IGNORE,
@@ -64,6 +73,8 @@ class QueueStore(context: Context, name: String = "watch.db") : SQLiteOpenHelper
                     reps = c.getInt(c.getColumnIndexOrThrow("reps")),
                     weightKg = c.getDouble(c.getColumnIndexOrThrow("weight_kg")),
                     loggedAt = c.getLong(c.getColumnIndexOrThrow("logged_at")),
+                    rir = c.getColumnIndexOrThrow("rir").let { if (c.isNull(it)) null else c.getInt(it) },
+                    side = c.getColumnIndexOrThrow("side").let { if (c.isNull(it)) null else c.getString(it) },
                 ),
             )
         }

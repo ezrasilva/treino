@@ -38,6 +38,9 @@ object PlansCodec {
                                 // Descanso fora dos limites (dado ruim) é corrigido, não rejeitado.
                                 restSeconds = if (e.isNull("restSeconds") || !e.has("restSeconds")) null
                                 else clampRest(e.getInt("restSeconds")),
+                                targetReps = e.optString("targetReps", "").ifEmpty { null },
+                                targetRir = e.optString("targetRir", "").ifEmpty { null },
+                                unilateral = e.optBoolean("unilateral", false),
                             ),
                         )
                     }

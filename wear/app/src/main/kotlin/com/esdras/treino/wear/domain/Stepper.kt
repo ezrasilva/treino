@@ -14,6 +14,19 @@ object Stepper {
 
     fun addReps(reps: Int, detents: Int): Int = (reps + detents).coerceIn(1, MAX_REPS)
 
+    /** RIR de 0 a 4; [RIR_UNSET] (-1) = não informado (o padrão, para não gravar sem querer). */
+    const val RIR_UNSET = -1
+    const val MAX_RIR = 4
+
+    fun addRir(rir: Int, detents: Int): Int = (rir + detents).coerceIn(RIR_UNSET, MAX_RIR)
+
+    fun formatRir(rir: Int): String = if (rir == RIR_UNSET) "—" else rir.toString()
+
+    fun rirOrNull(rir: Int): Int? = if (rir == RIR_UNSET) null else rir
+
+    /** Depois de registrar um lado, o próximo sugerido é o outro (esquerdo primeiro). */
+    fun otherSide(side: String): String = if (side == "left") "right" else "left"
+
     /** "60" ou "62,5": só mostra decimal quando existe (pt-BR). */
     fun formatKg(kg: Double): String =
         if (kg % 1.0 == 0.0) kg.toInt().toString()

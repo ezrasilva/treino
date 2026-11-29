@@ -87,6 +87,7 @@ final wearSyncProvider = Provider<WearSync>(
     ref.watch(wearBridgeProvider),
     // Lido na hora de publicar (não observado): quem muda o padrão republica o plano.
     defaultRest: () => ref.read(defaultRestProvider),
+    programs: ref.watch(programRepoProvider),
   ),
 );
 

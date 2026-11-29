@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import '../db/app_database.dart';
 import '../repo/plan_repo.dart';
+import '../repo/program_repo.dart';
+import '../../program/program_plan.dart';
 import '../repo/set_log_repo.dart';
 import 'wear_bridge.dart';
 import 'wear_events.dart';
@@ -42,12 +44,16 @@ class WearSync {
     this._plans,
     this._bridge, {
     int Function()? defaultRest,
-  }) : _defaultRest = defaultRest ?? (() => 90);
+    ProgramRepo? programs,
+  }) : _defaultRest = defaultRest ?? (() => 90),
+       // ignore: prefer_initializing_formals
+       _programs = programs;
 
   final AppDatabase _db;
   final SetLogRepo _sets;
   final PlanRepo _plans;
   final WearBridge _bridge;
+  final ProgramRepo? _programs;
 
   /// Descanso padrão (segundos), lido na hora de publicar o plano.
   final int Function() _defaultRest;
@@ -104,12 +110,28 @@ class WearSync {
         last[i.exercise.id] ??= await _sets.lastFor(i.exercise.id);
       }
     }
+    final clock = now ?? DateTime.now();
+    final active = await _programs?.active();
+    final targets = active == null
+        ? const <int, WeekTarget>{}
+        : {
+            for (final e in weekTargetsByItem(active, plans, clock).entries)
+              e.key: e.value.target,
+          };
+    final unilateral = active == null
+        ? const <int>{}
+        : {
+            for (final e in weekTargetsByItem(active, plans, clock).entries)
+              if (e.value.exercise.unilateral) e.key,
+          };
     await _bridge.pushPlans(
       buildPlansJson(
         plans,
         last,
-        now ?? DateTime.now(),
+        clock,
         defaultRestSeconds: _defaultRest(),
+        targets: targets,
+        unilateralItems: unilateral,
       ),
     );
   }
@@ -139,6 +161,8 @@ String buildPlansJson(
   Map<int, SetLog?> lastByExercise,
   DateTime now, {
   int defaultRestSeconds = 90,
+  Map<int, WeekTarget> targets = const {},
+  Set<int> unilateralItems = const {},
 }) {
   return jsonEncode({
     'type': 'Plans',
@@ -155,12 +179,19 @@ String buildPlansJson(
               {
                 'exerciseId': i.exercise.id,
                 'name': i.exercise.name,
-                'sets': i.link.sets,
+                // Com programa em andamento, as séries da semana (deload reduz).
+                'sets': targets[i.link.id]?.sets ?? i.link.sets,
                 'scheme': i.link.scheme,
                 // Já resolvido: o do exercício, ou o padrão dos Ajustes.
                 'restSeconds': i.link.restSeconds ?? defaultRestSeconds,
                 'lastKg': lastByExercise[i.exercise.id]?.weightKg,
                 'lastReps': lastByExercise[i.exercise.id]?.reps,
+                // Opcionais (v0.7): relógio antigo ignora.
+                if (targets[i.link.id] != null) ...{
+                  'targetReps': targets[i.link.id]!.reps.toString(),
+                  'targetRir': targets[i.link.id]!.rirText,
+                },
+                if (unilateralItems.contains(i.link.id)) 'unilateral': true,
               },
           ],
         },

@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:drift/drift.dart';
 
 import '../../program/program.dart';
+import '../../program/program_plan.dart';
+import 'plan_repo.dart';
 import '../db/app_database.dart';
 
 /// Programa ativo já lido: a linha do banco e o arquivo original interpretado.
@@ -158,4 +160,30 @@ class ProgramRepo {
       return programId;
     });
   }
+}
+
+/// Alvo da semana de cada item de plano do programa ativo (chave: id do vínculo
+/// plano-exercício). O plano é a N-ésima sessão do programa e o item o M-ésimo exercício.
+Map<int, ({ProgramExercise exercise, WeekTarget target})> weekTargetsByItem(
+  ActiveProgram active,
+  List<PlanWithItems> plans,
+  DateTime today,
+) {
+  final week = programWeek(active.row.startDate, today);
+  if (week < 1 || week > active.program.weeks) return const {};
+  final mine = plans.where((p) => p.plan.programId == active.row.id).toList();
+  final out = <int, ({ProgramExercise exercise, WeekTarget target})>{};
+  for (
+    var si = 0;
+    si < mine.length && si < active.program.sessions.length;
+    si++
+  ) {
+    final exs = active.program.sessions[si].exercises;
+    final items = mine[si].items;
+    for (var i = 0; i < items.length && i < exs.length; i++) {
+      final t = targetFor(active.program, exs[i], week);
+      if (t != null) out[items[i].link.id] = (exercise: exs[i], target: t);
+    }
+  }
+  return out;
 }

@@ -23,6 +23,7 @@ import com.esdras.treino.wear.sync.WeekPlan
 import com.esdras.treino.wear.sync.forDay
 import com.esdras.treino.wear.ui.screens.NoPlanScreen
 import com.esdras.treino.wear.domain.SetLogged
+import com.esdras.treino.wear.domain.Stepper
 import com.esdras.treino.wear.domain.nextExerciseIndex
 import com.esdras.treino.wear.ui.screens.Field
 import com.esdras.treino.wear.ui.screens.HomeScreen
@@ -113,6 +114,8 @@ private fun Workout(store: QueueStore, synced: List<WeekPlan>, tick: Int) {
             var kg by remember(s.index) { mutableDoubleStateOf(last?.first ?: ex.lastKg ?: 20.0) }
             var reps by remember(s.index) { mutableIntStateOf(last?.second ?: ex.lastReps ?: 10) }
             var field by remember(s.index) { mutableStateOf(Field.Kg) }
+            var rir by remember(s.index) { mutableIntStateOf(Stepper.RIR_UNSET) }
+            var side by remember(s.index) { mutableStateOf("left") }
             val setsDone = done[ex.exerciseId] ?: 0
 
             LoggerScreen(
@@ -120,9 +123,13 @@ private fun Workout(store: QueueStore, synced: List<WeekPlan>, tick: Int) {
                 setsDone = setsDone,
                 kg = kg,
                 reps = reps,
+                rir = rir,
+                side = if (ex.unilateral) side else null,
                 field = field,
                 onKg = { kg = it },
                 onReps = { reps = it },
+                onRir = { rir = it },
+                onSide = { side = Stepper.otherSide(side) },
                 onField = { field = it },
                 onBack = { screen = Screen.Home },
                 onLog = {
@@ -135,8 +142,13 @@ private fun Workout(store: QueueStore, synced: List<WeekPlan>, tick: Int) {
                             reps = reps,
                             weightKg = kg,
                             loggedAt = System.currentTimeMillis(),
+                            rir = Stepper.rirOrNull(rir),
+                            side = if (ex.unilateral) side else null,
                         ),
                     )
+                    // A próxima série começa sem RIR e, nos unilaterais, no outro lado.
+                    rir = Stepper.RIR_UNSET
+                    if (ex.unilateral) side = Stepper.otherSide(side)
                     refresh()
                     SyncRunner.flushAsync(context) // envia na hora se o celular estiver por perto
                     view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)

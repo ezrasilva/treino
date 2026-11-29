@@ -90,4 +90,42 @@ class QueueStoreTest {
         assertFalse(store.deleteLast("2026-11-26", 1)) // já enviada: não some
         assertEquals(mapOf(1 to 1), store.setsDoneByExercise("2026-11-26"))
     }
+
+    @Test fun rirELadoViajamNaFila() {
+        store.add(ev("a").copy(rir = 2, side = "left"))
+        store.add(ev("b", at = 2000L))
+        val p = store.pending()
+        assertEquals(2, p[0].rir); assertEquals("left", p[0].side)
+        assertNull(p[1].rir); assertNull(p[1].side)
+    }
+
+    /** Migração v1 -> v2: a fila pendente de um relógio já em uso NÃO pode se perder. */
+    @Test fun migracaoDaV1PreservaAFilaPendente() {
+        store.close()
+        context.deleteDatabase(dbName)
+        // Banco no formato antigo (v1), com uma série pendente e uma já enviada.
+        val path = context.getDatabasePath(dbName)
+        path.parentFile?.mkdirs()
+        val raw = android.database.sqlite.SQLiteDatabase.openOrCreateDatabase(path, null)
+        raw.execSQL(
+            """CREATE TABLE events (uuid TEXT PRIMARY KEY NOT NULL, date TEXT NOT NULL,
+               exercise_id INTEGER NOT NULL, set_index INTEGER NOT NULL, reps INTEGER NOT NULL,
+               weight_kg REAL NOT NULL, logged_at INTEGER NOT NULL, sent INTEGER NOT NULL DEFAULT 0)""",
+        )
+        raw.execSQL("CREATE INDEX events_day ON events (date, exercise_id)")
+        raw.execSQL("INSERT INTO events VALUES ('old-1','2026-11-26',1,1,10,60.0,1000,0)")
+        raw.execSQL("INSERT INTO events VALUES ('old-2','2026-11-26',1,2,9,60.0,2000,1)")
+        raw.version = 1
+        raw.close()
+
+        val migrated = QueueStore(context, dbName)
+        val pending = migrated.pending()
+        assertEquals(listOf("old-1"), pending.map { it.uuid })
+        assertNull(pending[0].rir); assertNull(pending[0].side)
+        assertEquals(mapOf(1 to 2), migrated.setsDoneByExercise("2026-11-26"))
+        assertTrue(migrated.add(ev("new", at = 3000L).copy(rir = 1, side = "right")))
+        assertEquals(listOf("old-1", "new"), migrated.pending().map { it.uuid })
+        migrated.close()
+        store = QueueStore(context, dbName)
+    }
 }
