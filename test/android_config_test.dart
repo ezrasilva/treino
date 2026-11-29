@@ -46,4 +46,11 @@ void main() {
     );
     expect(gradle, contains('minSdk = maxOf(flutter.minSdkVersion, 26)'));
   });
+
+  test(
+    'manifesto: sem backup automático (chaves e tokens ficam só no aparelho)',
+    () {
+      expect(manifest, contains('android:allowBackup="false"'));
+    },
+  );
 }

@@ -37,6 +37,10 @@ do relógio. Uso exclusivo do autor, instalado diretamente no aparelho (sem Play
 | Idioma | Só pt-BR | |
 | Metas | Editáveis em Ajustes (2.600 kcal e 90 g de proteína são só os valores de partida) | fase 2 |
 | Descanso entre séries | Padrão em Ajustes e exceção por exercício no plano; vai para o relógio | fase 5 |
+| Conector com o Claude | **MCP próprio na Vercel com Neon** (26–29/11/2026); pasta `server-mcp/` neste repositório; plano Pro do autor; autenticação ainda não confirmada (perguntar antes de implementar OAuth) | fase 7 |
+| Programa de treino | Arquivo JSON `treino-program/1`, importado com prévia; o Claude só propõe, o usuário confirma | fase 7, `docs/formatos/` |
+| Semana 1 do programa | Calibração: achar a carga com RIR 3, sem sugerir carga | fase 7 |
+| Semana 12 do programa | Reavaliação (5 reps, RIR 1) é a única série pesada dos 4 compostos; o resto segue o deload | fase 7 |
 
 ### Em aberto
 - **Frequência cardíaca durante o treino** (opcional da fase 5): não implementada.
@@ -51,6 +55,7 @@ do relógio. Uso exclusivo do autor, instalado diretamente no aparelho (sem Play
 | 4 | v0.4 | Saúde: Health Connect | `docs/fases/04-saude-v0.4.md` |
 | 5 | v0.5 | Relógio: app Wear OS e sincronização | `docs/fases/05-relogio-v0.5.md` |
 | 6 | v0.6 | IA: resumo semanal e sugestões | `docs/fases/06-ia-v0.6.md` |
+| 7 | v0.7 | Programa periodizado, relatório semanal e conector MCP | `docs/fases/07-programa-e-mcp.md` |
 
 **Fora do escopo:** contas de usuário, backend/servidor, rede social, pagamentos, Play Store, iOS,
 prescrição médica ou nutricional (o app registra e mostra números; as metas são do usuário).
@@ -78,6 +83,7 @@ Confirmar a licença e a manutenção de cada pacote no pub.dev antes de adotar;
 | Sync celular↔relógio | Wear Data Layer: `com.google.android.gms:play-services-wearable` 20.0.1 nos dois apps | **proprietário, gratuito** (Play Services) | Exceção declarada (a outra é o ML Kit do `mobile_scanner`). Protocolo e garantias em `docs/decisoes/02-sync-relogio.md`; o código nativo do celular fica em `android/` (serviço `WearListener` + canal `treino/wear`) |
 | App do relógio (UI) | Kotlin + Jetpack Compose (BOM 2026.11.01) + `androidx.wear.compose:compose-foundation` 1.7.2 | Apache-2.0 | Decisão do autor em 26/11/2026 (ver `docs/decisoes/01-relogio-tecnologia.md`). **Design próprio, sem Material/Wear Material**: anel segmentado desenhado em `Canvas`, texto com `BasicText`. Mesmo `applicationId` (`com.esdras.treino`) do celular, requisito para o Data Layer reconhecer o par. `compileSdk` 37, `minSdk` 30 |
 | IA | **API hospedada de modelo aberto, formato OpenAI** (`/chat/completions`), via `http` | Modelo padrão `openai/gpt-oss-120b`: pesos **Apache-2.0** (cartão do modelo da OpenAI, arXiv 2508.10925 e Hugging Face; vale também a política de uso da OpenAI). Serviço padrão: Groq | Decisão do autor em 26/11/2026. Interface trocável `InsightsProvider` em `lib/insights/` (outras implementações: regras locais, sem rede). Chave digitada em Ajustes, guardada só nas preferências do app (nunca no git nem no APK). Só o texto com os números da semana sai do aparelho. Endereço e modelo editáveis (nomes e limites do plano gratuito mudam; conferir no site do serviço) |
+| Segredos | `flutter_secure_storage` 11.2.0 (Android Keystore) | BSD-3-Clause (editora verificada steenbakker.dev; 160/160 pontos no pub.dev em 29/11/2026) | Chave da IA e, depois, token do conector. Exige `allowBackup="false"` (o Auto Backup restaura os dados sem a chave do Keystore). Migra a chave antiga de `shared_preferences` só após reler o valor |
 
 Regra: antes de adicionar uma dependência, registrar nome, versão e licença aqui.
 
@@ -147,6 +153,8 @@ A pasta `android/` é gerada por `flutter create`. Não editar o que o Flutter g
 | `foods` | id, name, kcal100g, protein100g, source | 3 |
 | `favorite_meals` | id, name, kcal, proteinG | 3 |
 | `daily_health` | date, steps, sleepMinutes, avgHr | 4 |
+| `set_logs` (v8) | + `rir` (0–4, nulo), `side` (`left`/`right`/`both`, nulo) | 7 |
+| `programs` e tabelas do programa; medidas com fita | a definir na subfase 7.1 | 7 |
 
 Mudanças de esquema exigem **migração Drift** testada. Nada de apagar o banco do usuário.
 Decisão para já na fase 1: `set_logs` nasce com `uuid`, evitando migração só para isso.
@@ -177,8 +185,9 @@ Decisão para já na fase 1: `set_logs` nasce com `uuid`, evitando migração s�
 O projeto é gerenciado com o [MemoryCard](https://github.com/Covil-Works/MemoryCard): tasks em Markdown dentro de
 `.memorycard/`, versionadas junto com o código.
 
-- **Uma task por fase** (#1 a #6) e a task **#7 "Pendências e decisões do autor"**. O checklist de cada task
+- **Uma task por fase** (#1 a #6, #8 a partir da fase 7) e a task **#7 "Pendências e decisões do autor"**. O checklist de cada task
   espelha os entregáveis do arquivo da fase.
+- A task **#8** é a fase 7 (`docs/fases/07-programa-e-mcp.md`).
 - **Divisão de papéis:** `docs/fases/` diz *o quê* e *como aceitar*; o MemoryCard diz *em que ponto estamos*.
 - **Fluxo:** `memorycard move <id> in-progress` ao começar; `memorycard todo done <id> <n>` ao concluir cada item;
   `memorycard comment <id> "<texto>"` para registrar decisões e o que ficou pendente; `memorycard move <id> done` ao fechar a fase.

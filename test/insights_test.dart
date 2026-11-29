@@ -556,6 +556,9 @@ void main() {
         overrides: [
           databaseProvider.overrideWithValue(db),
           sharedPreferencesProvider.overrideWithValue(sp),
+          initialAiKeyProvider.overrideWithValue(
+            (prefs['ai_api_key'] as String?) ?? '',
+          ),
           clockProvider.overrideWithValue(() => DateTime(2026, 11, 26, 20)),
           if (client != null)
             insightsHttpClientProvider.overrideWithValue(client),

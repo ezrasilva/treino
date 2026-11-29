@@ -1,0 +1,1025 @@
+{
+  "schema": "treino-program/1",
+  "name": "Hipertrofia, definição e força — 12 semanas",
+  "weeks": 12,
+  "blocks": [
+    {
+      "id": 1,
+      "weeks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "focus": "Readaptação e volume base"
+    },
+    {
+      "id": 2,
+      "weeks": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "focus": "Hipertrofia (volume máximo)"
+    },
+    {
+      "id": 3,
+      "weeks": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "focus": "Força e hipertrofia (carga mais alta)"
+    }
+  ],
+  "deload": {
+    "weeks": [
+      4,
+      8,
+      12
+    ],
+    "setsFactor": 0.5,
+    "loadFactor": 0.9,
+    "rir": "4+"
+  },
+  "calibrationWeek": 1,
+  "reassessment": {
+    "week": 12,
+    "topSetReps": 5,
+    "rir": 1,
+    "estimated1RMFactor": 1.2,
+    "exercises": [
+      "Supino reto com halteres",
+      "Agachamento livre com barra",
+      "Desenvolvimento com halteres em pé",
+      "Levantamento terra convencional"
+    ],
+    "withDeload": true
+  },
+  "progression": {
+    "upperDumbbell": "próximo par disponível (em geral +1 a 2 kg por halter)",
+    "lowerBarbell": "+2,5 a 5 kg",
+    "accessories": "+1 kg ou próximo halter",
+    "rule": "dupla progressão: sobe a carga ao completar o topo da faixa em todas as séries com RIR dentro do alvo"
+  },
+  "earlyDeloadTriggers": [
+    "falhar o piso de repetições em 2 sessões seguidas do mesmo exercício",
+    "dor articular persistente por mais de 2 sessões",
+    "sono abaixo de 5 h por 3 ou mais noites seguidas com queda de rendimento"
+  ],
+  "sessions": [
+    {
+      "name": "Superior A",
+      "weekday": 1,
+      "exercises": [
+        {
+          "exercise": "Supino reto com halteres",
+          "tempo": "3-1-X-0",
+          "restSeconds": 150,
+          "prescription": [
+            {
+              "block": 1,
+              "sets": 3,
+              "reps": "8-10",
+              "rir": [
+                "3",
+                "2",
+                "1-2"
+              ]
+            },
+            {
+              "block": 2,
+              "sets": 4,
+              "reps": "6-8",
+              "rir": [
+                "3",
+                "2",
+                "1"
+              ]
+            },
+            {
+              "block": 3,
+              "sets": 4,
+              "reps": "4-6",
+              "rir": [
+                "2",
+                "1-2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "exercise": "Remada curvada com halteres",
+          "tempo": "2-0-1-1",
+          "restSeconds": 120,
+          "prescription": [
+            {
+              "block": 1,
+              "sets": 3,
+              "reps": "8-10",
+              "rir": [
+                "3",
+                "2",
+                "1-2"
+              ]
+            },
+            {
+              "block": 2,
+              "sets": 4,
+              "reps": "6-8",
+              "rir": [
+                "3",
+                "2",
+                "1"
+              ]
+            },
+            {
+              "block": 3,
+              "sets": 4,
+              "reps": "5-7",
+              "rir": [
+                "2",
+                "1-2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "exercise": "Puxada frontal (pegada pronada aberta)",
+          "tempo": "2-0-1-1",
+          "restSeconds": 90,
+          "prescription": [
+            {
+              "block": 1,
+              "sets": 3,
+              "reps": "10-12",
+              "rir": [
+                "3",
+                "2",
+                "1-2"
+              ]
+            },
+            {
+              "block": 2,
+              "sets": 3,
+              "reps": "8-10",
+              "rir": [
+                "3",
+                "2",
+                "1"
+              ]
+            },
+            {
+              "block": 3,
+              "sets": 3,
+              "reps": "6-8",
+              "rir": [
+                "2",
+                "1-2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "exercise": "Elevação lateral com halteres",
+          "tempo": "2-0-1-1",
+          "restSeconds": 60,
+          "prescription": [
+            {
+              "block": 1,
+              "sets": 3,
+              "reps": "12-15",
+              "rir": [
+                "3",
+                "2",
+                "1-2"
+              ]
+            },
+            {
+              "block": 2,
+              "sets": 3,
+              "reps": "10-12",
+              "rir": [
+                "3",
+                "2",
+                "1"
+              ]
+            },
+            {
+              "block": 3,
+              "sets": 3,
+              "reps": "10-12",
+              "rir": [
+                "2",
+                "1-2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "exercise": "Tríceps na polia (corda)",
+          "tempo": "2-0-1-1",
+          "restSeconds": 60,
+          "prescription": [
+            {
+              "block": 1,
+              "sets": 3,
+              "reps": "12-15",
+              "rir": [
+                "3",
+                "2",
+                "1-2"
+              ]
+            },
+            {
+              "block": 2,
+              "sets": 3,
+              "reps": "10-12",
+              "rir": [
+                "3",
+                "2",
+                "1"
+              ]
+            },
+            {
+              "block": 3,
+              "sets": 3,
+              "reps": "8-12",
+              "rir": [
+                "2",
+                "1-2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "exercise": "Rosca martelo com halteres",
+          "tempo": "2-0-1-1",
+          "restSeconds": 60,
+          "prescription": [
+            {
+              "block": 1,
+              "sets": 3,
+              "reps": "12-15",
+              "rir": [
+                "3",
+                "2",
+                "1-2"
+              ]
+            },
+            {
+              "block": 2,
+              "sets": 3,
+              "reps": "10-12",
+              "rir": [
+                "3",
+                "2",
+                "1"
+              ]
+            },
+            {
+              "block": 3,
+              "sets": 3,
+              "reps": "8-12",
+              "rir": [
+                "2",
+                "1-2",
+                "1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Inferior A",
+      "weekday": 2,
+      "exercises": [
+        {
+          "exercise": "Agachamento livre com barra",
+          "tempo": "3-1-X-0",
+          "restSeconds": 180,
+          "prescription": [
+            {
+              "block": 1,
+              "sets": 3,
+              "reps": "8-10",
+              "rir": [
+                "3",
+                "2",
+                "1-2"
+              ]
+            },
+            {
+              "block": 2,
+              "sets": 4,
+              "reps": "6-8",
+              "rir": [
+                "3",
+                "2",
+                "1"
+              ]
+            },
+            {
+              "block": 3,
+              "sets": 4,
+              "reps": "4-6",
+              "rir": [
+                "2",
+                "1-2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "exercise": "Stiff (romeno) com barra",
+          "tempo": "3-1-1-0",
+          "restSeconds": 120,
+          "prescription": [
+            {
+              "block": 1,
+              "sets": 3,
+              "reps": "8-10",
+              "rir": [
+                "3",
+                "2",
+                "1-2"
+              ]
+            },
+            {
+              "block": 2,
+              "sets": 3,
+              "reps": "8-10",
+              "rir": [
+                "3",
+                "2",
+                "1"
+              ]
+            },
+            {
+              "block": 3,
+              "sets": 3,
+              "reps": "6-8",
+              "rir": [
+                "2",
+                "1-2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "exercise": "Leg press 45°",
+          "tempo": "3-0-1-0",
+          "restSeconds": 120,
+          "prescription": [
+            {
+              "block": 1,
+              "sets": 3,
+              "reps": "10-12",
+              "rir": [
+                "3",
+                "2",
+                "1-2"
+              ]
+            },
+            {
+              "block": 2,
+              "sets": 3,
+              "reps": "10-12",
+              "rir": [
+                "3",
+                "2",
+                "1"
+              ]
+            },
+            {
+              "block": 3,
+              "sets": 3,
+              "reps": "8-10",
+              "rir": [
+                "2",
+                "1-2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "exercise": "Mesa flexora",
+          "tempo": "2-1-1-0",
+          "restSeconds": 90,
+          "prescription": [
+            {
+              "block": 1,
+              "sets": 3,
+              "reps": "10-12",
+              "rir": [
+                "3",
+                "2",
+                "1-2"
+              ]
+            },
+            {
+              "block": 2,
+              "sets": 3,
+              "reps": "10-12",
+              "rir": [
+                "3",
+                "2",
+                "1"
+              ]
+            },
+            {
+              "block": 3,
+              "sets": 3,
+              "reps": "8-12",
+              "rir": [
+                "2",
+                "1-2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "exercise": "Panturrilha em pé",
+          "tempo": "2-1-1-1",
+          "restSeconds": 60,
+          "prescription": [
+            {
+              "block": 1,
+              "sets": 3,
+              "reps": "12-15",
+              "rir": [
+                "3",
+                "2",
+                "1-2"
+              ]
+            },
+            {
+              "block": 2,
+              "sets": 3,
+              "reps": "10-12",
+              "rir": [
+                "3",
+                "2",
+                "1"
+              ]
+            },
+            {
+              "block": 3,
+              "sets": 3,
+              "reps": "8-12",
+              "rir": [
+                "2",
+                "1-2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "exercise": "Prancha",
+          "tempo": null,
+          "restSeconds": 60,
+          "prescription": [
+            {
+              "block": 1,
+              "sets": 3,
+              "reps": "30-45",
+              "rir": [
+                "3",
+                "2",
+                "1-2"
+              ]
+            },
+            {
+              "block": 2,
+              "sets": 3,
+              "reps": "45-60",
+              "rir": [
+                "3",
+                "2",
+                "1"
+              ]
+            },
+            {
+              "block": 3,
+              "sets": 3,
+              "reps": "60",
+              "rir": [
+                "2",
+                "1-2",
+                "1"
+              ]
+            }
+          ],
+          "repsUnit": "s"
+        }
+      ]
+    },
+    {
+      "name": "Superior B",
+      "weekday": 4,
+      "exercises": [
+        {
+          "exercise": "Desenvolvimento com halteres em pé",
+          "tempo": "2-0-X-0",
+          "restSeconds": 150,
+          "prescription": [
+            {
+              "block": 1,
+              "sets": 3,
+              "reps": "8-10",
+              "rir": [
+                "3",
+                "2",
+                "1-2"
+              ]
+            },
+            {
+              "block": 2,
+              "sets": 4,
+              "reps": "6-8",
+              "rir": [
+                "3",
+                "2",
+                "1"
+              ]
+            },
+            {
+              "block": 3,
+              "sets": 4,
+              "reps": "4-6",
+              "rir": [
+                "2",
+                "1-2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "exercise": "Supino inclinado com halteres",
+          "tempo": "3-1-1-0",
+          "restSeconds": 120,
+          "prescription": [
+            {
+              "block": 1,
+              "sets": 3,
+              "reps": "10-12",
+              "rir": [
+                "3",
+                "2",
+                "1-2"
+              ]
+            },
+            {
+              "block": 2,
+              "sets": 3,
+              "reps": "8-10",
+              "rir": [
+                "3",
+                "2",
+                "1"
+              ]
+            },
+            {
+              "block": 3,
+              "sets": 3,
+              "reps": "6-8",
+              "rir": [
+                "2",
+                "1-2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "exercise": "Remada sentada no cabo (pegada neutra)",
+          "tempo": "2-1-1-1",
+          "restSeconds": 90,
+          "prescription": [
+            {
+              "block": 1,
+              "sets": 3,
+              "reps": "10-12",
+              "rir": [
+                "3",
+                "2",
+                "1-2"
+              ]
+            },
+            {
+              "block": 2,
+              "sets": 3,
+              "reps": "8-10",
+              "rir": [
+                "3",
+                "2",
+                "1"
+              ]
+            },
+            {
+              "block": 3,
+              "sets": 3,
+              "reps": "6-8",
+              "rir": [
+                "2",
+                "1-2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "exercise": "Puxada com pegada supinada",
+          "tempo": "2-0-1-1",
+          "restSeconds": 90,
+          "prescription": [
+            {
+              "block": 1,
+              "sets": 3,
+              "reps": "10-12",
+              "rir": [
+                "3",
+                "2",
+                "1-2"
+              ]
+            },
+            {
+              "block": 2,
+              "sets": 3,
+              "reps": "8-10",
+              "rir": [
+                "3",
+                "2",
+                "1"
+              ]
+            },
+            {
+              "block": 3,
+              "sets": 3,
+              "reps": "8-10",
+              "rir": [
+                "2",
+                "1-2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "exercise": "Voador (crucifixo) na máquina ou cabo",
+          "tempo": "2-1-1-0",
+          "restSeconds": 60,
+          "prescription": [
+            {
+              "block": 1,
+              "sets": 3,
+              "reps": "12-15",
+              "rir": [
+                "3",
+                "2",
+                "1-2"
+              ]
+            },
+            {
+              "block": 2,
+              "sets": 3,
+              "reps": "10-12",
+              "rir": [
+                "3",
+                "2",
+                "1"
+              ]
+            },
+            {
+              "block": 3,
+              "sets": 3,
+              "reps": "10-12",
+              "rir": [
+                "2",
+                "1-2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "exercise": "Rosca direta com halteres",
+          "tempo": "2-0-1-1",
+          "restSeconds": 60,
+          "prescription": [
+            {
+              "block": 1,
+              "sets": 3,
+              "reps": "10-12",
+              "rir": [
+                "3",
+                "2",
+                "1-2"
+              ]
+            },
+            {
+              "block": 2,
+              "sets": 3,
+              "reps": "8-10",
+              "rir": [
+                "3",
+                "2",
+                "1"
+              ]
+            },
+            {
+              "block": 3,
+              "sets": 3,
+              "reps": "8-10",
+              "rir": [
+                "2",
+                "1-2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "exercise": "Tríceps testa com halteres ou francês",
+          "tempo": "3-0-1-0",
+          "restSeconds": 60,
+          "prescription": [
+            {
+              "block": 1,
+              "sets": 3,
+              "reps": "10-12",
+              "rir": [
+                "3",
+                "2",
+                "1-2"
+              ]
+            },
+            {
+              "block": 2,
+              "sets": 3,
+              "reps": "8-10",
+              "rir": [
+                "3",
+                "2",
+                "1"
+              ]
+            },
+            {
+              "block": 3,
+              "sets": 3,
+              "reps": "8-10",
+              "rir": [
+                "2",
+                "1-2",
+                "1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Inferior B",
+      "weekday": 5,
+      "exercises": [
+        {
+          "exercise": "Levantamento terra convencional",
+          "tempo": "2-0-X-1",
+          "restSeconds": 180,
+          "prescription": [
+            {
+              "block": 1,
+              "sets": 3,
+              "reps": "6-8",
+              "rir": [
+                "3",
+                "2",
+                "1-2"
+              ]
+            },
+            {
+              "block": 2,
+              "sets": 3,
+              "reps": "5-6",
+              "rir": [
+                "3",
+                "2",
+                "1"
+              ]
+            },
+            {
+              "block": 3,
+              "sets": 4,
+              "reps": "3-5",
+              "rir": [
+                "2",
+                "1-2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "exercise": "Agachamento búlgaro (ou afundo)",
+          "tempo": "3-0-1-0",
+          "restSeconds": 90,
+          "prescription": [
+            {
+              "block": 1,
+              "sets": 3,
+              "reps": "8-10",
+              "rir": [
+                "3",
+                "2",
+                "1-2"
+              ]
+            },
+            {
+              "block": 2,
+              "sets": 3,
+              "reps": "8-10",
+              "rir": [
+                "3",
+                "2",
+                "1"
+              ]
+            },
+            {
+              "block": 3,
+              "sets": 3,
+              "reps": "6-8",
+              "rir": [
+                "2",
+                "1-2",
+                "1"
+              ]
+            }
+          ],
+          "unilateral": true
+        },
+        {
+          "exercise": "Cadeira extensora",
+          "tempo": "2-1-1-0",
+          "restSeconds": 75,
+          "prescription": [
+            {
+              "block": 1,
+              "sets": 3,
+              "reps": "12-15",
+              "rir": [
+                "3",
+                "2",
+                "1-2"
+              ]
+            },
+            {
+              "block": 2,
+              "sets": 3,
+              "reps": "10-12",
+              "rir": [
+                "3",
+                "2",
+                "1"
+              ]
+            },
+            {
+              "block": 3,
+              "sets": 3,
+              "reps": "8-12",
+              "rir": [
+                "2",
+                "1-2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "exercise": "Elevação pélvica (hip thrust)",
+          "tempo": "2-1-1-1",
+          "restSeconds": 90,
+          "prescription": [
+            {
+              "block": 1,
+              "sets": 3,
+              "reps": "10-12",
+              "rir": [
+                "3",
+                "2",
+                "1-2"
+              ]
+            },
+            {
+              "block": 2,
+              "sets": 3,
+              "reps": "8-10",
+              "rir": [
+                "3",
+                "2",
+                "1"
+              ]
+            },
+            {
+              "block": 3,
+              "sets": 3,
+              "reps": "6-8",
+              "rir": [
+                "2",
+                "1-2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "exercise": "Panturrilha sentado",
+          "tempo": "2-1-1-1",
+          "restSeconds": 60,
+          "prescription": [
+            {
+              "block": 1,
+              "sets": 3,
+              "reps": "12-15",
+              "rir": [
+                "3",
+                "2",
+                "1-2"
+              ]
+            },
+            {
+              "block": 2,
+              "sets": 3,
+              "reps": "10-12",
+              "rir": [
+                "3",
+                "2",
+                "1"
+              ]
+            },
+            {
+              "block": 3,
+              "sets": 3,
+              "reps": "10-12",
+              "rir": [
+                "2",
+                "1-2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "exercise": "Abdominal na polia ou infra",
+          "tempo": "2-0-1-1",
+          "restSeconds": 60,
+          "prescription": [
+            {
+              "block": 1,
+              "sets": 3,
+              "reps": "12-15",
+              "rir": [
+                "3",
+                "2",
+                "1-2"
+              ]
+            },
+            {
+              "block": 2,
+              "sets": 3,
+              "reps": "10-12",
+              "rir": [
+                "3",
+                "2",
+                "1"
+              ]
+            },
+            {
+              "block": 3,
+              "sets": 3,
+              "reps": "10-12",
+              "rir": [
+                "2",
+                "1-2",
+                "1"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

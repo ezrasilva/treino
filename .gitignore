@@ -10,3 +10,4 @@ local.properties
 *.keystore
 key.properties
 .DS_Store
+.flutter-plugins-dependencies

@@ -17,9 +17,12 @@ memorycard init
 memorycard list
 ```
 
-Depois, o app (fase 1):
+Depois, o app (o projeto Flutter já está criado; não rode `flutter create`):
 ```
-flutter create --org com.esdras --project-name treino --platforms android .
 flutter pub get
+dart run build_runner build   # só se mudar tabelas do Drift
+flutter test
 flutter run
 ```
+O relógio é um projeto Gradle à parte, em `wear/` (veja `docs/decisoes/01-relogio-tecnologia.md`).
+Segredos (chave da IA) ficam no armazenamento seguro do aparelho, nunca no git.

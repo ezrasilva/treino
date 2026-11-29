@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
+import '../../../core/secret_store.dart';
 import '../../../data/providers.dart';
 import '../../../insights/insights_cache.dart';
 import '../../../insights/insights_provider.dart';
@@ -13,10 +14,15 @@ import '../../settings/controller/theme_controller.dart';
 
 const _urlKey = 'ai_base_url';
 const _modelKey = 'ai_model';
-const _apiKeyKey = 'ai_api_key';
+
+/// Armazenamento seguro (o `main` injeta o real; testes, um em memória).
+final secretStoreProvider = Provider<SecretStore>((ref) => MemorySecretStore());
+
+/// Chave da IA lida (e migrada) na partida do app, antes de o primeiro quadro ser montado.
+final initialAiKeyProvider = Provider<String>((ref) => '');
 
 /// Configuração do serviço de IA, salva no aparelho (a chave NÃO vai para o git nem para o
-/// APK: é digitada em Ajustes e fica só nas preferências do app).
+/// APK: é digitada em Ajustes e fica só no armazenamento seguro do aparelho (Keystore)).
 class AiConfigController extends Notifier<AiConfig> {
   @override
   AiConfig build() {
@@ -24,7 +30,7 @@ class AiConfigController extends Notifier<AiConfig> {
     return AiConfig(
       baseUrl: p.getString(_urlKey) ?? AiConfig.defaultBaseUrl,
       model: p.getString(_modelKey) ?? AiConfig.defaultModel,
-      apiKey: p.getString(_apiKeyKey) ?? '',
+      apiKey: ref.read(initialAiKeyProvider),
     );
   }
 
@@ -33,7 +39,13 @@ class AiConfigController extends Notifier<AiConfig> {
     final p = ref.read(sharedPreferencesProvider);
     await p.setString(_urlKey, c.baseUrl.trim());
     await p.setString(_modelKey, c.model.trim());
-    await p.setString(_apiKeyKey, c.apiKey.trim());
+    final key = c.apiKey.trim();
+    final store = ref.read(secretStoreProvider);
+    if (key.isEmpty) {
+      await store.delete(aiApiKeyName);
+    } else {
+      await store.write(aiApiKeyName, key);
+    }
   }
 }
 
