@@ -87,7 +87,7 @@ void main() {
     expect(supinoIds.length, 1);
   });
 
-  test('migração 1→7 cria os planos iniciais e mantém a integridade', () async {
+  test('migração 1→8 cria os planos iniciais e mantém a integridade', () async {
     final db = _openV1WithData();
     addTearDown(db.close);
 
@@ -96,7 +96,7 @@ void main() {
     final fkProblems = await db.customSelect('PRAGMA foreign_key_check').get();
     expect(fkProblems, isEmpty);
     final version = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(version.read<int>('user_version'), 7);
+    expect(version.read<int>('user_version'), 8);
   });
 
   test('banco novo (v7) nasce completo e sem a coluna antiga', () async {

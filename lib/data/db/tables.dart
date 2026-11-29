@@ -33,6 +33,9 @@ class Plans extends Table {
   TextColumn get name => text()();
   IntColumn get weekday => integer().nullable()();
   IntColumn get ordem => integer()();
+
+  /// Programa a que este plano (sessão) pertence; nulo = plano avulso do usuário.
+  IntColumn get programId => integer().nullable()();
 }
 
 /// Exercício dentro de um plano, com ordem e esquema (séries × repetições).
@@ -49,6 +52,15 @@ class PlanExercises extends Table {
 
   /// Descanso entre séries deste exercício, em segundos. Nulo = usa o padrão dos Ajustes.
   IntColumn get restSeconds => integer().nullable()();
+
+  /// Cadência `descida-pausa-subida-pausa` (ex.: `3-1-X-0`); nulo = sem cadência.
+  TextColumn get tempo => text().nullable()();
+
+  /// Exercício unilateral: o app pede o lado e sugere o lado fraco (esquerdo) primeiro.
+  BoolColumn get unilateral => boolean().withDefault(const Constant(false))();
+
+  /// `s` quando a "repetição" é em segundos (prancha); nulo = repetições.
+  TextColumn get repsUnit => text().nullable()();
 }
 
 /// Séries registradas. `uuid` existe desde a fase 1 para o sync idempotente da fase 5.
@@ -62,6 +74,12 @@ class SetLogs extends Table {
   IntColumn get reps => integer()();
   RealColumn get weightKg => real()();
   TextColumn get source => text().withDefault(const Constant('phone'))();
+
+  /// Repetições em reserva (0 a 4); nulo = não informado (séries antigas ou do relógio).
+  IntColumn get rir => integer().nullable()();
+
+  /// `left`, `right` ou `both`; nulo = não informado.
+  TextColumn get side => text().nullable()();
 }
 
 class WeightEntries extends Table {
@@ -112,4 +130,68 @@ class DailyHealth extends Table {
 
   @override
   Set<Column> get primaryKey => {date};
+}
+
+/// Programa de treino periodizado importado de um arquivo `treino-program/1`.
+/// `status`: `active` ou `archived` (no máximo um ativo). `json` guarda o arquivo
+/// original inteiro (reimportar e ler os parâmetros do programa). `startDate` define a
+/// semana atual (sempre calculada pela data). `contentHash` torna a reimportação idempotente.
+class Programs extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text()();
+  TextColumn get schema => text()();
+  TextColumn get startDate => text()();
+  TextColumn get status => text()();
+  TextColumn get json => text()();
+  TextColumn get contentHash => text()();
+  IntColumn get importedAt => integer()();
+}
+
+/// Blocos do programa (`weeks` = semanas do bloco, separadas por vírgula).
+class ProgramBlocks extends Table {
+  IntColumn get programId =>
+      integer().references(Programs, #id, onDelete: KeyAction.cascade)();
+  IntColumn get blockId => integer()();
+  TextColumn get weeks => text()();
+  TextColumn get focus => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {programId, blockId};
+}
+
+/// Prescrição de um exercício do plano em um bloco: séries, faixa, RIR por semana ativa.
+/// `rir` = lista de textos separados por `;` (ex.: `3;2;1-2`).
+class ProgramPrescriptions extends Table {
+  IntColumn get planExerciseId =>
+      integer().references(PlanExercises, #id, onDelete: KeyAction.cascade)();
+  IntColumn get blockId => integer()();
+  IntColumn get sets => integer()();
+  IntColumn get repsMin => integer()();
+  IntColumn get repsMax => integer()();
+  TextColumn get rir => text()();
+
+  @override
+  Set<Column> get primaryKey => {planExerciseId, blockId};
+}
+
+/// Medidas com fita (cm). `site`: braco, antebraco, coxa. `side`: left/right.
+/// `state`: relaxed/contracted. `cm` nulo não é gravado.
+class BodyMeasurements extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get date => text()();
+  TextColumn get site => text()();
+  TextColumn get side => text()();
+  TextColumn get state => text()();
+  RealColumn get cm => real()();
+}
+
+/// Escolhas confirmadas pelo usuário ao importar um programa: nome (normalizado, sem
+/// acento e caixa) → exercício da biblioteca. Nada é associado sem confirmação.
+class ExerciseAliases extends Table {
+  TextColumn get alias => text()();
+  IntColumn get exerciseId =>
+      integer().references(Exercises, #id, onDelete: KeyAction.cascade)();
+
+  @override
+  Set<Column> get primaryKey => {alias};
 }
