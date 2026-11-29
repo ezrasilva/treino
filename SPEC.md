@@ -157,7 +157,11 @@ A pasta `android/` é gerada por `flutter create`. Não editar o que o Flutter g
 | `favorite_meals` | id, name, kcal, proteinG | 3 |
 | `daily_health` | date, steps, sleepMinutes, avgHr | 4 |
 | `set_logs` (v8) | + `rir` (0–4, nulo), `side` (`left`/`right`/`both`, nulo) | 7 |
-| `programs` e tabelas do programa; medidas com fita | a definir na subfase 7.1 | 7 |
+| `programs` | id, name, schema, startDate, status (`active`/`archived`), json (arquivo original inteiro), contentHash, importedAt | 7 |
+| `program_blocks` / `program_prescriptions` | blocos (semanas, foco) e, por item do plano e bloco: séries, faixa de repetições, RIR por semana ativa | 7 |
+| `plans.program_id`; `plan_exercises` (+ `tempo`, `unilateral`, `reps_unit`) | planos do programa ficam ligados a ele; planos avulsos têm `program_id` nulo | 7 |
+| `body_measurements` | id, date, site (`braco`/`antebraco`/`coxa`), side, state (`relaxed`/`contracted`), cm | 7 |
+| `exercise_aliases` | nome normalizado → exercício, só de escolhas confirmadas pelo usuário na importação | 7 |
 
 Mudanças de esquema exigem **migração Drift** testada. Nada de apagar o banco do usuário.
 Decisão para já na fase 1: `set_logs` nasce com `uuid`, evitando migração só para isso.
