@@ -31,7 +31,9 @@ class ProgramView {
 
   /// "Semana 3 · Bloco 1" (ou o aviso de antes/depois).
   String get label {
-    if (!started) return 'O programa começa em ${active.row.startDate}';
+    if (!started) {
+      return 'O programa começa em ${shortDate(active.row.startDate)}';
+    }
     if (finished) return 'Programa concluído (${program.weeks} semanas)';
     return 'Semana $week de ${program.weeks} · Bloco ${block!.id}';
   }

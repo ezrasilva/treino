@@ -190,4 +190,14 @@ void main() {
     expect(find.textContaining('1RM estimado: 36 kg'), findsOneWidget);
     await _close(t);
   });
+
+  testWidgets('antes do início, a data aparece como dd/MM', (t) async {
+    // Início em 30/11 (segunda); hoje é domingo 29/11: o programa ainda não começou.
+    final (db, app) = await _page(t, DateTime(2026, 11, 29, 9), '2026-11-30');
+    addTearDown(db.close);
+    await t.pumpWidget(app);
+    await _settle(t);
+    expect(find.text('O programa começa em 30/11'), findsOneWidget);
+    await _close(t);
+  });
 }

@@ -103,7 +103,7 @@ fun LoggerScreen(
             // curvo e o botão sem invadir nenhum dos dois.
             modifier = Modifier
                 .align(Alignment.TopCenter)
-                .padding(top = 42.dp),
+                .padding(top = 46.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             ValueRow(
