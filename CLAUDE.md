@@ -5,17 +5,16 @@ Projeto: **Treino**, app de treino e dieta em **Flutter**, com app de Wear OS. U
 ## Antes de qualquer coisa
 1. Leia `SPEC.md` (escopo, stack, arquitetura, estrutura alvo) e `skills/memorycard/SKILL.md` (como usar o MemoryCard).
 2. O estado do projeto vive no **MemoryCard**: rode `memorycard current` ou `memorycard list` para ver onde paramos.
-   A fase atual é a primeira task (#1 a #6) que não está em `done`.
+   A fase atual é a primeira task de fase (#1 a #6 e #8) que não está em `done`; a #7 guarda pendências e decisões do autor.
 3. Trabalhe **uma fase por vez**, seguindo o arquivo correspondente em `docs/fases/` (a especificação).
 4. Ao começar: `memorycard move <id> in-progress`. A cada item concluído: `memorycard todo done <id> <n>`.
    Decisões e pendências: `memorycard comment <id> "..."`. Ao fechar a fase: `memorycard move <id> done`.
 5. Os arquivos em `docs/fases/` não levam checkboxes: não use eles para marcar progresso.
 6. Se `memorycard` não estiver no PATH, siga a seção 1 da skill (pergunte ao autor antes de instalar qualquer coisa).
 
-## Começando do zero (fase 1)
-O repositório ainda não tem o projeto Flutter gerado. Na raiz, rode:
-`flutter create --org com.esdras --project-name treino --platforms android .`
-Depois ajuste `pubspec.yaml` e a estrutura de `lib/` conforme a seção 7 do `SPEC.md`.
+## Estado do repositório
+O projeto Flutter já existe (não rode `flutter create`). O relógio é um projeto Gradle em `wear/` e o servidor
+opcional está em `server-mcp/`. Veja o `README.md` para como rodar cada parte.
 
 ## Comandos
 - Dependências: `flutter pub get`

@@ -12,7 +12,7 @@ do relógio. Uso exclusivo do autor, instalado diretamente no aparelho (sem Play
 
 ## 2. Princípios
 
-1. **Pessoal e local:** sem contas, sem servidor próprio. Tudo no aparelho.
+1. **Pessoal e local:** sem contas. Tudo no aparelho; o servidor da fase 7 é **opcional** e só guarda os relatórios semanais e a proposta de programa.
 2. **Offline-first:** celular e relógio funcionam sem internet. Só a busca de alimentos e a IA (fases 3 e 6) usam rede.
 3. **Open source onde der:** toda dependência nova registra a licença (seção 5). Exceções (Play Services) são declaradas.
 4. **Simples primeiro:** cada fase entrega algo utilizável. Nada de arquitetura além do necessário.
@@ -57,7 +57,7 @@ do relógio. Uso exclusivo do autor, instalado diretamente no aparelho (sem Play
 | 6 | v0.6 | IA: resumo semanal e sugestões | `docs/fases/06-ia-v0.6.md` |
 | 7 | v0.7 | Programa periodizado, relatório semanal e conector MCP | `docs/fases/07-programa-e-mcp.md` |
 
-**Fora do escopo:** contas de usuário, backend/servidor, rede social, pagamentos, Play Store, iOS,
+**Fora do escopo:** contas de usuário, backend além do servidor opcional da fase 7, rede social, pagamentos, Play Store, iOS,
 prescrição médica ou nutricional (o app registra e mostra números; as metas são do usuário).
 
 ## 5. Stack e licenças
